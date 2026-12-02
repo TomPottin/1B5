@@ -185,6 +185,10 @@ Pour consulter l'avancement détaillé, se référer au tableau de bord du proje
 
 https://github.com/users/TomPottin/projects/1[Lien vers GitHub Projects]
 
+== Evaluation des Sprints SAE - cf. LP
+
+image::https://docs.google.com/spreadsheets/d/e/2PACX-1vTc3HJJ9iSI4aa2I9a567wX1AUEmgGrQsPl7tHGSAJ_Z-lzWXwYhlhcVIhh5vCJxoxHXYKjSLetP6NS/pubchart?oid=1826607166&format=image[]
+
 ---
 
 *SAÉ 3.A.01 - Groupe G1B5*
