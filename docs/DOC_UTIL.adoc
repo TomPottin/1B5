@@ -53,7 +53,6 @@ Le fil d'Ariane est la ligne située en haut de chaque page, sous l'en-tête. Il
 
 * « Accueil » est toujours le premier niveau et ramène à la page d'accueil.
 * Le fil d'Ariane évolue selon les pages que vous visitez.
-* Si une catégorie ou un produit n'existe plus, un message d'erreur s'affiche et un lien permet de revenir au catalogue.
 
 === Rechercher et filtrer un produit
 TODO
