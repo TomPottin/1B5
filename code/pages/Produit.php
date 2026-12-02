@@ -26,10 +26,13 @@
 <body>
     <?php include_once __DIR__ . '/../include/header.php'; ?>
     <main class="container">
-    <nav class="breadcrumb" aria-label="Fil d'Ariane">
-        <!-- Il faudra remplacer les # par le lien des pages correspondante -->
-        <a href="../index.php">Accueil</a> > <a href="#">Baguettes</a> > <span><?= htmlspecialchars($produit['nom']) ?></span>
-    </nav>
+    <?php include_once __DIR__ . '/../include/ariane.php'; 
+    afficherFilAriane([
+                        'Accueil'   => '../index.php',
+                        'Baguettes' => '../baguettes.php',
+                        $produit['nom'] => '',   // page courante, le lien est ignoré
+                      ]);
+    ?>
     <section class="product">
 
         <img src="../assets/images/cg_product_image.png" alt="<?= htmlspecialchars($produit['nom']) ?>" class="product-photo">

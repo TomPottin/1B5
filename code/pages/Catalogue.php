@@ -14,9 +14,12 @@ $produits = [
     <?php require_once("../include/header.php"); ?>
     
     <main class="container">
-        <nav class="breadcrumb" aria-label="Fil d'Ariane">
-            <a href="#">Accueil</a> > <span>Baguettes</span>
-        </nav>
+        <?php include_once __DIR__ . '/../include/ariane.php'; 
+        afficherFilAriane([
+                            'Accueil'   => '../index.php',
+                            'Baguettes' => '',
+                        ]);
+        ?>
 
         <h1>Baguettes magiques</h1>
 

@@ -5,6 +5,11 @@
 <div class="container">
     <!-- partie contenu principal -->
     <main role="main">
+    <?php include_once __DIR__ . '/include/ariane.php'; 
+    afficherFilAriane([
+                        'Accueil'   => ''
+                    ]);
+    ?>
         <h1>Bienvenue sur le site d'Oli-Vendeur !</h1>
         <ul>
             <li><a href="pages/Produit.php">Lien vers page tom (item)</a></li>
