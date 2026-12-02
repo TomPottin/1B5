@@ -1,6 +1,8 @@
 = Documentation technique : Oli-Vendeur
 :sectnums:
+:sectnumlevels: 4
 :toc:
+:toclevels: 3
 :toc-title: Sommaire
 :icons: font
 :source-highlighter: highlight.js
@@ -45,7 +47,7 @@ code/
 ├── include/     <1>
 └── pages/       <2>
 ----
-<1> Fichiers réutilisables : `head.php`, `header.php`, `footer.php`, `ariane.php`…
+<1> Fichiers réutilisables
 <2> Pages du site
 
 === Organisation des pages
@@ -73,23 +75,62 @@ TODO : chemin des scripts SQL.
 |===
 | Fichier | Rôle
 | `include/head.php` | TODO
+| `include/header.php` | TODO
+| `include/footer.php` | TODO
 | `include/ariane.php` | Fonction `afficherFilAriane(array)`, affiche le fil d'Ariane
 |===
 
 === Fonctions
 TODO : une sous-section par fonction (signature, paramètres, retour, exemple).
 
-==== afficherFilAriane
+==== Fil d'Ariane
+
+===== Description
+
+Le fil d'Ariane est un composant réutilisable qui affiche le chemin de navigation de la page courante. Il est défini dans `include/ariane.php` et inclus dans chaque page concernée.
+
+===== Fonction `afficherFilAriane`
+
+[cols="1h,3", frame=all, grid=all]
+|===
+| Fichier | `include/ariane.php`
+| Signature | `afficherFilAriane(array $liens): void`
+| Paramètre | `$liens` : tableau associatif `libellé => URL`, du niveau le plus haut (Accueil) à la page courante
+| Retour | Aucun : le HTML est affiché directement (`echo`)
+| Dépendances | Aucune
+|===
+
+===== Fonctionnement
+
+* Chaque élément du tableau correspond à un niveau du fil d'Ariane (la clé est le libellé, la valeur est l'URL).
+* Les niveaux intermédiaires sont affichés sous forme de lien `<a>`, séparés par `&gt;`.
+* Le *dernier* niveau est la page courante : il est affiché dans un `<span aria-current="page">`, sans lien. Son URL est ignorée.
+* Si le tableau est vide, rien n'est affiché.
+* Les libellés et les URL sont échappés avec `htmlspecialchars()` pour éviter les failles XSS.
+
+===== Utilisation
+
 [source,php]
 ----
+<?php require_once __DIR__ . '/../include/ariane.php'; ?>
+
+<?php
 afficherFilAriane([
     'Accueil'   => '../index.php',
     'Catalogue' => 'Catalogue.php',
     'Baguettes' => '',   // page courante : URL ignorée
 ]);
+?>
 ----
 
+===== Contraintes
+
+* Deux niveaux ne peuvent pas avoir le même libellé (clés de tableau uniques).
+* Le chemin du `require_once` dépend de la position de la page : utiliser `__DIR__`.
+* La fonction ne vérifie pas l'existence des pages ou catégories : cette vérification se fait dans la page, avant l'appel.
+
 == Gestion des erreurs et sécurité
+
 * Validation des paramètres GET (`filter_input`)
 * Échappement des sorties (`htmlspecialchars`)
 * Ressource introuvable : code 404 ou redirection
