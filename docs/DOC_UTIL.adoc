@@ -38,8 +38,22 @@ TODO
 TODO
 
 === Utiliser le fil d'Ariane
-Le fil d'Ariane indique où vous êtes dans le site (ex. Accueil > Catalogue > Baguettes).
-Chaque niveau est cliquable, sauf la page actuelle.
+
+Le fil d'Ariane est la ligne située en haut de chaque page, sous l'en-tête. Il indique où vous vous trouvez dans le site et permet de revenir rapidement en arrière.
+
+*Exemple :* Accueil > Catalogue > Baguettes
+
+==== Comment l'utiliser
+
+. Repérez le fil d'Ariane en haut de la page.
+. Cliquez sur un des niveaux pour revenir à la page correspondante (par exemple « Catalogue » pour revenir à la liste des produits).
+. Le dernier niveau, en gras et souligné, correspond à la page affichée : il n'est pas cliquable.
+
+==== À savoir
+
+* « Accueil » est toujours le premier niveau et ramène à la page d'accueil.
+* Le fil d'Ariane évolue selon les pages que vous visitez.
+* Si une catégorie ou un produit n'existe plus, un message d'erreur s'affiche et un lien permet de revenir au catalogue.
 
 === Rechercher et filtrer un produit
 TODO
