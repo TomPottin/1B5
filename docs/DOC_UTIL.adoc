@@ -1,1 +1,81 @@
+= Documentation utilisateur : Oli-Vendeur
+:sectnums:
+:toc:
+:toc-title: Sommaire
+:icons: font
+:author: Groupe TODO
+:revdate: TODO
+:revnumber: 1.0
 
+== Présentation du site
+
+=== À quoi sert le site
+TODO : 2 à 3 phrases sur Oli-Vendeur et ce que l'on peut y faire.
+
+=== Public concerné
+TODO : visiteurs, clients, vendeurs, administrateurs.
+
+=== Prérequis
+* Un navigateur récent (Firefox, Chrome, Edge)
+* TODO : connexion internet, compte utilisateur…
+
+== Premiers pas
+
+=== Accéder au site
+TODO : URL ou procédure d'accès.
+
+=== Créer un compte
+. Cliquer sur « TODO »
+. Remplir le formulaire
+. Valider
+
+=== Se connecter / se déconnecter
+TODO
+
+== Parcourir le catalogue
+
+=== Naviguer par catégories
+TODO
+
+=== Utiliser le fil d'Ariane
+Le fil d'Ariane indique où vous êtes dans le site (ex. Accueil > Catalogue > Baguettes).
+Chaque niveau est cliquable, sauf la page actuelle.
+
+=== Rechercher et filtrer un produit
+TODO
+
+=== Consulter une fiche produit
+TODO
+
+== Passer commande
+
+=== Gérer son panier
+TODO
+
+=== Valider une commande
+TODO
+
+=== Suivre ses commandes
+TODO
+
+== Gérer son compte
+TODO : modifier ses informations, mot de passe, adresses.
+
+== Espace vendeur / administrateur
+TODO : à supprimer si non concerné.
+
+== Messages d'erreur et solutions
+
+[cols="1,2,2", options="header"]
+|===
+| Message | Cause | Solution
+| Catégorie introuvable | Le lien utilisé est invalide ou périmé | Retourner au catalogue
+| TODO | TODO | TODO
+|===
+
+== Foire aux questions
+.Question TODO ?
+Réponse TODO.
+
+== Contact et support
+TODO
