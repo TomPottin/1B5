@@ -14,7 +14,8 @@
                            ],
         'taille'        => [25,28,31,34],  
         'note_avis'     => 5,
-        'nom_avis'      => "Célestia R."
+        'nom_avis'      => "Célestia R.",
+        'nomCat'        => "Baguettes"
         
     ]
     
@@ -30,7 +31,7 @@
     <?php include_once __DIR__ . '/../include/ariane.php';
     afficherFilAriane([
                         'Accueil'   => '../index.php',
-                        'Baguettes' => '../baguettes.php',
+                        'Baguettes' => 'Catalogue.php?nomCat='. $produit["nomCat"],
                         $produit['nom'] => '',   // page courante, le lien est ignoré
                       ]);
     ?>
