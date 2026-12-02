@@ -60,9 +60,80 @@ TODO : MCD / schéma relationnel.
 
 === Description des tables
 [cols="1,1,3", options="header"]
+=== Description des tables
+
+[cols="1,1,3", options="header"]
 |===
 | Table | Clé primaire | Description
-| TODO | TODO | TODO
+
+| Utilisateur
+| idUser
+| Stocke les informations de connexion des utilisateurs (adresse e-mail, mot de passe hashé et type d'utilisateur : administrateur ou normal).
+
+| Adresse
+| idAdresse
+| Contient les adresses des clients, notamment les adresses de facturation et de livraison.
+
+| Client
+| idCli
+| Contient les informations personnelles des clients ainsi que leurs coordonnées, leurs points de fidélité et leurs adresses associées.
+
+| Categorie
+| idCat
+| Permet de classer les produits par catégories et sous-catégories grâce à une relation hiérarchique.
+
+| Produit
+| idProd
+| Contient les informations des produits (nom, marque, prix, stock, caractéristiques et catégorie). Le stock est unique et partagé entre la boutique physique et le site Internet.
+
+| Panier
+| idPanier
+| Représente le panier associé à un client. Chaque client possède au maximum un panier.
+
+| ComposePanier
+| idPanier, idProduit
+| Associe les produits aux paniers et indique la quantité de chaque produit sélectionné.
+
+| Commande
+| idCommande
+| Contient les informations des commandes des clients (date, statut, total, adresses). Le champ origine permet de distinguer les commandes effectuées sur le site Internet de celles effectuées en boutique.
+
+| ComposeCommande
+| idCommande, idProduit
+| Associe les produits aux commandes et conserve leur quantité ainsi que leur prix unitaire au moment de la commande.
+
+| Reglement
+| idReglement
+| Enregistre les règlements associés aux commandes (référence, mode de paiement, montant, date et statut).
+
+| Carte_Bancaire
+| idCarte
+| Stocke les informations limitées des cartes bancaires enregistrées par les clients (nom du titulaire, quatre chiffres et date d'expiration).
+
+| Reduction
+| idReduc
+| Permet d'associer une réduction à un produit avec un taux et une période de validité.
+
+| Lot
+| idLot
+| Contient les informations des lots de produits, notamment leur nom, leur description et leur pourcentage de réduction.
+
+| ComposerLot
+| idLot, idProduit
+| Associe les produits aux différents lots et précise la quantité de chaque produit dans un lot.
+
+| Avis
+| idAvis
+| Stocke les avis laissés par les utilisateurs sur les produits, avec une note, un commentaire et une date.
+
+| ReponseAvis
+| idReponse
+| Permet aux utilisateurs de répondre aux avis déposés sur les produits.
+
+| PhotosProduit
+| idPhoto
+| Associe des fichiers images aux produits afin de stocker leurs photographies.
+
 |===
 
 === Scripts de création et de peuplement
