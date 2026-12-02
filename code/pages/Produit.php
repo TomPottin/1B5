@@ -23,10 +23,11 @@
 
 <?php include_once __DIR__ . '/../include/head.php'; ?>
 
+
 <body>
     <?php include_once __DIR__ . '/../include/header.php'; ?>
     <main class="container">
-    <?php include_once __DIR__ . '/../include/ariane.php'; 
+    <?php include_once __DIR__ . '/../include/ariane.php';
     afficherFilAriane([
                         'Accueil'   => '../index.php',
                         'Baguettes' => '../baguettes.php',
