@@ -7,6 +7,7 @@
 
     <div class="souscontainer">
         <i>Livraison par hibou - Paiement CB / Paypal / euros en boutique -
+            <a href="/pages/Cookies.php">Gérer mes cookies</a> -
             <a href="/pages/APropos.php#CGV">CGV</a> -
             <a href="/pages/APropos.php#MentionsLegales">Mentions Légales</a> -
             <a href="/pages/APropos.php#Contact">Contact</a>
