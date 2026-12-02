@@ -1,0 +1,71 @@
+= Tests du fil d'Ariane
+:sectnums:
+:toc:
+:toc-title: Sommaire
+
+== Présentation
+
+Ce document regroupe les tests de la fonction `afficherFilAriane(array)` définie dans `include/ariane.php`.
+
+== T1 - Clic sur chaque niveau du fil d'Ariane
+
+[cols="1h,3a", frame=all, grid=all]
+|===
+| Nom du test
+| Navigation par clic sur chaque niveau intermédiaire
+
+| ID du test
+| T1
+
+| Objectif
+| Vérifier que chaque niveau intermédiaire du fil d'Ariane est un lien qui mène à la bonne page.
+
+| Références
+| `afficherFilAriane(array)` dans `include/ariane.php`
+
+| Conditions préalables
+|
+* Page affichant un fil d'Ariane d'au moins 3 niveaux (ex. Accueil > Catalogue > Baguettes)
+
+| Étapes de test
+|
+. Cliquer sur « Accueil »
+. Revenir sur la page, puis cliquer sur « Catalogue »
+. Répéter pour chaque niveau intermédiaire, depuis une page à la racine et depuis une page dans `pages/`
+
+| Résultat attendu
+|
+* Chaque clic redirige vers la page correspondante
+* Aucune erreur 404 ni erreur PHP
+|===
+
+== T1 - Page actuelle non cliquable
+
+[cols="1h,3a", frame=all, grid=all]
+|===
+| Nom du test
+| Le dernier niveau n'est pas un lien
+
+| ID du test
+| T2
+
+| Objectif
+| Vérifier que le dernier élément (page courante) est affiché sans lien.
+
+| Références
+| `afficherFilAriane(array)` dans `include/ariane.php`
+
+| Conditions préalables
+|
+* Page affichant un fil d'Ariane d'au moins 2 niveaux
+
+| Étapes de test
+|
+. Afficher une page avec le fil d'Ariane
+. Survoler puis cliquer sur le dernier élément
+
+| Résultat attendu
+|
+* Le dernier élément est un `<span aria-current="page">`, sans balise `<a>`
+* Le clic n'a aucun effet
+|===
