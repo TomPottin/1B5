@@ -39,7 +39,7 @@ Ce document regroupe les tests de la fonction `afficherFilAriane(array)` défini
 * Aucune erreur 404 ni erreur PHP
 |===
 
-== T1 - Page actuelle non cliquable
+== T2 - Page actuelle non cliquable
 
 [cols="1h,3a", frame=all, grid=all]
 |===
