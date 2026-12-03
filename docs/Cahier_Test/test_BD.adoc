@@ -294,7 +294,7 @@ Les tests sont répartis en six groupe de test:
 
 === Groupe 4 : Suppressions bloquées (`ON DELETE RESTRICT`)
 
-Chaque suppression doit être *refusée*, car des données dépendantes existent.
+Chaque suppression doit être refusée, car des données dépendantes existent.
 
 [cols="1,4,3,1", options="header"]
 |===
@@ -307,9 +307,9 @@ Chaque suppression doit être *refusée*, car des données dépendantes existent
 | 4.05 | Supprimer une adresse utilisée par une commande | Commande existante | PASS
 |===
 
-=== Groupe 5 : Suppressions en cascade et `SET NULL`
+=== Groupe 5 : Suppressions en cascade et SET NULL
 
-Les suppressions doivent *se propager* comme prévu aux tables dépendantes.
+Les suppressions doivent se propager comme prévu aux tables dépendantes.
 
 [cols="1,4,3,1", options="header"]
 |===
@@ -323,7 +323,7 @@ Les suppressions doivent *se propager* comme prévu aux tables dépendantes.
 | 5.06 | Supprimer un lot | Sa composition est supprimée | PASS
 | 5.07 | Supprimer un produit sans commande | Ses photos sont supprimées | PASS
 | 5.08 | Supprimer un produit sans commande | Ses réductions sont supprimées | PASS
-| 5.09 | Supprimer une adresse de facturation d'un client | `idAdresseFacturation` du client passe à `NULL` | PASS
+| 5.09 | Supprimer une adresse de facturation d'un client | idAdresseFacturation` du client passe à `NULL` | PASS
 | 5.10 | Supprimer une catégorie parente | `idParent` de la sous-catégorie passe à `NULL` | PASS
 |===
 
@@ -333,8 +333,8 @@ Les suppressions doivent *se propager* comme prévu aux tables dépendantes.
 |===
 | N° | Requête | Résultat attendu | Résultat
 
-| 6.01 | Total d'une commande comparé à la somme `qteCo * prixUnitaire` de ses lignes | Valeurs égales (79,80) | PASS
-| 6.02 | Jointure `Avis` et `ReponseAvis` via le triplet de clés | Une réponse retrouvée | PASS
+| 6.01 | Total d'une commande comparé à la somme qteCo  prixUnitaire de ses lignes | Valeurs égales (79,80) | PASS
+| 6.02 | Jointure Avis et ReponseAvis via le triplet de clés | Une réponse retrouvée | PASS
 | 6.03 | Produits d'une catégorie et de ses sous-catégories | Au moins un produit | PASS
 |===
 
