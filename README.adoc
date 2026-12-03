@@ -138,7 +138,8 @@ Ils peuvent notamment comprendre :
 * Les comptes rendus des revues et rétrospectives de sprint.
 * Les éléments de suivi du développement.
 
-===Planning
+
+=== Planning
 
 [cols="1,4,2,2", options="header"]
 |===
