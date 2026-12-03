@@ -27,8 +27,8 @@ $titre  = 'Connexion';
 
             <form action="../actions/TraitConnextion.php" method="POST">
                 <div class="form-group">
-                    <label for="login">Login</label>
-                    <input type="text" class="form-control" id="login" name="login"
+                    <label for="email">Email</label>
+                    <input type="text" class="form-control" id="email" name="email"
                            value="<?= htmlspecialchars('Joe', ENT_QUOTES, 'UTF-8') ?>"
                            required autocomplete="username">
                 </div>

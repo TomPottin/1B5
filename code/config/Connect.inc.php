@@ -4,8 +4,8 @@
 try {
     $pdo = new PDO(
         'mysql:host=localhost;dbname=oli_vendeur;charset=utf8',
-        'root',
-        'root',
+        'oli',
+        'oli',
         [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]
     );
 } catch (PDOException $e) {
