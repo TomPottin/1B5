@@ -56,7 +56,7 @@ TODO : rôle de chaque dossier, enchaînement des includes.
 == Base de données
 
 === Modèle conceptuel et relationnel
- Schéma relationnel : link:/image/Schema_relationnel.png[liens vers le schéma relationnel]
+ Schéma relationnel : link:./image/Schema_relationnel.png[liens vers le schéma relationnel]
 
 === Description des tables
 [cols="1,1,3", options="header"]
