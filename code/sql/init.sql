@@ -96,7 +96,6 @@ CREATE TABLE Categorie (
     idParent CHAR(8),
     CONSTRAINT pk_categorie PRIMARY KEY (idCat),
     CONSTRAINT uq_categorie_nom UNIQUE (nomCat),
-    CONSTRAINT ck_cat_parent CHECK (idParent IS NULL OR idParent <> idCat),
     CONSTRAINT fk_cat_parent FOREIGN KEY (idParent)
         REFERENCES Categorie (idCat) ON DELETE SET NULL
 ) ENGINE=InnoDB;
