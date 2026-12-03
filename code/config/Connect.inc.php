@@ -3,7 +3,7 @@
 
 try {
     $pdo = new PDO(
-        'mysql:host=localhost;dbname=dbGarage;charset=utf8',
+        'mysql:host=localhost;dbname=oli_vendeur;charset=utf8',
         'root',
         'root',
         [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]
