@@ -17,10 +17,10 @@ $titre  = 'Connexion';
 
         <!-- partie contenu principal -->
         <main role="main" class="col-md-6 mx-auto px-4">
-            <h2>Connexion</h2>
+            <h2 class="auth-title">Connexion</h2>
 
             <?php if ($erreur !== ''): ?>
-                <div class="alert alert-danger" role="alert">
+                <div class="auth-error" role="alert">
                     <?= htmlspecialchars($erreur, ENT_QUOTES, 'UTF-8') ?>
                 </div>
             <?php endif; ?>

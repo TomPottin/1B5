@@ -1,0 +1,112 @@
+/* ===== Formulaire de connexion — Oli-Vendeur =====
+   Utilise les variables de la charte définies dans style.css (:root).
+   À coller à la fin de style.css, ou à charger en plus. */
+
+.auth {
+    display: flex;
+    justify-content: center;
+    padding: 40px 0 20px;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 400px;
+    background: var(--cream-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px 28px 24px;
+    box-shadow: 0 2px 10px rgba(27, 26, 61, 0.08);
+}
+
+.auth-title {
+    font-family: var(--font-title);
+    font-size: 24px;
+    text-align: center;
+}
+
+.auth-subtitle {
+    text-align: center;
+    color: var(--muted);
+    font-size: 11px;
+    margin: 6px 0 22px;
+}
+
+/* Message d'erreur (identification incorrecte) */
+.auth-error {
+    background: #fbeaea;
+    border: 1px solid #e3b1b1;
+    color: #8a1f1f;
+    border-radius: var(--radius);
+    padding: 9px 12px;
+    font-size: 11px;
+    margin-bottom: 16px;
+}
+
+/* Champs */
+.form-group { margin-bottom: 14px; }
+
+.form-group label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.form-group input[type="email"],
+.form-group input[type="text"],
+.form-group input[type="password"] {
+    width: 100%;
+    font: inherit;
+    font-size: 12px;
+    color: var(--text);
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 10px 12px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group input::placeholder { color: #b3ad98; }
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(209, 167, 74, 0.25);
+}
+
+/* Se souvenir de moi */
+.form-check {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 4px;
+}
+.form-check input { accent-color: var(--gold); }
+
+/* Bouton (réutilise .btn-primary de style.css) */
+.auth-card .btn-primary {
+    width: 100%;
+    margin-top: 14px;
+    padding: 12px;
+}
+
+/* Liens sous le formulaire */
+.auth-links {
+    margin-top: 18px;
+    text-align: center;
+    font-size: 11px;
+    color: var(--muted);
+}
+.auth-links a {
+    color: var(--navy);
+    font-weight: 700;
+    text-decoration: underline;
+}
+.auth-links a:hover { color: var(--gold-dark); }
+
+@media (max-width: 480px) {
+    .auth { padding-top: 20px; }
+    .auth-card { padding: 22px 18px; }
+}
