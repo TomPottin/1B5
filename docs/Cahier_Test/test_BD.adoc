@@ -33,7 +33,7 @@ Il vérifie que notre implémentation respecte le schéma relationnel et le dict
 | Encodage | utf8mb4
 | Client |  mariadb / mysql
 | Date d'exécution | 03/12/2026
-| Pré-requis | Base vide schéma créé au préalable avec init.sql  link:../../code/sql.init.sql[Vers init.sql]
+| Pré-requis | Base vide schéma créé au préalable avec init.sql  link:../../code/sql/init.sql[Vers init.sql]
 |===
 
 == Méthodologie
