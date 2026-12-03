@@ -44,7 +44,7 @@ CREATE TABLE Utilisateur (
     CONSTRAINT uq_user_email UNIQUE (email),
     CONSTRAINT ck_user_email CHECK (email LIKE '%_@_%._%'),
     CONSTRAINT ck_user_type CHECK (typeUser IN ('admin', 'normal'))
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB;
 
 -- ---------------------------------------------------------------------
 -- Adresse
@@ -59,7 +59,7 @@ CREATE TABLE Adresse (
     cplt       VARCHAR(100),
     CONSTRAINT pk_adresse PRIMARY KEY (idAdresse),
     CONSTRAINT ck_adresse_cp CHECK (codePostal REGEXP '^[0-9]{5}$')
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB;
 
 -- ---------------------------------------------------------------------
 -- Client
@@ -85,7 +85,7 @@ CREATE TABLE Client (
         REFERENCES Adresse (idAdresse) ON DELETE SET NULL,
     CONSTRAINT fk_client_adrliv FOREIGN KEY (idAdresseLivraison)
         REFERENCES Adresse (idAdresse) ON DELETE SET NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB;
 
 -- ---------------------------------------------------------------------
 -- Categorie
@@ -99,7 +99,7 @@ CREATE TABLE Categorie (
     CONSTRAINT ck_cat_parent CHECK (idParent IS NULL OR idParent <> idCat),
     CONSTRAINT fk_cat_parent FOREIGN KEY (idParent)
         REFERENCES Categorie (idCat) ON DELETE SET NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB;
 
 -- ---------------------------------------------------------------------
 -- Produit
@@ -120,8 +120,8 @@ CREATE TABLE Produit (
     CONSTRAINT ck_prod_stock CHECK (stock >= 0),
     CONSTRAINT ck_prod_infos CHECK (infos IS NULL OR JSON_VALID(infos)),
     CONSTRAINT fk_prod_cat FOREIGN KEY (idCat)
-        REFERENCES Categorie (idCat) ON DELETE RESTRICT
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+        REFERENCES Categorie (idCat)
+) ENGINE=InnoDB;
 
 -- ---------------------------------------------------------------------
 -- Panier
@@ -133,7 +133,7 @@ CREATE TABLE Panier (
     CONSTRAINT uq_panier_cli UNIQUE (idCli),
     CONSTRAINT fk_panier_cli FOREIGN KEY (idCli)
         REFERENCES Client (idCli) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB;
 
 CREATE TABLE ComposePanier (
     idPanier  CHAR(8)      NOT NULL,
@@ -145,7 +145,7 @@ CREATE TABLE ComposePanier (
         REFERENCES Panier (idPanier) ON DELETE CASCADE,
     CONSTRAINT fk_cp_produit FOREIGN KEY (idProduit)
         REFERENCES Produit (idProd) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB;
 
 -- ---------------------------------------------------------------------
 -- Commande
@@ -168,14 +168,14 @@ CREATE TABLE Commande (
     CONSTRAINT ck_cmd_total CHECK (total >= 0),
 
     CONSTRAINT fk_cmd_client FOREIGN KEY (idClient)
-        REFERENCES Client (idCli) ON DELETE RESTRICT,
+        REFERENCES Client (idCli),
 
     CONSTRAINT fk_cmd_adrfac FOREIGN KEY (idAdresseFacturation)
-        REFERENCES Adresse (idAdresse) ON DELETE RESTRICT,
+        REFERENCES Adresse (idAdresse),
 
     CONSTRAINT fk_cmd_adrliv FOREIGN KEY (idAdresseLivraison)
-        REFERENCES Adresse (idAdresse) ON DELETE RESTRICT
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+        REFERENCES Adresse (idAdresse)
+) ENGINE=InnoDB;
 
 CREATE TABLE ComposeCommande (
     idCommande   CHAR(8)      NOT NULL,
@@ -188,8 +188,8 @@ CREATE TABLE ComposeCommande (
     CONSTRAINT fk_cc_commande FOREIGN KEY (idCommande)
         REFERENCES Commande (idCommande) ON DELETE CASCADE,
     CONSTRAINT fk_cc_produit FOREIGN KEY (idProduit)
-        REFERENCES Produit (idProd) ON DELETE RESTRICT
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+        REFERENCES Produit (idProd)
+) ENGINE=InnoDB;
 
 -- ---------------------------------------------------------------------
 -- Reglement
@@ -210,8 +210,8 @@ CREATE TABLE Reglement (
     CONSTRAINT ck_reg_montant CHECK (montant > 0),
     CONSTRAINT ck_reg_statut CHECK (statut IN ('En attente', 'En cours', 'Validé', 'Refusé')),
     CONSTRAINT fk_reg_commande FOREIGN KEY (idCommande)
-        REFERENCES Commande (idCommande) ON DELETE RESTRICT
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+        REFERENCES Commande (idCommande)
+) ENGINE=InnoDB;
 
 -- ---------------------------------------------------------------------
 -- Carte_Bancaire
@@ -228,7 +228,7 @@ CREATE TABLE Carte_Bancaire (
     CONSTRAINT ck_carte_type CHECK (type IN ('Carte Bleue', 'Visa', 'Mastercard')),
     CONSTRAINT fk_carte_cli FOREIGN KEY (idCli)
         REFERENCES Client (idCli) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB;
 
 -- ---------------------------------------------------------------------
 -- Reduction
@@ -244,7 +244,7 @@ CREATE TABLE Reduction (
     CONSTRAINT ck_red_dates CHECK (dateFin >= dateDebut),
     CONSTRAINT fk_red_produit FOREIGN KEY (idProduit)
         REFERENCES Produit (idProd) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB;
 
 -- ---------------------------------------------------------------------
 -- Lot / ComposerLot
@@ -253,10 +253,10 @@ CREATE TABLE Lot (
     idLot                CHAR(8)      NOT NULL,
     nomLot               VARCHAR(30)  NOT NULL,
     descriptionLot       VARCHAR(255),
-    pourcentageReduction DECIMAL(3,2) NOT NULL DEFAULT 0,
+    tauxLot DECIMAL(3,2) NOT NULL DEFAULT 0,
     CONSTRAINT pk_lot PRIMARY KEY (idLot),
-    CONSTRAINT ck_lot_taux CHECK (pourcentageReduction BETWEEN 0 AND 1)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+    CONSTRAINT ck_lot_tauxlot CHECK (tauxLot BETWEEN 0 AND 1)
+) ENGINE=InnoDB;
 
 CREATE TABLE ComposerLot (
     idLot     CHAR(8)      NOT NULL,
@@ -268,7 +268,7 @@ CREATE TABLE ComposerLot (
         REFERENCES Lot (idLot) ON DELETE CASCADE,
     CONSTRAINT fk_cl_produit FOREIGN KEY (idProduit)
         REFERENCES Produit (idProd) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB;
 
 -- ---------------------------------------------------------------------
 -- Avis
@@ -288,7 +288,7 @@ CREATE TABLE Avis (
         REFERENCES Utilisateur (idUser) ON DELETE CASCADE,
     CONSTRAINT fk_avis_produit FOREIGN KEY (idProduit)
         REFERENCES Produit (idProd) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB;
 
 -- ---------------------------------------------------------------------
 -- ReponseAvis
@@ -306,7 +306,7 @@ CREATE TABLE ReponseAvis (
         REFERENCES Avis (idAvis, idUser, idProduit) ON DELETE CASCADE,
     CONSTRAINT fk_rep_userrep FOREIGN KEY (idUserRep)
         REFERENCES Utilisateur (idUser) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB;
 
 -- ---------------------------------------------------------------------
 -- PhotosProduit
@@ -318,4 +318,4 @@ CREATE TABLE PhotosProduit (
     CONSTRAINT pk_photosproduit PRIMARY KEY (idPhoto),
     CONSTRAINT fk_photo_produit FOREIGN KEY (idProduit)
         REFERENCES Produit (idProd) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB;
