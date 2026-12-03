@@ -1,0 +1,346 @@
+= Test pour la base de donnée
+
+Date: 03/12/2026 Equipe : Etienne , Anthony , Tom , Taïna 
+
+:doctype: article
+:lang: fr
+:toc: left
+:toc-title: Table des matières
+:sectnums:
+:icons: font
+:revdate: 03/12/2026
+
+== Introduction
+
+Ces tests servent a voir si la BD respectent toute les contraintes et si il n'y a pas de probléme majeur
+
+Il vérifie que notre implémentation respecte le schéma relationnel et le dictionnaire de données définis lors de la conception :
+
+* les types et contraintes de domaine (CHECK, NOT NULL, valeurs par défaut) 
+* les contraintes d'unicité (PRIMARY KEY,UNIQUE) 
+* l'intégrité référentielle (FOREIGN KEY) et ses comportements de suppression (RESTRICT, CASCADE, SET NULL) 
+* le bon fonctionnement de requêtes de jointure représentatives du besoin métier
+
+== Test
+
+[cols="1,3", options="header"]
+|===
+| Élément | Valeur
+
+| SGBD | MariaDB 
+| Moteur de stockage | InnoDB
+| Base | oli_vendeur
+| Encodage | utf8mb4
+| Client |  mariadb / mysql
+| Date d'exécution | 03/12/2026
+| Pré-requis | Base vide schéma créé au préalable avec init.sql  link:../../code/sql.init.sql[Vers init.sql]
+|===
+
+== Méthodologie
+
+Les tests sont automatisés dans un unique script SQL Chaque test est consigné dans la table test_results (colonnes section, test, resultat) avec le verdict PASS ou FAIL
+
+Deux procédures stockées font les tests :
+
+expect_ok(section, libellé, requête):
+La requête doit réussir Le test est PASS si aucune erreur SQL n'est levée
+
+expect_fail(section, libellé, requête):
+La requête doit échouer violation de contrainte Le test est PASS si une erreur SQL est levée
+
+Les tests de comportement (valeurs par défaut, cascades, jointures) sont écrits sous forme de requêtes INSERT ... SELECT qui comparent la valeur obtenue à la valeur attendue
+
+Les tests sont répartis en six groupe de test:
+
+[cols="1,3,1", options="header"]
+|===
+| groupe | Objectif | Nombre de tests
+
+| 1. Données valides | Une insertion correcte dans chacune des tables | 26
+| 2. Valeurs par défaut | Vérifier les `DEFAULT` et la lecture du JSON | 7
+| 3. Violations de contraintes | Vérifier que les données incorrectes sont rejetées | 56
+| 4. Suppressions bloquées | Vérifier les `ON DELETE RESTRICT` | 5
+| 5. Cascades et `SET NULL` | Vérifier la propagation des suppressions | 10
+| 6. Requêtes métier | Vérifier des jointures représentatives | 3
+|===
+
+== Synthèse des résultats
+
+[cols="2,1,1,1", options="header"]
+|===
+| groupe | Tests | PASS | FAIL
+
+| 1. Données valides | 26 | 26 | 0
+| 2. Valeurs par défaut | 7 | 7 | 0
+| 3. Violations de contraintes | 56 | 56 | 0
+| 4. Suppressions bloquées | 5 | 5 | 0
+| 5. Cascades et `SET NULL` | 10 | 10 | 0
+| 6. Requêtes métier | 3 | 3 | 0
+| *Total* | *107* | *107* | *0*
+|===
+
+== Détail des tests
+
+=== Groupe 1 : Insertion de données valides
+
+[cols="1,4,2,1", options="header"]
+|===
+| N° | Test | Résultat attendu | Résultat
+
+| 1.01 | Utilisateur administrateur | Insertion acceptée | PASS
+| 1.02 | Utilisateur normal (`typeUser` par défaut) | Insertion acceptée | PASS
+| 1.03 | Utilisateur normal (2e) | Insertion acceptée | PASS
+| 1.04 | Adresse complète | Insertion acceptée | PASS
+| 1.05 | Adresse avec complément `NULL` | Insertion acceptée | PASS
+| 1.06 | Client complet | Insertion acceptée | PASS
+| 1.07 | Client sans téléphone ni adresses, points par défaut | Insertion acceptée | PASS
+| 1.08 | Catégorie « Baguettes » | Insertion acceptée | PASS
+| 1.09 | Catégorie « Balais » | Insertion acceptée | PASS
+| 1.10 | Catégorie « Potions » | Insertion acceptée | PASS
+| 1.11 | Sous-catégorie (renseignement de `idParent`) | Insertion acceptée | PASS
+| 1.12 | Produit baguette avec caractéristiques JSON | Insertion acceptée | PASS
+| 1.13 | Produit balai avec caractéristiques JSON | Insertion acceptée | PASS
+| 1.14 | Produit potion (`tag` par défaut) | Insertion acceptée | PASS
+| 1.15 | Panier | Insertion acceptée | PASS
+| 1.16 | Ligne de panier (`ComposePanier`) | Insertion acceptée | PASS
+| 1.17 | Commande (statut par défaut) | Insertion acceptée | PASS
+| 1.18 | Ligne de commande (`ComposeCommande`) | Insertion acceptée | PASS
+| 1.19 | Règlement | Insertion acceptée | PASS
+| 1.20 | Carte bancaire | Insertion acceptée | PASS
+| 1.21 | Réduction sur un produit | Insertion acceptée | PASS
+| 1.22 | Lot | Insertion acceptée | PASS
+| 1.23 | Composition d'un lot (`ComposerLot`) | Insertion acceptée | PASS
+| 1.24 | Avis | Insertion acceptée | PASS
+| 1.25 | Réponse à un avis | Insertion acceptée | PASS
+| 1.26 | Photo de produit | Insertion acceptée | PASS
+|===
+
+=== Groupe 2 : Valeurs par défaut
+
+[cols="1,4,3,1", options="header"]
+|===
+| N° | Test | Résultat attendu | Résultat
+
+| 2.01 | `typeUser` non renseigné | `normal` | PASS
+| 2.02 | `pointsFidelite` non renseigné | `0` | PASS
+| 2.03 | `tag` produit non renseigné | `base` | PASS
+| 2.04 | `statut` commande non renseigné | `En attente` | PASS
+| 2.05 | `statut` règlement non renseigné | `En attente` | PASS
+| 2.06 | `date` commande non renseignée | Date du jour | PASS
+| 2.07 | Lecture du JSON (`JSON_VALUE(infos, '$.bois')`) | `houx` | PASS
+|===
+
+=== Groupe 3 : Violations de contraintes
+
+==== Utilisateur
+
+[cols="1,4,3,1", options="header"]
+|===
+| N° | Cas testé | Contrainte visée | Résultat
+
+| 3.01 | Email déjà existant | `UNIQUE` sur `email` | PASS
+| 3.02 | Email sans `@` | `CHECK` format email | PASS
+| 3.03 | `typeUser` = `root` | `CHECK` ∈ {admin, normal} | PASS
+| 3.04 | `idUser` déjà existant | `PRIMARY KEY` | PASS
+| 3.05 | Mot de passe `NULL` | `NOT NULL` | PASS
+|===
+
+==== Adresse
+
+[cols="1,4,3,1", options="header"]
+|===
+| N° | Cas testé | Contrainte visée | Résultat
+
+| 3.06 | Code postal `ABCDE` | `CHECK` 5 chiffres | PASS
+| 3.07 | Code postal à 4 chiffres | `CHECK` 5 chiffres | PASS
+|===
+
+==== Client
+
+[cols="1,4,3,1", options="header"]
+|===
+| N° | Cas testé | Contrainte visée | Résultat
+
+| 3.08 | Civilité `Z` | `CHECK` ∈ {H, F, X} | PASS
+| 3.09 | Téléphone non numérique | `CHECK` 10 chiffres | PASS
+| 3.10 | Points de fidélité négatifs | `CHECK` >= 0 | PASS
+| 3.11 | `idUser` inexistant | `FOREIGN KEY` vers `Utilisateur` | PASS
+| 3.12 | `idUser` déjà rattaché à un autre client | `UNIQUE` sur `idUser` | PASS
+| 3.13 | Adresse de livraison inexistante | `FOREIGN KEY` vers `Adresse` | PASS
+|===
+
+==== Catégorie
+
+[cols="1,4,3,1", options="header"]
+|===
+| N° | Cas testé | Contrainte visée | Résultat
+
+| 3.14 | Catégorie parente de elle-même | `CHECK` `idParent <> idCat` | PASS
+| 3.15 | Parent inexistant | `FOREIGN KEY` (auto-référence) | PASS
+| 3.16 | Nom de catégorie déjà existant | `UNIQUE` sur `nomCat` | PASS
+|===
+
+==== Produit
+
+[cols="1,4,3,1", options="header"]
+|===
+| N° | Cas testé | Contrainte visée | Résultat
+
+| 3.17 | Marque `Inconnue` | `CHECK` ∈ {Héritage, Prestige, Apprenti} | PASS
+| 3.18 | Prix égal à 0 | `CHECK` prix > 0 | PASS
+| 3.19 | Prix négatif | `CHECK` prix > 0 | PASS
+| 3.20 | Tag `promo` | `CHECK` ∈ {soldes, nouveautes, selection, base} | PASS
+| 3.21 | Stock négatif | `CHECK` stock >= 0 | PASS
+| 3.22 | Texte non JSON dans `infos` | `CHECK` `JSON_VALID` | PASS
+| 3.23 | Catégorie inexistante | `FOREIGN KEY` vers `Categorie` | PASS
+|===
+
+==== Panier et lignes de panier
+
+[cols="1,4,3,1", options="header"]
+|===
+| N° | Cas testé | Contrainte visée | Résultat
+
+| 3.24 | Second panier pour un même client | `UNIQUE` sur `idCli` | PASS
+| 3.25 | Panier d'un client inexistant | `FOREIGN KEY` vers `Client` | PASS
+| 3.26 | Quantité égale à 0 | `CHECK` quantité > 0 | PASS
+| 3.27 | Même produit deux fois dans un panier | `PRIMARY KEY` composite | PASS
+| 3.28 | Produit inexistant dans un panier | `FOREIGN KEY` vers `Produit` | PASS
+|===
+
+==== Commande et lignes de commande
+
+[cols="1,4,3,1", options="header"]
+|===
+| N° | Cas testé | Contrainte visée | Résultat
+
+| 3.29 | Statut `Perdue` | `CHECK` sur les statuts autorisés | PASS
+| 3.30 | Total négatif | `CHECK` total >= 0 | PASS
+| 3.31 | Client inexistant | `FOREIGN KEY` vers `Client` | PASS
+| 3.32 | Adresse de livraison `NULL` | `NOT NULL` | PASS
+| 3.33 | Quantité commandée égale à 0 | `CHECK` quantité > 0 | PASS
+| 3.34 | Prix unitaire égal à 0 | `CHECK` prix unitaire > 0 | PASS
+|===
+
+==== Règlement
+
+[cols="1,4,3,1", options="header"]
+|===
+| N° | Cas testé | Contrainte visée | Résultat
+
+| 3.35 | Mode de paiement `Bitcoin` | `CHECK` ∈ {Carte Bancaire, PayPal, Virement Bancaire} | PASS
+| 3.36 | Montant égal à 0 | `CHECK` montant > 0 | PASS
+| 3.37 | Statut `Annulé` | `CHECK` ∈ {En attente, En cours, Validé, Refusé} | PASS
+| 3.38 | Référence déjà utilisée | `UNIQUE` sur `reference` | PASS
+| 3.39 | Commande inexistante | `FOREIGN KEY` vers `Commande` | PASS
+|===
+
+==== Carte bancaire
+
+[cols="1,4,3,1", options="header"]
+|===
+| N° | Cas testé | Contrainte visée | Résultat
+
+| 3.40 | Chiffres non numériques (`ab12`) | `CHECK` 4 chiffres | PASS
+| 3.41 | Type `Amex` | `CHECK` ∈ {Carte Bleue, Visa, Mastercard} | PASS
+| 3.42 | Client inexistant | `FOREIGN KEY` vers `Client` | PASS
+|===
+
+==== Réduction
+
+[cols="1,4,3,1", options="header"]
+|===
+| N° | Cas testé | Contrainte visée | Résultat
+
+| 3.43 | Taux égal à 1,50 | `CHECK` taux entre 0 et 1 | PASS
+| 3.44 | Taux négatif | `CHECK` taux entre 0 et 1 | PASS
+| 3.45 | Date de fin antérieure à la date de début | `CHECK` `dateFin >= dateDebut` | PASS
+| 3.46 | Produit inexistant | `FOREIGN KEY` vers `Produit` | PASS
+|===
+
+==== Lot et composition de lot
+
+[cols="1,4,3,1", options="header"]
+|===
+| N° | Cas testé | Contrainte visée | Résultat
+
+| 3.47 | Pourcentage de réduction égal à 2,00 | `CHECK` entre 0 et 1 | PASS
+| 3.48 | Quantité de produit dans un lot égale à 0 | `CHECK` quantité > 0 | PASS
+| 3.49 | Même produit deux fois dans un lot | `PRIMARY KEY` composite | PASS
+|===
+
+==== Avis et réponses
+
+[cols="1,4,3,1", options="header"]
+|===
+| N° | Cas testé | Contrainte visée | Résultat
+
+| 3.50 | Note égale à 0 | `CHECK` note entre 1 et 5 | PASS
+| 3.51 | Note égale à 6 | `CHECK` note entre 1 et 5 | PASS
+| 3.52 | Second avis du même utilisateur sur un produit | `UNIQUE` `(idUser, idProduit)` | PASS
+| 3.53 | Commentaire de 401 caractères | `VARCHAR(400)` (mode strict) | PASS
+| 3.54 | Réponse dont le triplet (avis, auteur, produit) est incohérent | `FOREIGN KEY` composite vers `Avis` | PASS
+| 3.55 | Auteur de la réponse inexistant | `FOREIGN KEY` vers `Utilisateur` | PASS
+|===
+
+==== Photos de produit
+
+[cols="1,4,3,1", options="header"]
+|===
+| N° | Cas testé | Contrainte visée | Résultat
+
+| 3.56 | Photo d'un produit inexistant | `FOREIGN KEY` vers `Produit` | PASS
+|===
+
+=== Groupe 4 : Suppressions bloquées (`ON DELETE RESTRICT`)
+
+Chaque suppression doit être *refusée*, car des données dépendantes existent.
+
+[cols="1,4,3,1", options="header"]
+|===
+| N° | Cas testé | Raison du blocage | Résultat
+
+| 4.01 | Supprimer un produit présent dans une commande | Ligne de `ComposeCommande` | PASS
+| 4.02 | Supprimer un client ayant des commandes | Commande existante | PASS
+| 4.03 | Supprimer une catégorie contenant des produits | Produit rattaché | PASS
+| 4.04 | Supprimer une commande ayant un règlement | Règlement existant | PASS
+| 4.05 | Supprimer une adresse utilisée par une commande | Commande existante | PASS
+|===
+
+=== Groupe 5 : Suppressions en cascade et `SET NULL`
+
+Les suppressions doivent *se propager* comme prévu aux tables dépendantes.
+
+[cols="1,4,3,1", options="header"]
+|===
+| N° | Action | Résultat attendu | Résultat
+
+| 5.01 | Supprimer un utilisateur | Son client est supprimé | PASS
+| 5.02 | Supprimer un utilisateur | Son panier est supprimé | PASS
+| 5.03 | Supprimer un utilisateur | Les lignes de son panier sont supprimées | PASS
+| 5.04 | Supprimer un utilisateur | Ses cartes bancaires sont supprimées | PASS
+| 5.05 | Supprimer un avis | Ses réponses sont supprimées | PASS
+| 5.06 | Supprimer un lot | Sa composition est supprimée | PASS
+| 5.07 | Supprimer un produit sans commande | Ses photos sont supprimées | PASS
+| 5.08 | Supprimer un produit sans commande | Ses réductions sont supprimées | PASS
+| 5.09 | Supprimer une adresse de facturation d'un client | `idAdresseFacturation` du client passe à `NULL` | PASS
+| 5.10 | Supprimer une catégorie parente | `idParent` de la sous-catégorie passe à `NULL` | PASS
+|===
+
+=== Groupe 6 : Requêtes métier
+
+[cols="1,4,3,1", options="header"]
+|===
+| N° | Requête | Résultat attendu | Résultat
+
+| 6.01 | Total d'une commande comparé à la somme `qteCo * prixUnitaire` de ses lignes | Valeurs égales (79,80) | PASS
+| 6.02 | Jointure `Avis` et `ReponseAvis` via le triplet de clés | Une réponse retrouvée | PASS
+| 6.03 | Produits d'une catégorie et de ses sous-catégories | Au moins un produit | PASS
+|===
+
+=== Conclusion
+
+Les 107 tests sont validés Le schéma implémenté est conforme au dictionnaire de données : les contraintes de domaine, d'unicité et d'intégrité sont appliquées par le SGBD et les règles de suppression se comportent comme prévues
+
+
+
