@@ -1,6 +1,6 @@
+<?php require_once("../include/auth.php"); ?>
 <?php require_once("../include/head.php"); ?>
 <?php require_once("../include/header.php"); ?>
-
 
 <div class="container">
     <main role="main">

@@ -37,7 +37,7 @@
                 <span>Mon compte</span>
             </a>
 
-            <a href="panier.php" class="header-link">
+            <a href="/pages/panier.php" class="header-link">
                 <span class="icon">🛒</span>
                 <span>Panier</span>
                 <span class="cart-count"><?= $nombreArticles ?></span>
