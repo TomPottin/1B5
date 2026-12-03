@@ -137,7 +137,7 @@ TODO : MCD / schéma relationnel.
 |===
 
 === Scripts de création et de peuplement
-TODO : chemin des scripts SQL.
+Script initialisation : link:../code/init.sqlf[liens vers init.sql]
 
 == Description des composants
 
