@@ -2,7 +2,13 @@
 session_start();
 
 $erreur = $_GET['msgErreur'] ?? '';
+$ancien = $_SESSION['ancien'] ?? [];
 $titre  = 'Création du compte client';
+
+// Petite fonction pour afficher les valeurs sauvegarder
+function ancien(array $ancien, string $champ): string {
+    return htmlspecialchars($ancien[$champ] ?? '', ENT_QUOTES, 'UTF-8');
+}
 ?>
 
 <!-- partie html & head -->
@@ -30,6 +36,7 @@ $titre  = 'Création du compte client';
                                 <div class="form-group">
                                     <label for="email">Email *</label>
                                     <input type="email" class="form-control" id="email" name="email"
+                                        value="<?= ancien($ancien, 'email') ?>"
                                         placeholder="exemple@mail.fr"
                                         required autocomplete="email">
                                 </div>
@@ -48,6 +55,7 @@ $titre  = 'Création du compte client';
                                 <div class="form-group">
                                     <label for="tel">Numéro de téléphone *</label>
                                     <input type="tel" class="form-control" id="tel" name="tel"
+                                        value="<?= ancien($ancien, 'tel') ?>"
                                         placeholder="06 00 00 00 00"
                                         required autocomplete="tel">
                                 </div>
@@ -56,6 +64,7 @@ $titre  = 'Création du compte client';
                                 <div class="form-group">
                                     <label for="nom">Nom *</label>
                                     <input type="text" class="form-control" id="nom" name="nom"
+                                        value="<?= ancien($ancien, 'nom') ?>"
                                         placeholder="Votre nom"
                                         required autocomplete="nom">
                                 </div>
@@ -63,6 +72,7 @@ $titre  = 'Création du compte client';
                                 <div class="form-group">
                                     <label for="prenom">Prénom *</label>
                                     <input type="text" class="form-control" id="prenom" name="prenom"
+                                        value="<?= ancien($ancien, 'prenom') ?>"
                                         placeholder="Votre prénom"
                                         required autocomplete="prenom">
                                 </div>
@@ -70,10 +80,10 @@ $titre  = 'Création du compte client';
                                 <div class="form-group">
                                     <label for="civilite">Civilité *</label>
                                     <select id="civilite" name="civilite">
-                                        <option value="" selected>Choisir</option>
-                                        <option value="H">Homme</option>
-                                        <option value="F">Femme</option>
-                                        <option value="X">Autre</option>
+                                        <option value="" disabled <?= ($ancien['civilite'] ?? '') === '' ? 'selected' : '' ?>>Choisir</option>
+                                        <option value="H" <?= ($ancien['civilite'] ?? '') === 'H' ? 'selected' : '' ?>>Monsieur</option>
+                                        <option value="F" <?= ($ancien['civilite'] ?? '') === 'F' ? 'selected' : '' ?>>Madame</option>
+                                        <option value="X" <?= ($ancien['civilite'] ?? '') === 'X' ? 'selected' : '' ?>>Autre</option>
                                     </select>
                                 </div>
                         </div>
@@ -93,12 +103,14 @@ $titre  = 'Création du compte client';
                             <div class="form-group">
                                 <label for="ville">Ville</label>
                                 <input type="text" class="form-control" id="ville" name="ville"
+                                        value="<?= ancien($ancien, 'ville') ?>"
                                         placeholder="Votre ville"
                                          autocomplete="ville">
                             </div>
                             <div class="form-group">
                                 <label for="cp">Code Postal</label>
                                 <input type="text" class="form-control" id="cp" name="cp"
+                                        value="<?= ancien($ancien, 'cp') ?>"
                                         placeholder="Votre code postal"
                                          autocomplete="cp">
                             </div>
@@ -107,18 +119,21 @@ $titre  = 'Création du compte client';
                             <div class="form-group">
                                 <label for="rue">Ville</label>
                                 <input type="text" class="form-control" id="rue" name="rue"
+                                        value="<?= ancien($ancien, 'rue') ?>"
                                         placeholder="Votre rue"
                                          autocomplete="rue">
                             </div>
                             <div class="form-group">
                                 <label for="numero">Numéro</label>
                                 <input type="text" class="form-control" id="numero" name="numero"
+                                        value="<?= ancien($ancien, 'numero') ?>"
                                         placeholder="Numéro de l'habitation"
                                          autocomplete="numero">
                             </div>
                             <div class="form-group">
                                 <label for="complement">Complément d'adresse</label>
                                 <input type="text" class="form-control" id="complement" name="complement"
+                                        value="<?= ancien($ancien, 'complement') ?>"
                                         placeholder="Ex : Bâtiement B, 2éme étage"
                                          autocomplete="complement">
                             </div>
