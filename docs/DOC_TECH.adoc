@@ -77,13 +77,40 @@ TODO : chemin des scripts SQL.
 | `include/head.php` | TODO
 | `include/header.php` | TODO
 | `include/footer.php` | TODO
-| `include/ariane.php` | Fonction `afficherFilAriane(array)`, affiche le fil d'Ariane
+| `include/ariane.php` | Fonction `afficherFilAriane(array)`,
+| `include/cookies.php` | Fonctions `consentementSuivi()` et `afficherBandeauCookies()`
+| `actions/cookies.php` | Enregistre le choix du visiteur dans un cookie
+| `pages/Cookies.php` | Page de paramétrage des cookies
+affiche le fil d'Ariane
 |===
 
 === Fonctions
 TODO : une sous-section par fonction (signature, paramètres, retour, exemple).
 
 ==== Fil d'Ariane
+
+==== Cookies et consentement (RGPD)
+
+Le choix du visiteur est mémorisé dans le cookie `consentement_cookies`, qui vaut `tout` (suivi accepté) ou `essentiels` (suivi refusé). Il est valable 6 mois.
+
+[cols="1h,3", frame=all, grid=all]
+|===
+| Fichier | `include/cookies.php`
+| `afficherBandeauCookies()` | Affiche le bandeau si le cookie n'existe pas (appelée dans `header.php`)
+| `consentementSuivi()` | Retourne `true` si le visiteur a accepté les cookies de suivi
+|===
+
+===== Fonctionnement
+
+* Les boutons envoient le choix en `POST` à `actions/cookies.php`.
+* `actions/cookies.php` enregistre le cookie avec `setcookie()`, puis redirige vers la page d'origine.
+* Avant de déposer un cookie de suivi, il faut tester `if (consentementSuivi())`.
+
+===== Contraintes
+
+* `setcookie()` doit être appelée avant tout affichage HTML.
+* Le chemin `/` du cookie est obligatoire pour qu'il soit valable sur tout le site.
+* L'adresse de redirection n'est acceptée que si elle est interne au site.
 
 ===== Description
 
@@ -150,7 +177,7 @@ TODO
 TODO : fichiers et variables à adapter.
 
 == Tests
-Voir le document `tests-fil-ariane.adoc` et TODO : autres campagnes de tests.
+Voir les documents `tests-fil-ariane.adoc`, `cookies.adoc` et TODO : autres campagnes de tests.
 
 == Conventions de développement
 TODO : nommage, organisation Git (branches, issues), commentaires PHPDoc.

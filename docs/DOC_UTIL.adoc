@@ -77,6 +77,25 @@ TODO : modifier ses informations, mot de passe, adresses.
 == Espace vendeur / administrateur
 TODO : à supprimer si non concerné.
 
+== Gérer ses cookies
+
+Lors de votre première visite, un bandeau s'affiche en bas de la page. Les cookies essentiels sont toujours actifs. Les cookies de suivi (par exemple les derniers produits consultés) ne sont déposés qu'avec votre accord.
+
+=== Faire son choix
+
+. Cliquez sur « Accepter » pour autoriser tous les cookies.
+. Ou cliquez sur « Paramétrer », cochez ou décochez les cookies de suivi, puis cliquez sur « Enregistrer mon choix ».
+
+=== Modifier son choix
+
+. Cliquez sur « Gérer mes cookies » dans le pied de page.
+. Modifiez votre choix, puis cliquez sur « Enregistrer mon choix ».
+
+==== À savoir
+
+* Votre choix est mémorisé pendant 6 mois.
+* Si vous supprimez les cookies de votre navigateur, le bandeau réapparaît.
+
 == Messages d'erreur et solutions
 
 [cols="1,2,2", options="header"]
