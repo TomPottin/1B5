@@ -28,16 +28,20 @@ $titre  = 'Connexion';
             <form action="../actions/TraitConnextion.php" method="POST">
                 <div class="form-group">
                     <label for="email">Email</label>
-                    <input type="text" class="form-control" id="email" name="email"
-                           value="<?= htmlspecialchars('Joe', ENT_QUOTES, 'UTF-8') ?>"
+                    <input type="email" class="form-control" id="email" name="email"
+                           placeholder="exemple@mail.fr"
                            required autocomplete="username">
                 </div>
 
                 <div class="form-group">
                     <label for="password">Mot de passe</label>
                     <input type="password" class="form-control" id="password" name="password"
-                           value="<?= htmlspecialchars('Biden', ENT_QUOTES, 'UTF-8') ?>"
+                           placeholder="Votre mot de passe""
                            required autocomplete="current-password">
+                </div>
+
+                <div class="create-compte">
+                    <a href="FormCreateCompte.php">Aucun compte ?</a>
                 </div>
 
                 <button type="submit" class="btn btn-primary" name="envoie">Se connecter</button>
