@@ -52,11 +52,11 @@ CREATE TABLE Utilisateur (
 CREATE TABLE Adresse (
     idAdresse  CHAR(8)      NOT NULL,
     pays       VARCHAR(45)  NOT NULL,
-    ville      VARCHAR(163) NOT NULL,
+    ville      VARCHAR(200) NOT NULL,
     codePostal CHAR(5)      NOT NULL,
-    rue        VARCHAR(50)  NOT NULL,
+    rue        VARCHAR(200)  NOT NULL,
     numero     VARCHAR(4)   NOT NULL,
-    cplt       VARCHAR(100),
+    cplt       VARCHAR(500),
     CONSTRAINT pk_adresse PRIMARY KEY (idAdresse),
     CONSTRAINT ck_adresse_cp CHECK (codePostal REGEXP '^[0-9]{5}$')
 ) ENGINE=InnoDB;
@@ -67,8 +67,8 @@ CREATE TABLE Adresse (
 CREATE TABLE Client (
     idCli                CHAR(8)      NOT NULL,
     civilite             CHAR(1)      NOT NULL,
-    nom                  VARCHAR(30)  NOT NULL,
-    prenom               VARCHAR(30)  NOT NULL,
+    nom                  VARCHAR(200)  NOT NULL,
+    prenom               VARCHAR(200)  NOT NULL,
     telephone            CHAR(10),
     pointsFidelite       DECIMAL(8,0) NOT NULL DEFAULT 0,
     idAdresseFacturation CHAR(8),

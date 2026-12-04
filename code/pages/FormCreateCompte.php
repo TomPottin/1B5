@@ -23,7 +23,7 @@ $titre  = 'Création du compte client';
                 </div>
             <?php endif; ?>
         
-            <form action="../actions/TraitConnextion.php" method="POST">
+            <form action="../actions/TraitCreateCompte.php" method="POST">
                 <div class="bloc">
                     <div class="sous-blocs">
                         <div class="sous-bloc">
@@ -73,7 +73,7 @@ $titre  = 'Création du compte client';
                                         <option value="" selected>Choisir</option>
                                         <option value="H">Homme</option>
                                         <option value="F">Femme</option>
-                                        <option value="A">Autre</option>
+                                        <option value="X">Autre</option>
                                     </select>
                                 </div>
                         </div>
@@ -83,7 +83,7 @@ $titre  = 'Création du compte client';
                 <div class="bloc">
                     <div class="sous-blocs">
                         <div class="sous-bloc">
-                            <h2 class="sous-bloc-titre">Adresse</h2>
+                            <h2 class="sous-bloc-titre">Adresse (optionnel)</h2>
                             <div class="form-group">
                                 <label for="pays">Pays</label>
                                 <select name="pays">
@@ -94,13 +94,13 @@ $titre  = 'Création du compte client';
                                 <label for="ville">Ville</label>
                                 <input type="text" class="form-control" id="ville" name="ville"
                                         placeholder="Votre ville"
-                                        required autocomplete="ville">
+                                         autocomplete="ville">
                             </div>
                             <div class="form-group">
                                 <label for="cp">Code Postal</label>
                                 <input type="text" class="form-control" id="cp" name="cp"
                                         placeholder="Votre code postal"
-                                        required autocomplete="cp">
+                                         autocomplete="cp">
                             </div>
                         </div>
                         <div class="sous-bloc">
@@ -108,24 +108,24 @@ $titre  = 'Création du compte client';
                                 <label for="rue">Ville</label>
                                 <input type="text" class="form-control" id="rue" name="rue"
                                         placeholder="Votre rue"
-                                        required autocomplete="rue">
+                                         autocomplete="rue">
                             </div>
                             <div class="form-group">
                                 <label for="numero">Numéro</label>
                                 <input type="text" class="form-control" id="numero" name="numero"
                                         placeholder="Numéro de l'habitation"
-                                        required autocomplete="numero">
+                                         autocomplete="numero">
                             </div>
                             <div class="form-group">
                                 <label for="complement">Complément d'adresse</label>
                                 <input type="text" class="form-control" id="complement" name="complement"
                                         placeholder="Ex : Bâtiement B, 2éme étage"
-                                        required autocomplete="complement">
+                                         autocomplete="complement">
                             </div>
-                        </div>
-                        
-
-                        
+                        </div>                        
+                    </div>
+                    <div class="inscription-actions">
+                        <button type="submit" class="btn btn-primary" name="envoie">S'inscrire</button>
                     </div>
                 </div>
             </form>
