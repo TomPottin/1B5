@@ -1,0 +1,200 @@
+/* ===== Formulaire de création de compte — Oli-Vendeur =====
+   Utilise les variables de la charte définies dans style.css (:root).
+   Structure :
+     .inscription
+       .bloc                      (gros bloc 1 : Mon compte)
+         .sous-blocs
+           .sous-bloc             (identifiants : email, mdp, re-mdp)
+           .sous-bloc             (identité : civilité, nom, prénom, tél)
+       .bloc                      (gros bloc 2 : Adresse)
+       .inscription-actions       (bouton + lien)
+*/
+
+.inscription {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 24px 16px 32px;
+}
+
+.inscription-titre {
+    font-family: var(--font-title);
+    font-size: clamp(26px, 5vw, 34px);
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+/* ---------- Message d'erreur ---------- */
+.inscription .auth-error {
+    background: #fbeaea;
+    border: 1px solid #e3b1b1;
+    color: #8a1f1f;
+    border-radius: var(--radius);
+    padding: 12px 16px;
+    font-size: 15px;
+    margin-bottom: 20px;
+    overflow-wrap: anywhere;
+}
+
+/* ---------- Gros blocs ---------- */
+.bloc {
+    padding: 24px;
+    margin-bottom: 24px;
+}
+
+.bloc-titre {
+    font-family: var(--font-title);
+    font-size: clamp(20px, 3.5vw, 24px);
+    color: var(--navy);
+    margin: 0 0 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--gold);
+}
+
+/* ---------- Sous-blocs (2 colonnes sur grand écran) ---------- */
+.sous-blocs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;   /* deux colonnes côte à côte */
+    gap: 24px;
+}
+
+.sous-bloc {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+}
+
+.sous-bloc-titre {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--navy);
+    margin: 0 0 16px;
+}
+
+/* ---------- Champs ---------- */
+.inscription .form-group {
+    margin-bottom: 18px;
+    min-width: 0;                           /* évite le débordement dans la grille */
+}
+
+.inscription .form-group:last-child { margin-bottom: 0; }
+
+.inscription .form-group label {
+    display: block;
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+/* astérisque des champs obligatoires : <span class="requis">*</span> */
+.inscription .requis { color: #8a1f1f; }
+
+.inscription .form-group input[type="email"],
+.inscription .form-group input[type="text"],
+.inscription .form-group input[type="tel"],
+.inscription .form-group input[type="password"],
+.inscription .form-group select {
+    width: 100%;
+    min-height: 52px;
+    font: inherit;
+    font-size: 17px;                        /* 16px min : évite le zoom auto sur iOS */
+    color: var(--text);
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 16px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.inscription .form-group select {
+    cursor: pointer;
+    padding-right: 36px;
+}
+
+.inscription .form-group input::placeholder { color: #8f8a78; }
+
+.inscription .form-group input:focus,
+.inscription .form-group select:focus {
+    outline: none;
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(209, 167, 74, 0.25);
+}
+
+/* Champ invalide, seulement après saisie */
+.inscription .form-group input:not(:placeholder-shown):invalid {
+    border-color: #c0392b;
+}
+
+/* Petite aide sous un champ : <small class="aide">...</small> */
+.inscription .aide {
+    display: block;
+    margin-top: 6px;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+/* ---------- Ligne de champs côte à côte (nom/prénom, ville/CP, rue/numéro) ---------- */
+.ligne {
+    display: grid;
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.ligne .form-group { margin-bottom: 0; }
+
+.ligne-2    { grid-template-columns: 1fr 1fr; }          /* nom | prénom        */
+.ligne-cp   { grid-template-columns: 1fr 2fr; }          /* code postal | ville */
+.ligne-rue  { grid-template-columns: 1fr 3fr; }          /* numéro | rue        */
+
+/* ---------- Boutons ---------- */
+.inscription-actions {
+    text-align: center;
+    margin-top: 8px;
+}
+
+.inscription-actions .btn-primary {
+    width: 100%;
+    max-width: 420px;
+    min-height: 52px;
+    font-size: 17px;
+    padding: 14px;
+}
+
+.inscription-actions .lien-retour {
+    display: inline-block;
+    margin-top: 16px;
+    padding: 8px 4px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--navy);
+    transition: color 0.2s;
+}
+.inscription-actions .lien-retour:hover {
+    color: var(--gold-dark);
+    text-decoration: underline;
+}
+
+/* ---------- Tablette : sous-blocs empilés ---------- */
+@media (max-width: 860px) {
+    .sous-blocs { grid-template-columns: 1fr; }
+}
+
+/* ---------- Mobile : tout en une colonne ---------- */
+@media (max-width: 560px) {
+    .inscription { padding: 16px 12px 24px; }
+    .bloc { padding: 16px 14px; box-shadow: none; }
+    .sous-bloc { padding: 14px; }
+
+    .ligne-2,
+    .ligne-cp,
+    .ligne-rue { grid-template-columns: 1fr; }
+
+    .ligne { gap: 18px; }
+    .inscription .form-group label { font-size: 14px; }
+}
+
+/* ---------- Respect de la préférence "moins d'animations" ---------- */
+@media (prefers-reduced-motion: reduce) {
+    .inscription * { transition: none !important; }
+}

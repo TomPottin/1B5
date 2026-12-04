@@ -13,4 +13,3 @@
     <link rel="stylesheet" href="../assets/css/styleCreateCompte.css">
 
 </head>
-</html>

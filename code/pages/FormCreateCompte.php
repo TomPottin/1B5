@@ -13,38 +13,125 @@ $titre  = 'Création du compte client';
 
 <!-- Conteneur principal -->
 <div class="container flex-grow-1">
-    <div class="row">
-
         <!-- partie contenu principal -->
-        <main role="main" class="col-md-6 mx-auto px-4">
-            <h2 class="auth-title">Création du compte client</h2>
+        <main role="main" class="inscription">
+            <h2 class="inscription-titre">Création du compte client</h2>
 
             <?php if ($erreur !== ''): ?>
                 <div class="auth-error" role="alert">
                     <?= htmlspecialchars($erreur, ENT_QUOTES, 'UTF-8') ?>
                 </div>
             <?php endif; ?>
-
+        
             <form action="../actions/TraitConnextion.php" method="POST">
-                <div class="form-group">
-                    <label for="login">Login</label>
-                    <input type="text" class="form-control" id="login" name="login"
-                           value="<?= htmlspecialchars('Joe', ENT_QUOTES, 'UTF-8') ?>"
-                           required autocomplete="username">
-                </div>
+                <div class="bloc">
+                    <div class="sous-blocs">
+                        <div class="sous-bloc">
+                                <div class="form-group">
+                                    <label for="email">Email *</label>
+                                    <input type="email" class="form-control" id="email" name="email"
+                                        placeholder="exemple@mail.fr"
+                                        required autocomplete="email">
+                                </div>
 
-                <div class="form-group">
-                    <label for="password">Mot de passe</label>
-                    <input type="password" class="form-control" id="password" name="password"
-                           value="<?= htmlspecialchars('Biden', ENT_QUOTES, 'UTF-8') ?>"
-                           required autocomplete="current-password">
-                </div>
+                                <div class="form-group">
+                                    <label for="password">Mot de passe *</label>
+                                    <input type="password" class="form-control" id="password" name="password"
+                                        placeholder="Votre mot de passe"
+                                        required autocomplete="current-password">
+                                </div>
+                                <div class="form-group">
+                                    <input type="password" class="form-control" id="repassword" name="repassword"
+                                        placeholder="Mot de passe indentique"
+                                        required autocomplete="current-password">
+                                </div>
+                                <div class="form-group">
+                                    <label for="tel">Numéro de téléphone *</label>
+                                    <input type="tel" class="form-control" id="tel" name="tel"
+                                        placeholder="06 00 00 00 00"
+                                        required autocomplete="tel">
+                                </div>
+                        </div>
+                        <div class="sous-bloc">
+                                <div class="form-group">
+                                    <label for="nom">Nom *</label>
+                                    <input type="text" class="form-control" id="nom" name="nom"
+                                        placeholder="Votre nom"
+                                        required autocomplete="nom">
+                                </div>
 
-                <button type="submit" class="btn btn-primary" name="envoie">Se connecter</button>
+                                <div class="form-group">
+                                    <label for="prenom">Prénom *</label>
+                                    <input type="text" class="form-control" id="prenom" name="prenom"
+                                        placeholder="Votre prénom"
+                                        required autocomplete="prenom">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="civilite">Civilité *</label>
+                                    <select id="civilite" name="civilite">
+                                        <option value="" selected>Choisir</option>
+                                        <option value="H">Homme</option>
+                                        <option value="F">Femme</option>
+                                        <option value="A">Autre</option>
+                                    </select>
+                                </div>
+                        </div>
+                    </div>  
+                </div>
+                <h3></h3>
+                <div class="bloc">
+                    <div class="sous-blocs">
+                        <div class="sous-bloc">
+                            <h2 class="sous-bloc-titre">Adresse</h2>
+                            <div class="form-group">
+                                <label for="pays">Pays</label>
+                                <select name="pays">
+                                    <?php require_once '../include/pays.php'; ?>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="ville">Ville</label>
+                                <input type="text" class="form-control" id="ville" name="ville"
+                                        placeholder="Votre ville"
+                                        required autocomplete="ville">
+                            </div>
+                            <div class="form-group">
+                                <label for="cp">Code Postal</label>
+                                <input type="text" class="form-control" id="cp" name="cp"
+                                        placeholder="Votre code postal"
+                                        required autocomplete="cp">
+                            </div>
+                        </div>
+                        <div class="sous-bloc">
+                            <div class="form-group">
+                                <label for="rue">Ville</label>
+                                <input type="text" class="form-control" id="rue" name="rue"
+                                        placeholder="Votre rue"
+                                        required autocomplete="rue">
+                            </div>
+                            <div class="form-group">
+                                <label for="numero">Numéro</label>
+                                <input type="text" class="form-control" id="numero" name="numero"
+                                        placeholder="Numéro de l'habitation"
+                                        required autocomplete="numero">
+                            </div>
+                            <div class="form-group">
+                                <label for="complement">Complément d'adresse</label>
+                                <input type="text" class="form-control" id="complement" name="complement"
+                                        placeholder="Ex : Bâtiement B, 2éme étage"
+                                        required autocomplete="complement">
+                            </div>
+                        </div>
+                        
+
+                        
+                    </div>
+                </div>
             </form>
+
         </main>
 
-    </div>
 </div>
 
 <!-- Pied de page & fin html -->
