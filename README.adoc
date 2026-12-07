@@ -18,19 +18,19 @@ Ce dépôt contient les travaux réalisés par notre groupe (G1B5) dans le cadre
 |===
 | Étudiant | Rôle principal | Responsabilités
 
-| Etienne Massonnet
+| Etienne Massonnet (@eyetn)
 | Scrum Master / Développeur
 | Suivi de la méthodologie Agile, organisation des activités Scrum et participation au développement.
 
-| Tom Pottin
+| Tom Pottin (TomPottin)
 | Product Owner / Développeur
 | Gestion du Product Backlog, définition des priorités et participation au développement.
 
-| Anthony Andrade-de-Sa
+| Anthony Andrade-de-Sa (Spirit7787I)
 | Développeur
 | Conception, développement et tests de l'application.
 
-| Taïna Louiserre
+| Taïna Louiserre (tanoulou-debug)
 | Développeuse
 | Conception, développement et tests de l'application.
 |===
