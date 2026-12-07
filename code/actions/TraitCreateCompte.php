@@ -4,6 +4,7 @@ require __DIR__ . '/../config/Connect.inc.php';
 
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $erreur="";
     /*Donnée du POST*/
     $email      = htmlspecialchars(trim($_POST['email'] ?? ''));
     $password   = htmlspecialchars(trim($_POST['password'] ?? ''));
@@ -86,29 +87,39 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if($erreur !== ""){
         header('Location: ../pages/FormCreateCompte.php?msgErreur=' . urlencode($erreur));
         exit();
-    }else{
-        if($nbRemplis !== 0){
-            $max = (int) $pdo->query("SELECT MAX(idAdresse) FROM Adresse")->fetchColumn();
-            $requete = $pdo->prepare("INSERT INTO utilisateurs (idAdresse,pays,ville,codePostal,rue,numero,cplt) VALUES ();");
-            $requete->execute([]);
-            $ligne = $requete->fetch(PDO::FETCH_ASSOC);
+    }else {
+        try {
+            $pdo->beginTransaction();
+
+            $idAdresse = null;
+            if ($nbRemplis !== 0) {
+                $requete = $pdo->prepare("INSERT INTO Adresse (pays,ville,codePostal,rue,numero,cplt) VALUES (?,?,?,?,?,?);");
+                $requete->execute([$pays, $ville, $cp, $rue, $numero, $complement]);
+                $idAdresse = (int) $pdo->lastInsertId();
+            }
+
+            $requete = $pdo->prepare("INSERT INTO Utilisateur (email,mdpHashed,typeUser) VALUES (?,?,?);");
+            $password = md5($password);
+            $requete->execute([$email, $password, 'normal']);
+            $idUser = (int) $pdo->lastInsertId();
+
+            $requete = $pdo->prepare("INSERT INTO Client (civilite,nom,prenom,telephone,pointsFidelite,idAdresseLivraison,idUser) VALUES (?,?,?,?,?,?,?);");
+            $requete->execute([$civilite, $nom, $prenom, $tel, 0, $idAdresse, $idUser]);
+
+            $pdo->commit();
+        } catch (PDOException $e) {
+            if ($pdo->inTransaction()) {
+                $pdo->rollBack();
+            }
+            header('Location: ../pages/FormCreateCompte.php?msgErreur=' . urlencode("Erreur SQL : " . $e->getMessage()));
+            exit();
         }
-        // ! A faire : requete pour ajouter l'adresse, l'utilisateur , et le client
     }
 
-    
-    
-    
-    
-    
-    
-    
     unset($_SESSION['ancien']);
     session_regenerate_id(true);
     $_SESSION['authentifie'] = true;
     $_SESSION['idUser'] = $idUser;
-    header('Location: ../index.php');
+    header('Location: ../pages/Compte.php');
     exit();
-
-
 }
