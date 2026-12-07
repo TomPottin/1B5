@@ -49,7 +49,7 @@ function ancien(array $ancien, string $champ): string {
                                 </div>
                                 <div class="form-group">
                                     <input type="password" class="form-control" id="repassword" name="repassword"
-                                        placeholder="Mot de passe indentique"
+                                        placeholder="Mot de passe identique"
                                         required autocomplete="current-password">
                                 </div>
                                 <div class="form-group">
@@ -87,9 +87,9 @@ function ancien(array $ancien, string $champ): string {
                                     </select>
                                 </div>
                         </div>
-                    </div>  
+                    </div> 
+                    <p class="aide">* signifie obligatoire</p> 
                 </div>
-                <h3></h3>
                 <div class="bloc">
                     <div class="sous-blocs">
                         <div class="sous-bloc">
@@ -134,7 +134,7 @@ function ancien(array $ancien, string $champ): string {
                                 <label for="complement">Complément d'adresse</label>
                                 <input type="text" class="form-control" id="complement" name="complement"
                                         value="<?= ancien($ancien, 'complement') ?>"
-                                        placeholder="Ex : Bâtiement B, 2éme étage"
+                                        placeholder="Ex : Bâtiment B, 2éme étage"
                                          autocomplete="complement">
                             </div>
                         </div>                        

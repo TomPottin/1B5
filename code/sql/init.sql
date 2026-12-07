@@ -36,7 +36,7 @@ SET FOREIGN_KEY_CHECKS = 1;
 -- Utilisateur
 -- ---------------------------------------------------------------------
 CREATE TABLE Utilisateur (
-    idUser     CHAR(8)      NOT NULL,
+    idUser     INT AUTO_INCREMENT NOT NULL,
     email      VARCHAR(30)  NOT NULL,
     mdpHashed  VARCHAR(255) NOT NULL,
     typeUser   CHAR(6)      NOT NULL DEFAULT 'normal',
@@ -50,7 +50,7 @@ CREATE TABLE Utilisateur (
 -- Adresse
 -- ---------------------------------------------------------------------
 CREATE TABLE Adresse (
-    idAdresse  CHAR(8)      NOT NULL,
+    idAdresse  INT AUTO_INCREMENT      NOT NULL,
     pays       VARCHAR(45)  NOT NULL,
     ville      VARCHAR(200) NOT NULL,
     codePostal CHAR(5)      NOT NULL,
@@ -65,15 +65,15 @@ CREATE TABLE Adresse (
 -- Client
 -- ---------------------------------------------------------------------
 CREATE TABLE Client (
-    idCli                CHAR(8)      NOT NULL,
+    idCli                INT AUTO_INCREMENT      NOT NULL,
     civilite             CHAR(1)      NOT NULL,
     nom                  VARCHAR(200)  NOT NULL,
     prenom               VARCHAR(200)  NOT NULL,
     telephone            CHAR(10),
     pointsFidelite       DECIMAL(8,0) NOT NULL DEFAULT 0,
-    idAdresseFacturation CHAR(8),
-    idAdresseLivraison   CHAR(8),
-    idUser               CHAR(8)      NOT NULL,
+    idAdresseFacturation INT ,
+    idAdresseLivraison   INT ,
+    idUser               INT       NOT NULL,
     CONSTRAINT pk_client PRIMARY KEY (idCli),
     CONSTRAINT uq_client_user UNIQUE (idUser),
     CONSTRAINT ck_client_civ CHECK (civilite IN ('H', 'F', 'X')),
@@ -91,9 +91,9 @@ CREATE TABLE Client (
 -- Categorie
 -- ---------------------------------------------------------------------
 CREATE TABLE Categorie (
-    idCat    CHAR(8)     NOT NULL,
+    idCat    INT AUTO_INCREMENT     NOT NULL,
     nomCat   VARCHAR(30) NOT NULL,
-    idParent CHAR(8),
+    idParent INT ,
     CONSTRAINT pk_categorie PRIMARY KEY (idCat),
     CONSTRAINT uq_categorie_nom UNIQUE (nomCat),
     CONSTRAINT fk_cat_parent FOREIGN KEY (idParent)
@@ -104,14 +104,14 @@ CREATE TABLE Categorie (
 -- Produit
 -- ---------------------------------------------------------------------
 CREATE TABLE Produit (
-    idProd  CHAR(8)       NOT NULL,
+    idProd  INT AUTO_INCREMENT      NOT NULL,
     nomP    VARCHAR(30)   NOT NULL,
     marque  VARCHAR(10)   NOT NULL,
     prix    DECIMAL(8,2)  NOT NULL,
     tag     VARCHAR(10)   NOT NULL DEFAULT 'base',
     stock   DECIMAL(4,0)  NOT NULL DEFAULT 0,
     infos   JSON,
-    idCat   CHAR(8)       NOT NULL,
+    idCat   INT        NOT NULL,
     CONSTRAINT pk_produit PRIMARY KEY (idProd),
     CONSTRAINT ck_prod_marque CHECK (marque IN ('Héritage', 'Prestige', 'Apprenti')),
     CONSTRAINT ck_prod_prix CHECK (prix > 0),
@@ -126,8 +126,8 @@ CREATE TABLE Produit (
 -- Panier
 -- ---------------------------------------------------------------------
 CREATE TABLE Panier (
-    idPanier CHAR(8) NOT NULL,
-    idCli    CHAR(8) NOT NULL,
+    idPanier INT AUTO_INCREMENT NOT NULL,
+    idCli    INT  NOT NULL,
     CONSTRAINT pk_panier PRIMARY KEY (idPanier),
     CONSTRAINT uq_panier_cli UNIQUE (idCli),
     CONSTRAINT fk_panier_cli FOREIGN KEY (idCli)
@@ -135,8 +135,8 @@ CREATE TABLE Panier (
 ) ENGINE=InnoDB;
 
 CREATE TABLE ComposePanier (
-    idPanier  CHAR(8)      NOT NULL,
-    idProduit CHAR(8)      NOT NULL,
+    idPanier  INT       NOT NULL,
+    idProduit INT       NOT NULL,
     qtePa     DECIMAL(2,0) NOT NULL,
     CONSTRAINT pk_composepanier PRIMARY KEY (idPanier, idProduit),
     CONSTRAINT ck_cp_qte CHECK (qtePa > 0),
@@ -150,10 +150,10 @@ CREATE TABLE ComposePanier (
 -- Commande
 -- ---------------------------------------------------------------------
 CREATE TABLE Commande (
-    idCommande           CHAR(8)      NOT NULL,
-    idClient             CHAR(8)      NOT NULL,
-    idAdresseFacturation CHAR(8)      NOT NULL,
-    idAdresseLivraison   CHAR(8)      NOT NULL,
+    idCommande           INT AUTO_INCREMENT      NOT NULL,
+    idClient             INT      NOT NULL,
+    idAdresseFacturation INT      NOT NULL,
+    idAdresseLivraison   INT      NOT NULL,
     statut               VARCHAR(30)  NOT NULL DEFAULT 'En attente',
     date                 DATE         NOT NULL DEFAULT (CURRENT_DATE),
     total                DECIMAL(8,2) NOT NULL DEFAULT 0,
@@ -177,8 +177,8 @@ CREATE TABLE Commande (
 ) ENGINE=InnoDB;
 
 CREATE TABLE ComposeCommande (
-    idCommande   CHAR(8)      NOT NULL,
-    idProduit    CHAR(8)      NOT NULL,
+    idCommande   INT       NOT NULL,
+    idProduit    INT       NOT NULL,
     qteCo        DECIMAL(2,0) NOT NULL,
     prixUnitaire DECIMAL(8,2) NOT NULL,
     CONSTRAINT pk_composecommande PRIMARY KEY (idCommande, idProduit),
@@ -194,13 +194,13 @@ CREATE TABLE ComposeCommande (
 -- Reglement
 -- ---------------------------------------------------------------------
 CREATE TABLE Reglement (
-    idReglement   CHAR(8)      NOT NULL,
+    idReglement   INT AUTO_INCREMENT      NOT NULL,
     reference     VARCHAR(30)  NOT NULL,
     modePaiement  VARCHAR(30)  NOT NULL,
     montant       DECIMAL(8,2) NOT NULL,
     dateReglement DATE         NOT NULL DEFAULT (CURRENT_DATE),
     statut        VARCHAR(30)  NOT NULL DEFAULT 'En attente',
-    idCommande    CHAR(8)      NOT NULL,
+    idCommande    INT      NOT NULL,
     CONSTRAINT pk_reglement PRIMARY KEY (idReglement),
     CONSTRAINT uq_reg_reference UNIQUE (reference),
     CONSTRAINT ck_reg_mode CHECK (modePaiement IN (
@@ -216,8 +216,8 @@ CREATE TABLE Reglement (
 -- Carte_Bancaire
 -- ---------------------------------------------------------------------
 CREATE TABLE Carte_Bancaire (
-    idCarte      CHAR(8)     NOT NULL,
-    idCli        CHAR(8)     NOT NULL,
+    idCarte      INT AUTO_INCREMENT     NOT NULL,
+    idCli        INT     NOT NULL,
     nomTitulaire VARCHAR(30) NOT NULL,
     chiffres     CHAR(4)     NOT NULL,
     dateExp      DATE        NOT NULL,
@@ -233,8 +233,8 @@ CREATE TABLE Carte_Bancaire (
 -- Reduction
 -- ---------------------------------------------------------------------
 CREATE TABLE Reduction (
-    idReduc   CHAR(8)      NOT NULL,
-    idProduit CHAR(8)      NOT NULL,
+    idReduc   INT AUTO_INCREMENT      NOT NULL,
+    idProduit INT       NOT NULL,
     taux      DECIMAL(3,2) NOT NULL,
     dateDebut DATE         NOT NULL,
     dateFin   DATE         NOT NULL,
@@ -249,7 +249,7 @@ CREATE TABLE Reduction (
 -- Lot / ComposerLot
 -- ---------------------------------------------------------------------
 CREATE TABLE Lot (
-    idLot                CHAR(8)      NOT NULL,
+    idLot                INT AUTO_INCREMENT      NOT NULL,
     nomLot               VARCHAR(30)  NOT NULL,
     descriptionLot       VARCHAR(255),
     tauxLot DECIMAL(3,2) NOT NULL DEFAULT 0,
@@ -258,8 +258,8 @@ CREATE TABLE Lot (
 ) ENGINE=InnoDB;
 
 CREATE TABLE ComposerLot (
-    idLot     CHAR(8)      NOT NULL,
-    idProduit CHAR(8)      NOT NULL,
+    idLot     INT       NOT NULL,
+    idProduit INT      NOT NULL,
     qte       DECIMAL(2,0) NOT NULL,
     CONSTRAINT pk_composerlot PRIMARY KEY (idLot, idProduit),
     CONSTRAINT ck_cl_qte CHECK (qte > 0),
@@ -273,9 +273,9 @@ CREATE TABLE ComposerLot (
 -- Avis
 -- ---------------------------------------------------------------------
 CREATE TABLE Avis (
-    idAvis      CHAR(8)      NOT NULL,
-    idUser      CHAR(8)      NOT NULL,
-    idProduit   CHAR(8)      NOT NULL,
+    idAvis      INT AUTO_INCREMENT      NOT NULL,
+    idUser      INT       NOT NULL,
+    idProduit   INT       NOT NULL,
     note        DECIMAL(1,0) NOT NULL,
     commentaire VARCHAR(400),
     date        DATE         NOT NULL DEFAULT (CURRENT_DATE),
@@ -293,11 +293,11 @@ CREATE TABLE Avis (
 -- ReponseAvis
 -- ---------------------------------------------------------------------
 CREATE TABLE ReponseAvis (
-    idReponse  CHAR(8)      NOT NULL,
-    idAvis     CHAR(8)      NOT NULL,
-    idUserOG   CHAR(8)      NOT NULL,
-    idProduit  CHAR(8)      NOT NULL,
-    idUserRep  CHAR(8)      NOT NULL,
+    idReponse  INT AUTO_INCREMENT      NOT NULL,
+    idAvis     INT       NOT NULL,
+    idUserOG   INT      NOT NULL,
+    idProduit  INT       NOT NULL,
+    idUserRep  INT      NOT NULL,
     texte      VARCHAR(400) NOT NULL,
     dateRep    DATE         NOT NULL DEFAULT (CURRENT_DATE),
     CONSTRAINT pk_reponseavis PRIMARY KEY (idReponse),
@@ -311,9 +311,9 @@ CREATE TABLE ReponseAvis (
 -- PhotosProduit
 -- ---------------------------------------------------------------------
 CREATE TABLE PhotosProduit (
-    idPhoto   CHAR(8)     NOT NULL,
+    idPhoto   INT AUTO_INCREMENT     NOT NULL,
     photo     MEDIUMBLOB NOT NULL,
-    idProduit CHAR(8)     NOT NULL,
+    idProduit INT      NOT NULL,
     CONSTRAINT pk_photosproduit PRIMARY KEY (idPhoto),
     CONSTRAINT fk_photo_produit FOREIGN KEY (idProduit)
         REFERENCES Produit (idProd) ON DELETE CASCADE

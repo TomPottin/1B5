@@ -56,12 +56,12 @@
     display: grid;
     grid-template-columns: 1fr 1fr;   /* deux colonnes côte à côte */
     gap: 24px;
-}
-
-.sous-bloc {
     background: #fff;
     border: 1px solid var(--border);
     border-radius: var(--radius);
+}
+
+.sous-bloc {
     padding: 20px;
 }
 

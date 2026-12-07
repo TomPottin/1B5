@@ -87,6 +87,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         header('Location: ../pages/FormCreateCompte.php?msgErreur=' . urlencode($erreur));
         exit();
     }else{
+        if($nbRemplis !== 0){
+            $max = (int) $pdo->query("SELECT MAX(idAdresse) FROM Adresse")->fetchColumn();
+            $requete = $pdo->prepare("INSERT INTO utilisateurs (idAdresse,pays,ville,codePostal,rue,numero,cplt) VALUES ();");
+            $requete->execute([]);
+            $ligne = $requete->fetch(PDO::FETCH_ASSOC);
+        }
         // ! A faire : requete pour ajouter l'adresse, l'utilisateur , et le client
     }
 
