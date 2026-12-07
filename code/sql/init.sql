@@ -37,7 +37,7 @@ SET FOREIGN_KEY_CHECKS = 1;
 -- ---------------------------------------------------------------------
 CREATE TABLE Utilisateur (
     idUser     INT AUTO_INCREMENT NOT NULL,
-    email      VARCHAR(30)  NOT NULL,
+    email      VARCHAR(100)  NOT NULL,
     mdpHashed  VARCHAR(255) NOT NULL,
     typeUser   CHAR(6)      NOT NULL DEFAULT 'normal',
     CONSTRAINT pk_utilisateur PRIMARY KEY (idUser),
@@ -92,7 +92,7 @@ CREATE TABLE Client (
 -- ---------------------------------------------------------------------
 CREATE TABLE Categorie (
     idCat    INT AUTO_INCREMENT     NOT NULL,
-    nomCat   VARCHAR(30) NOT NULL,
+    nomCat   VARCHAR(50) NOT NULL,
     idParent INT ,
     CONSTRAINT pk_categorie PRIMARY KEY (idCat),
     CONSTRAINT uq_categorie_nom UNIQUE (nomCat),
@@ -113,7 +113,7 @@ CREATE TABLE Produit (
     infos   JSON,
     idCat   INT        NOT NULL,
     CONSTRAINT pk_produit PRIMARY KEY (idProd),
-    CONSTRAINT ck_prod_marque CHECK (marque IN ('Héritage', 'Prestige', 'Apprenti')),
+    CONSTRAINT ck_prod_marque CHECK (marque IN ('Héritage', 'Prestige', 'Apprenti','Mixte')),
     CONSTRAINT ck_prod_prix CHECK (prix > 0),
     CONSTRAINT ck_prod_tag CHECK (tag IN ('soldes', 'nouveautes', 'selection', 'base')),
     CONSTRAINT ck_prod_stock CHECK (stock >= 0),
@@ -317,4 +317,15 @@ CREATE TABLE PhotosProduit (
     CONSTRAINT pk_photosproduit PRIMARY KEY (idPhoto),
     CONSTRAINT fk_photo_produit FOREIGN KEY (idProduit)
         REFERENCES Produit (idProd) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+-- ---------------------------------------------------------------------
+-- ProduitApparente
+-- ---------------------------------------------------------------------
+CREATE TABLE ProduitApparente (
+    idProd1  INT NOT NULL,
+    idProd2  INT NOT NULL,
+    CONSTRAINT pk_prodapparente PRIMARY KEY (idProd1, idProd2),
+    CONSTRAINT fk_prodapp_1 FOREIGN KEY (idProd1) REFERENCES Produit (idProd) ON DELETE CASCADE,
+    CONSTRAINT fk_prodapp_2 FOREIGN KEY (idProd2) REFERENCES Produit (idProd) ON DELETE CASCADE
 ) ENGINE=InnoDB;
