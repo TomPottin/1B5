@@ -4,6 +4,6 @@
 session_start();
 
 if (!isset($_SESSION['authentifie']) || $_SESSION['authentifie'] !== true) {
-    header('Location: ../pages/FormConnexion.php?msgErreur=' . urlencode("Veuillez vous connecter d'abord."));
+    header('Location: ../pages/FormConnexion.php?msgErreur=' . urlencode("Veuillez d'abord vous connecter."));
     exit();
 }

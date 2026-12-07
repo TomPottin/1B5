@@ -1,0 +1,39 @@
+= Tests de la création de compte
+:sectnums:
+:toc:
+:toc-title: Sommaire
+
+== Présentation
+
+Ce document regroupe les tests des formulaires de création de compte client `TraitCreateCompte.php`(back) & `FormCreateCompte.php`(front).
+
+== T1 - email déjà utiliser
+
+[cols="1h,3a", frame=all, grid=all]
+|===
+| Nom du test
+| Un email est déjà enregistrer pour un autre utilisateur
+
+| ID du test
+| T1
+
+| Objectif
+| Vérifier qu'il ne peux pas y avoir 2 email identique
+
+| Références
+| `FormCreateCompte.php`(front)
+
+| Conditions préalables
+|
+* Page affichant le formulaire de création de compte
+
+| Étapes de test
+|
+. Créer un compte client avec un email non utilisé à l'aide du formulaire
+. Essayer de créer un autre compte avec la même adresse mail
+
+| Résultat attendu
+|
+* Message d'erreur contenant 'Cette adresse mail est déjà utilisée.'
+* Aucune erreur 404 ni erreur PHP
+|===

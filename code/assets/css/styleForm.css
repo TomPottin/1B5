@@ -5,30 +5,31 @@
 .auth {
     display: flex;
     justify-content: center;
-    padding: 40px 0 20px;
+    padding: clamp(24px, 5vw, 48px) 16px 24px;
 }
 
 .auth-card {
     width: 100%;
-    max-width: 400px;
+    max-width: 520px;                       
     background: var(--cream-card);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    padding: 28px 28px 24px;
+    padding: clamp(22px, 4vw, 40px);
     box-shadow: 0 2px 10px rgba(27, 26, 61, 0.08);
 }
 
 .auth-title {
     font-family: var(--font-title);
-    font-size: 24px;
+    font-size: clamp(26px, 5vw, 34px);     
     text-align: center;
+    margin-bottom: 24px;
 }
 
 .auth-subtitle {
     text-align: center;
     color: var(--muted);
-    font-size: 11px;
-    margin: 6px 0 22px;
+    font-size: 15px;                        
+    margin: 6px 0 26px;
 }
 
 /* Message d'erreur (identification incorrecte) */
@@ -37,32 +38,34 @@
     border: 1px solid #e3b1b1;
     color: #8a1f1f;
     border-radius: var(--radius);
-    padding: 9px 12px;
-    font-size: 11px;
-    margin-bottom: 16px;
+    padding: 12px 16px;
+    font-size: 15px;                        
+    margin-bottom: 20px;
+    overflow-wrap: anywhere;
 }
 
 /* Champs */
-.form-group { margin-bottom: 14px; }
+.form-group { margin-bottom: 20px; }
 
 .form-group label {
     display: block;
-    font-size: 11px;
+    font-size: 15px;                        
     font-weight: 700;
-    margin-bottom: 5px;
+    margin-bottom: 8px;
 }
 
 .form-group input[type="email"],
 .form-group input[type="text"],
 .form-group input[type="password"] {
     width: 100%;
+    min-height: 52px;                       
     font: inherit;
-    font-size: 12px;
+    font-size: 17px;                        
     color: var(--text);
     background: #fff;
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    padding: 10px 12px;
+    padding: 12px 16px;
     transition: border-color 0.2s, box-shadow 0.2s;
 }
 
@@ -78,35 +81,94 @@
 .form-check {
     display: flex;
     align-items: center;
-    gap: 7px;
-    font-size: 11px;
+    gap: 10px;
+    font-size: 15px;                        
     color: var(--muted);
     margin-bottom: 4px;
 }
-.form-check input { accent-color: var(--gold); }
+.form-check input {
+    accent-color: var(--gold);
+    width: 20px;
+    height: 20px;
+}
 
 /* Bouton (réutilise .btn-primary de style.css) */
 .auth-card .btn-primary {
     width: 100%;
-    margin-top: 14px;
-    padding: 12px;
+    min-height: 52px;
+    font-size: 17px;
+    margin-top: 20px;
+    padding: 14px;
 }
 
 /* Liens sous le formulaire */
 .auth-links {
-    margin-top: 18px;
+    margin-top: 22px;
     text-align: center;
-    font-size: 11px;
+    font-size: 15px;                        
     color: var(--muted);
 }
 .auth-links a {
+    display: inline-block;
+    padding: 8px 4px;                       /* zone cliquable plus grande au doigt */
     color: var(--navy);
     font-weight: 700;
     text-decoration: underline;
+    transition: color 0.2s;
 }
 .auth-links a:hover { color: var(--gold-dark); }
 
+/* btn création de compte
+   HTML attendu : <div class="create-compte"><a href="...">Aucun compte ?</a></div> */
+
+.create-compte {
+    margin-top: 22px;
+    text-align: right;
+    font-size: 15px;                        
+}
+
+.create-compte a {
+    display: inline-block;
+    padding: 8px 4px;
+    color: var(--navy);
+    font-weight: 700;
+    transition: color 0.2s;
+}
+.create-compte a:hover {
+    color: var(--gold-dark);
+    text-decoration: underline;
+}
+
+/* ---------- Tablette et petits écrans ---------- */
+@media (max-width: 768px) {
+    .auth { padding-top: 24px; }
+}
+
+/* ---------- Mobile ---------- */
 @media (max-width: 480px) {
-    .auth { padding-top: 20px; }
-    .auth-card { padding: 22px 18px; }
+    .auth {
+        padding: 16px 12px;
+        align-items: flex-start;
+    }
+    .auth-card {
+        max-width: none;                    /* la carte occupe toute la largeur */
+        padding: 22px 18px;
+        box-shadow: none;
+    }
+    .form-group label,
+    .auth-links,
+    .create-compte { font-size: 14px; }
+}
+
+/* ---------- Mobile en paysage (peu de hauteur) ---------- */
+@media (max-height: 500px) and (orientation: landscape) {
+    .auth { padding-top: 10px; }
+    .form-group { margin-bottom: 10px; }
+    .auth-title { margin-bottom: 12px; }
+    .auth-subtitle { margin-bottom: 12px; }
+}
+
+/* ---------- Respect de la préférence "moins d'animations" ---------- */
+@media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
 }
