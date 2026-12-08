@@ -13,7 +13,41 @@
 == Présentation du projet
 
 === Contexte et objectifs
-TODO : SAE S3.01, client, objectifs.
+
+==== Contexte
+
+Ce projet s'inscrit dans la SAE S3.01 du BUT Informatique (IUT de Blagnac), dans la partie conception web et base de données. Il est réalisé par l'équipe 1B5, composée de 4 étudiants, selon une méthode agile Scrum découpée en 4 sprints :
+
+[cols="1,2", options="header"]
+|===
+| Sprint | Période
+| Sprint 0 | Semaines 45 à 46
+| Sprint 1 | Semaines 47 à 48
+| Sprint 2 | Semaines 49 à 50
+| Sprint 3 | Semaines 51 à 1
+|===
+
+Le client est l'entreprise *Oli-Vendeur*, qui souhaite disposer d'un site e-commerce. Il a fourni un dossier de consultation (DCE) ainsi qu'un cahier des charges fonctionnel et technique. Le client joue le rôle de maîtrise d'ouvrage (MOA) : il valide le backlog produit et fournit le jeu de données de test (produits, clients, commandes, avis).
+
+==== Objectifs
+
+L'objectif général est de concevoir et développer un site e-commerce permettant à des clients de consulter un catalogue de produits, de créer un compte et de passer commande.
+
+Les objectifs fonctionnels sont les suivants :
+
+* gérer les comptes utilisateurs (création de compte client, connexion, adresse de livraison facultative) ;
+* présenter le catalogue de produits (catégories, produits composés, produits apparentés, avis) ;
+* permettre la gestion du panier et des commandes ;
+* respecter la charte graphique fournie par le client.
+
+Les objectifs techniques sont les suivants :
+
+* concevoir la base de données `oli_vendeur` (MySQL / MariaDB) et l'alimenter avec le jeu de données du client ;
+* développer l'application web en PHP, avec une séparation entre les pages (`pages/`), les traitements (`actions/`), les composants communs (`include/`) et la configuration (`config/`) ;
+* accéder à la base de données avec PDO et des requêtes préparées ;
+* sécuriser les données utilisateurs (validation côté serveur, protection contre l'injection SQL et le XSS, hachage des mots de passe) ;
+* tester les fonctionnalités (documents de tests) et documenter le projet (documentation utilisateur et technique) ;
+* organiser le travail avec un backlog produit, des user stories et des issues GitHub.
 
 === Équipe et rôles
 [cols="2,3,5", options="header"]
@@ -148,10 +182,15 @@ image::./images/Schema_relationnel.png[Schéma relationnel, width=800, align="ce
 | idPhoto
 | Associe des fichiers images aux produits afin de stocker leurs photographies.
 
+| ProduitApparente    
+| idProd1, idProd2
+| Apparente un produit à un autre (utile pour savoir quoi proposer au client quand il sélectionne un produit)
+
 |===
 
 === Scripts de création et de peuplement
 Script initialisation : link:../code/sql/init.sql[liens vers init.sql]
+Script de peuplement : link:../code/sql/script_insert.sql[liens vers script_insert.sql]
 
 == Description des composants
 
