@@ -309,7 +309,7 @@ Le traitement utilise aussi `config/Connect.inc.php` (connexion PDO `$pdo`) et `
 *Unicité de l'email.* Une requête préparée `SELECT email FROM Utilisateur WHERE email = ?` vérifie que l'adresse n'est pas déjà utilisée. Sinon, le message « Cette adresse mail est déjà utilisée. » est affiché.
 
 [#creation-bd]
-==== Enregistrement en base de données
+===== Enregistrement en base de données
 
 Les trois insertions sont réalisées dans une *transaction* (`beginTransaction`, `commit`). Si une insertion échoue, un `rollBack` annule tout : aucun compte partiel n'est créé.
 
