@@ -336,6 +336,14 @@ Les trois insertions sont réalisées dans une *transaction* (`beginTransaction`
 * Après la création du compte, `session_regenerate_id(true)` génère un nouvel identifiant de session, pour éviter la fixation de session.
 * `$_SESSION['authentifie']` et `$_SESSION['idUser']` identifient l'utilisateur connecté.
 
+===== Gestion des cookies 
+
+* *Fonctions des cookies* (include) :
+** `consentementSuivi()` : indique si le visiteur a accepté le suivi.
+** `afficherBandeauCookies()` : affiche le bandeau si aucun choix n'a été fait.
+* *`pages/Cookies.php`* : formulaire pour paramétrer les cookies.
+* *`actions/cookies.php`* : enregistre le choix (`tout` ou `essentiels`) dans le cookie `consentement_cookies` pendant 6 mois, puis redirige le visiteur.
+
 ===== Sécurité
 
 * *Injection SQL* : toutes les requêtes utilisent `prepare` et `execute` avec des paramètres liés. Aucune valeur saisie n'est concaténée dans une requête.

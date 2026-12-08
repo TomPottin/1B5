@@ -1,0 +1,106 @@
+= Tests du consentement aux cookies
+:sectnums:
+:toc:
+:toc-title: Sommaire
+
+== Présentation
+
+Ce document regroupe les tests du consentement aux cookies (`include/cookies.php`, `actions/cookies.php`, `pages/Cookies.php`). Les cookies se consultent dans le navigateur : F12, onglet Application, Cookies.
+
+== T1 - Bandeau à la première visite
+
+[cols="1h,3a", frame=all, grid=all]
+|===
+| ID du test
+| T1
+
+| Objectif
+| Vérifier que le bandeau s'affiche tant que le visiteur n'a pas choisi.
+
+| Conditions préalables
+|
+* Aucun cookie `consentement_cookies`
+
+| Étapes de test
+|
+. Ouvrir la page d'accueil, puis une autre page du site
+
+| Résultat attendu
+|
+* Le bandeau s'affiche en bas de la page avec « Accepter » et « Paramétrer »
+|===
+
+== T2 - Accepter les cookies
+
+[cols="1h,3a", frame=all, grid=all]
+|===
+| ID du test
+| T2
+
+| Objectif
+| Vérifier que le choix est enregistré.
+
+| Conditions préalables
+|
+* Aucun cookie `consentement_cookies`
+
+| Étapes de test
+|
+. Cliquer sur « Accepter »
+. Recharger la page
+
+| Résultat attendu
+|
+* Le bandeau disparaît et ne revient pas
+* Le cookie `consentement_cookies` vaut `tout`
+|===
+
+== T3 - Refuser les cookies de suivi
+
+[cols="1h,3a", frame=all, grid=all]
+|===
+| ID du test
+| T3
+
+| Objectif
+| Vérifier que le visiteur peut refuser les cookies de suivi.
+
+| Conditions préalables
+|
+* Aucun cookie `consentement_cookies`
+
+| Étapes de test
+|
+. Cliquer sur « Paramétrer »
+. Laisser la case « suivi » décochée
+. Cliquer sur « Enregistrer mon choix »
+
+| Résultat attendu
+|
+* Le cookie `consentement_cookies` vaut `essentiels`
+* Le bandeau ne s'affiche plus
+|===
+
+== T4 - Aucun cookie de suivi sans consentement
+
+[cols="1h,3a", frame=all, grid=all]
+|===
+| ID du test
+| T4
+
+| Objectif
+| Vérifier qu'aucun cookie de suivi n'est déposé sans accord du visiteur.
+
+| Conditions préalables
+|
+* Aucun cookie dans le navigateur
+
+| Étapes de test
+|
+. Parcourir plusieurs pages sans cliquer sur le bandeau
+. Consulter les cookies du navigateur
+
+| Résultat attendu
+|
+* Aucun cookie déposé par le site
+|===
