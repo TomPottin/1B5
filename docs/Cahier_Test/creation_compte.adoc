@@ -7,25 +7,25 @@
 
 Ce document regroupe les tests des formulaires de création de compte client `TraitCreateCompte.php`(back) & `FormCreateCompte.php`(front).
 
-== T1 - email déjà utiliser
+== T1 - email déjà utilisé
 
 [cols="1h,3a", frame=all, grid=all]
 |===
 | Nom du test
-| Un email est déjà enregistrer pour un autre utilisateur
+| Un email est déjà enregistré pour un autre utilisateur
 
 | ID du test
 | T1
 
 | Objectif
-| Vérifier qu'il ne peux pas y avoir 2 email identique
+| Vérifier qu'il ne peut pas y avoir 2 emails identiques
 
 | Références
 | `FormCreateCompte.php`(front)
 
 | Conditions préalables
 |
-* Page affichant le formulaire de création de compte
+- Page affichant le formulaire de création de compte
 
 | Étapes de test
 |
@@ -34,6 +34,40 @@ Ce document regroupe les tests des formulaires de création de compte client `Tr
 
 | Résultat attendu
 |
-* Message d'erreur contenant 'Cette adresse mail est déjà utilisée.'
-* Aucune erreur 404 ni erreur PHP
+- Message d'erreur contenant 'Cette adresse mail est déjà utilisée.'
+- Aucune erreur 404 ni erreur PHP
+|===
+
+== T2 - Vérification REGEX
+
+[cols="1h,3a", frame=all, grid=all]
+|===
+| Nom du test
+| Vérification des champs par REGEX
+
+| ID du test
+| T2
+
+| Objectif
+| Vérifier que l'utilisateur ne peut pas rentrer un format de données erroné.
+
+| Références
+| `FormCreateCompte.php`(front)
+
+| Conditions préalables
+|
+- Page affichant le formulaire de création de compte
+
+| Étapes de test
+|
+. Remplir chaque champ de la création du compte avec des valeurs qui respectent les REGEX 
+. Modifier le 1er champ avec une valeur qui ne devrait pas passer le REGEX
+. Essayer de créer le compte avec le bouton s'inscrire 
+. Constater le message d'erreur
+. Recommencer avec tous les champs 
+
+| Résultat attendu
+|
+- Message d'erreur personnalisé en fonction du champ concerné
+- Aucune erreur 404 ni erreur PHP
 |===
