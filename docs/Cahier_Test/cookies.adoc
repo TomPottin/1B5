@@ -27,7 +27,7 @@ Ce document regroupe les tests du consentement aux cookies (`include/cookies.php
 
 | Résultat attendu
 |
-* Le bandeau s'affiche en bas de la page avec « Accepter » et « Paramétrer »
+* Le bandeau s'affiche en bas de la page avec « Accepter », « Refuser » et « Paramétrer »
 |===
 
 == T2 - Accepter les cookies
@@ -103,4 +103,30 @@ Ce document regroupe les tests du consentement aux cookies (`include/cookies.php
 | Résultat attendu
 |
 * Aucun cookie déposé par le site
+|===
+
+== T5 - Bouton Refuser du bandeau
+
+[cols="1h,3a", frame=all, grid=all]
+|===
+|ID du test 
+|T5
+
+|Objectif 
+|Vérifier que le visiteur peut refuser les cookies de suivi depuis le bandeau.
+
+|Conditions préalables 
+|
+* Aucun cookie `consentement_cookies`
+
+|Étapes de test 
+|
+. Ouvrir la page d'accueil
+. Cliquer sur « Refuser »
+. Recharger la page
+
+|Résultat attendu 
+|
+* Le bandeau disparaît et ne revient pas
+* Le cookie `consentement_cookies` vaut `essentiels`
 |===
