@@ -15,6 +15,7 @@ function afficherBandeauCookies()
             <form action="/actions/cookies.php" method="POST">
                 <input type="hidden" name="retour" value="<?= htmlspecialchars($_SERVER['REQUEST_URI']) ?>">
                 <button type="submit" name="choix" value="accepter">Accepter</button>
+                <button type="submit" name="choix" value="refuser">Refuser</button>
                 <a href="/pages/Cookies.php">Paramétrer</a>
             </form>
         </div>

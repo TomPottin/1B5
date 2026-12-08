@@ -11,7 +11,7 @@ if (isset($_POST['choix'])) {
     if ($_POST['choix'] == 'accepter') {
         $valeur = 'tout';
     } else {
-        // choix "enregistrer" : on regarde si la case suivi est cochée
+        // choix "enregistrer" ou "refuser" : on regarde si la case suivi est cochée
         if (isset($_POST['suivi'])) {
             $valeur = 'tout';
         } else {
