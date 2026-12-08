@@ -71,8 +71,80 @@ TODO
 === Suivre ses commandes
 TODO
 
-== Gérer son compte
-TODO : modifier ses informations, mot de passe, adresses.
+=== Créer un compte
+
+La création d'un compte client est gratuite. Elle vous permet de passer commande et de retrouver vos informations à chaque visite.
+
+==== Accéder au formulaire
+
+. Depuis n'importe quelle page (si vous n'êtes pas déjà connecté), cliquez sur "Mon compte" ou "Panier" dans l'en-tête.
+. Le formulaire de connextion s'affiche.
+. Depuis le formularie cliquez sur le bouton "Aucun compte ?"
+. Le formulaire de création de compte s'affiche
+
+image::./images/creation_compte_acces1.png[Accès au formulaire de création de compte, width=800, align="center"]
+image::./images/creation_compte_acces2.png[Accès au formulaire de création de compte, width=800, align="center"]
+
+
+==== Remplir le formulaire
+
+Le formulaire contient deux blocs : vos informations personnelles et, en option, votre adresse. Les champs marqués d'une étoile (*) sont obligatoires.
+
+image::./images/creation_compte_formulaire.png[Formulaire de création de compte, width=800, align="center"]
+
+===== Informations personnelles
+
+[cols="2,4", options="header"]
+|===
+| Champ | Ce qu'il faut saisir
+| Email * | Votre adresse mail (ex : `exemple@mail.fr`). Elle ne doit pas déjà être utilisée par un autre compte.
+| Mot de passe * | Au moins 8 caractères, sans espace.
+| Confirmation du mot de passe * | Le même mot de passe, saisi une seconde fois.
+| Numéro de téléphone * | 10 chiffres (ex : `06 00 00 00 00`). Les espaces sont acceptés.
+| Nom * | Votre nom de famille. Les lettres, espaces, apostrophes et tirets sont acceptés (ex : `O'Brien`, `Dupont-Martin`).
+| Prénom * | Votre prénom, avec les mêmes règles que le nom.
+| Civilité * | Monsieur, Madame ou Autre.
+|===
+
+===== Adresse (facultative)
+
+Vous pouvez enregistrer une adresse de livraison dès la création du compte, ou la laisser vide.
+
+[cols="2,4", options="header"]
+|===
+| Champ | Ce qu'il faut saisir
+| Pays | Choisir un pays dans la liste.
+| Ville | Le nom de la ville.
+| Code postal | 5 chiffres (ex : `31700`).
+| Rue | Le nom de la rue, sans le numéro.
+| Numéro | Le numéro de l'habitation, en chiffres.
+| Complément d'adresse | Facultatif (ex : `Bâtiment B, 2ème étage`).
+|===
+
+[IMPORTANT]
+====
+L'adresse est enregistrée en entier ou pas du tout. Si vous remplissez un seul champ (pays, ville, code postal, rue ou numéro), vous devez remplir tous les autres. Seul le complément reste facultatif.
+Pour créer un compte sans adresse, laissez tous ces champs vides et le pays sur « Choisir ».
+====
+
+==== Valider
+
+. Vérifiez vos informations.
+. Cliquez sur le bouton « S'inscrire ».
+. Si tout est correct, votre compte est créé, vous êtes connecté automatiquement et la page « Mon compte » s'affiche.
+
+image::./images/creation_compte_succes.png[Page Mon compte après la création du compte, width=800, align="center"]
+
+==== En cas d'erreur
+
+Si une information est incorrecte, le formulaire se réaffiche avec un message d'erreur en haut de la page. Vos informations personnelles et votre adresse restent saisies : corrigez le champ indiqué, puis validez à nouveau. Pour des raisons de sécurité, vous devez ressaisir vos mots de passe.
+
+image::./images/creation_compte_erreur.png[Message d'erreur sur le formulaire de création de compte, width=800, align="center"]
+
+[NOTE]
+====
+Vous avez déjà un compte avec cette adresse mail ? Utilisez plutôt la page de connexion (voir « Se connecter / se déconnecter »).
+====
 
 == Espace vendeur / administrateur
 TODO : à supprimer si non concerné.
