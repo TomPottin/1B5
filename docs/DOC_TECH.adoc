@@ -6,7 +6,7 @@
 :toc-title: Sommaire
 :icons: font
 :source-highlighter: highlight.js
-:author: Groupe TODO
+:author: Groupe 1B5
 :revdate: TODO
 :revnumber: 1.0
 
@@ -16,39 +16,52 @@
 TODO : SAE S3.01, client, objectifs.
 
 === Équipe et rôles
-[cols="1,2", options="header"]
+[cols="2,3,5", options="header"]
 |===
-| Membre | Responsabilités
-| TODO | TODO
+| Étudiant | Rôle principal | Responsabilités
+
+| Etienne Massonnet (@eyetn)
+| Scrum Master / Développeur
+| Suivi de la méthodologie Agile, organisation des activités Scrum et participation au développement.
+
+| Tom Pottin (TomPottin)
+| Product Owner / Développeur
+| Gestion du Product Backlog, définition des priorités et participation au développement.
+
+| Anthony Andrade-de-Sa (Spirit7787I)
+| Développeur
+| Conception, développement et tests de l'application.
+
+| Taïna Louiserre (tanoulou-debug)
+| Développeuse
+| Conception, développement et tests de l'application.
 |===
 
 == Technologies utilisées
 
 [cols="1,1,2", options="header"]
 |===
-| Technologie | Version | Rôle
-| PHP | TODO | Langage serveur
-| HTML / CSS | | Interface
-| TODO (base de données) | | Stockage
+| Technologie | Rôle
+| PHP | Langage serveur
+| HTML / CSS | Interface
+| MariaDB | Stockage
 |===
-
-== Architecture
-
-=== Vue d'ensemble
-TODO : schéma de l'architecture (images/architecture.png).
 
 === Arborescence du projet
 [source]
 ----
 code/
 ├── index.php
+├── actions/     <3>
 ├── assets/
 │   └── css/
+├── config/
 ├── include/     <1>
 └── pages/       <2>
 ----
 <1> Fichiers réutilisables
 <2> Pages du site
+<3> Gestion des données saisies
 
 === Organisation des pages
 TODO : rôle de chaque dossier, enchaînement des includes.
