@@ -73,7 +73,7 @@ Les objectifs techniques sont les suivants :
 
 == Technologies utilisées
 
-[cols="1,1,2", options="header"]
+[cols="1,3", options="header"]
 |===
 | Technologie | Rôle
 | PHP | Langage serveur
@@ -189,8 +189,8 @@ image::./images/Schema_relationnel.png[Schéma relationnel, width=800, align="ce
 |===
 
 === Scripts de création et de peuplement
-Script initialisation : link:../code/sql/init.sql[liens vers init.sql]
-Script de peuplement : link:../code/sql/script_insert.sql[liens vers script_insert.sql]
+* Script initialisation : link:../code/sql/init.sql[liens vers init.sql]
+* Script de peuplement : link:../code/sql/script_insert.sql[liens vers script_insert.sql]
 
 == Description des composants
 
@@ -274,7 +274,7 @@ TODO
 TODO : fichiers et variables à adapter.
 
 == Tests
-Voir le document `tests-fil-ariane.adoc` et TODO : autres campagnes de tests.
+Voir le cahier de test : link:../docs/Cahier_Test[liens vers Cahier_Test]
 
 == Conventions de développement
 TODO : nommage, organisation Git (branches, issues), commentaires PHPDoc.
