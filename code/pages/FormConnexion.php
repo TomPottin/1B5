@@ -17,6 +17,12 @@ $titre  = 'Connexion';
 
         <!-- partie contenu principal -->
         <main role="main" class="col-md-6 mx-auto px-4">
+            <?php include_once __DIR__ . '/../include/ariane.php';
+                afficherFilAriane([
+                    'Accueil'   => '../index.php',
+                    'Connextion' => '',
+                ]);
+            ?>
             <h2 class="auth-title">Connexion</h2>
 
             <?php if ($erreur !== ''): ?>

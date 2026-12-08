@@ -21,6 +21,13 @@ function ancien(array $ancien, string $champ): string {
 <div class="container flex-grow-1">
         <!-- partie contenu principal -->
         <main role="main" class="inscription">
+            <?php include_once __DIR__ . '/../include/ariane.php';
+                afficherFilAriane([
+                    'Accueil'   => '../index.php',
+                    'Connextion' => 'FormConnexion.php',
+                    'Création du compte' => ''
+                ]);
+            ?>
             <h2 class="inscription-titre">Création du compte client</h2>
 
             <?php if ($erreur !== ''): ?>
