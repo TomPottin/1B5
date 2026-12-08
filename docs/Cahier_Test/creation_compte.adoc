@@ -71,3 +71,160 @@ Ce document regroupe les tests des formulaires de création de compte client `Tr
 - Message d'erreur personnalisé en fonction du champ concerné
 - Aucune erreur 404 ni erreur PHP
 |===
+
+== T3 - Failles XSS
+
+[cols="1h,3a", frame=all, grid=all]
+|===
+| Nom du test
+| Injection de code HTML/JavaScript dans les champs du formulaire
+
+| ID du test
+| T3
+
+| Objectif
+| Vérifier qu'un script saisi par l'utilisateur n'est jamais exécuté lors de l'affichage (pré-remplissage du formulaire après une erreur, pages affichant les données du compte).
+
+| Références
+| `FormCreateCompte.php`(front), `TraitCreateCompte.php`(back)
+
+| Conditions préalables
+|
+- Page affichant le formulaire de création de compte
+- Fonction `ancien()` utilisant `htmlspecialchars`
+
+| Étapes de test
+|
+. Remplir le formulaire avec des valeurs valides, sauf le champ `complement` : saisir `"><script>alert('XSS')</script>`
+. Mettre volontairement un email invalide pour provoquer une erreur
+. Valider le formulaire et constater que la page se recharge avec les champs pré-remplis
+. Corriger l'email et valider à nouveau pour créer le compte
+. Ouvrir la page affichant l'adresse du compte (ex : `Compte.php`)
+. Recommencer en saisissant `<script>alert('XSS')</script>` dans les champs `nom`, `prenom`, `rue` et `ville`
+
+| Résultat attendu
+|
+- Aucune fenêtre `alert` ne s'affiche
+- Le texte saisi apparaît tel quel (échappé) dans le champ du formulaire et dans les pages d'affichage
+- Pour `nom`, `prenom`, `rue` et `ville` : message d'erreur du REGEX (la saisie est refusée)
+- Aucune erreur 404 ni erreur PHP
+|===
+
+== T4 - Injection SQL
+
+[cols="1h,3a", frame=all, grid=all]
+|===
+| Nom du test
+| Injection SQL dans les champs du formulaire
+
+| ID du test
+| T4
+
+| Objectif
+| Vérifier que les requêtes préparées (`prepare` + `execute`) empêchent toute injection SQL.
+
+| Références
+| `TraitCreateCompte.php`(back)
+
+| Conditions préalables
+|
+- Page affichant le formulaire de création de compte
+- Base de données contenant les tables `Utilisateur`, `Client` et `Adresse`
+
+| Étapes de test
+|
+. Remplir le formulaire avec des valeurs valides, sauf l'email : saisir `o'brien'--@mail.fr`
+. Valider le formulaire
+. Recommencer avec un email valide et le mot de passe `'OR1=1;--aaaa`
+. Recommencer avec un email valide et le champ `complement` : `'); DROP TABLE Utilisateur; --`
+. Vérifier en base de données que les tables existent toujours et que les valeurs ont été enregistrées telles quelles
+. Tenter une connexion avec le compte créé
+
+| Résultat attendu
+|
+- Aucune erreur SQL affichée à l'utilisateur
+- Les tables `Utilisateur`, `Client` et `Adresse` ne sont pas modifiées ni supprimées
+- Les valeurs saisies sont stockées comme du texte simple (ex : `'); DROP TABLE Utilisateur; --` dans `cplt`)
+- Aucune connexion possible sans le bon mot de passe
+- Aucune erreur 404 ni erreur PHP
+|===
+
+== T5 - Ajout de l'utilisateur en base de données
+
+[cols="1h,3a", frame=all, grid=all]
+|===
+| Nom du test
+| Création du compte utilisateur et du client en base de données
+
+| ID du test
+| T5
+
+| Objectif
+| Vérifier que les lignes `Utilisateur` et `Client` sont créées correctement, avec les bonnes valeurs et le bon lien entre elles.
+
+| Références
+| `TraitCreateCompte.php`(back), tables `Utilisateur` et `Client`
+
+| Conditions préalables
+|
+- Page affichant le formulaire de création de compte
+- Accès à la base de données pour vérifier les lignes insérées
+
+| Étapes de test
+|
+. Remplir le formulaire avec des valeurs valides, sans adresse (ex : email `test@mail.fr`, nom `Dupont`, prénom `Jean`, téléphone `06 12 34 56 78`)
+. Valider avec le bouton S'inscrire
+. Constater la redirection vers `Compte.php`
+. Exécuter `SELECT * FROM Utilisateur WHERE email = 'test@mail.fr';`
+. Exécuter `SELECT * FROM Client WHERE idUser = <idUser trouvé>;`
+. Provoquer une erreur SQL volontaire (ex : email dépassant la taille de la colonne) et vérifier la base
+
+| Résultat attendu
+|
+- Une ligne dans `Utilisateur` : `email` correct, `typeUser` = `normal`, `mdpHashed` différent du mot de passe saisi (haché)
+- Une ligne dans `Client` : `nom` et `prenom` en minuscules, `telephone` sans espaces (`0612345678`), `pointsFidelite` = 0, `idAdresseLivraison` = NULL, `idUser` correspondant à l'utilisateur
+- En cas d'erreur SQL : aucune ligne partielle créée (rollback de la transaction)
+- L'utilisateur est connecté et redirigé vers `Compte.php`
+- Aucune erreur 404 ni erreur PHP
+|===
+
+== T6 - Ajout de l'adresse en base de données
+
+[cols="1h,3a", frame=all, grid=all]
+|===
+| Nom du test
+| Enregistrement de l'adresse de livraison
+
+| ID du test
+| T6
+
+| Objectif
+| Vérifier que l'adresse n'est enregistrée que si elle est complète, et qu'elle est correctement liée au client.
+
+| Références
+| `TraitCreateCompte.php`(back), `FormCreateCompte.php`(front), tables `Adresse` et `Client`
+
+| Conditions préalables
+|
+- Page affichant le formulaire de création de compte
+- Accès à la base de données pour vérifier les lignes insérées
+
+| Étapes de test
+|
+. Remplir les champs obligatoires avec des valeurs valides et laisser tous les champs d'adresse vides, puis valider : vérifier qu'aucune ligne n'est ajoutée dans `Adresse`
+. Recommencer avec un nouvel email et remplir seulement la rue : constater le message « Pour enregistrer une adresse, vous devez remplir tous les champs »
+. Vider le champ rue et valider : le compte est créé sans adresse
+. Recommencer avec un nouvel email et remplir tous les champs (pays, ville, code postal, rue, numéro), sans complément
+. Exécuter `SELECT * FROM Adresse ORDER BY idAdresse DESC LIMIT 1;`
+. Exécuter `SELECT idAdresseLivraison FROM Client WHERE idUser = <idUser>;`
+. Recommencer avec un complément d'adresse renseigné
+
+| Résultat attendu
+|
+- Adresse vide : aucune ligne dans `Adresse`, `idAdresseLivraison` = NULL
+- Adresse partielle : message d'erreur, aucun compte créé
+- Adresse complète : une ligne dans `Adresse` avec les valeurs saisies (`pays`, `ville`, `codePostal`, `rue`, `numero`, `cplt`)
+- `idAdresseLivraison` dans `Client` correspond à l'identifiant de la ligne `Adresse` créée
+- Le complément est facultatif : l'adresse est enregistrée avec ou sans
+- Aucune erreur 404 ni erreur PHP
+|===
