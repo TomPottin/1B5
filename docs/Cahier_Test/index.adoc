@@ -1,0 +1,210 @@
+= Tests de la page d'accueil
+:sectnums:
+:toc:
+:toc-title: Sommaire
+
+== Présentation
+
+Ce document regroupe les tests manuels de la page d'accueil (`code/index.php`). Les tests des univers et des produits nécessitent une base initialisée avec `code/sql/init.sql` et `code/sql/script_insert.sql`, ainsi qu'une connexion configurée dans `code/config/Connect.inc.php`.
+
+== T1 - Affichage de la page d'accueil
+
+[cols="1h,3a", frame=all, grid=all]
+|===
+| ID du test
+| T1
+
+| Objectif
+| Vérifier que la page d'accueil et ses principales sections s'affichent.
+
+| Conditions préalables
+|
+* Le serveur PHP et la base de données sont démarrés
+
+| Étapes de test
+|
+. Ouvrir `code/index.php`
+. Parcourir la page jusqu'en bas
+
+| Résultat attendu
+|
+* La bannière, les univers, les produits, les engagements et la FAQ s'affichent
+* Les images et les liens ne présentent pas d'erreur
+|===
+
+== T2 - Affichage et navigation des univers
+
+[cols="1h,3a", frame=all, grid=all]
+|===
+| ID du test
+| T2
+
+| Objectif
+| Vérifier que les cinq univers correspondent aux catégories de la base et ouvrent les bons produits.
+
+| Conditions préalables
+|
+* Les catégories de la base contiennent les identifiants 3, 9, 36, 15 et 31
+
+| Étapes de test
+|
+. Vérifier les cartes Baguettes, Balais, Potions, Livres de sort et Parchemins de sort
+. Ouvrir chaque carte
+
+| Résultat attendu
+|
+* Chaque carte affiche le nom correspondant à sa catégorie
+* Les cartes ouvrent le catalogue filtré sur leur catégorie et ses sous-catégories
+* Les livres et les parchemins ouvrent des catégories distinctes
+|===
+
+== T3 - Filtre « Meilleures ventes »
+
+[cols="1h,3a", frame=all, grid=all]
+|===
+| ID du test
+| T3
+
+| Objectif
+| Vérifier le filtre d'affichage des produits de sélection.
+
+| Conditions préalables
+|
+* La page d'accueil est ouverte et des produits portent le tag `selection`
+
+| Étapes de test
+|
+. Sélectionner « Meilleures ventes »
+. Vérifier les cartes visibles
+
+| Résultat attendu
+|
+* Seuls les produits de sélection sont affichés
+* L'onglet « Meilleures ventes » apparaît actif
+|===
+
+== T4 - Filtre « Nouveautés »
+
+[cols="1h,3a", frame=all, grid=all]
+|===
+| ID du test
+| T4
+
+| Objectif
+| Vérifier le filtre des nouveautés.
+
+| Conditions préalables
+|
+* Des produits portent le tag `nouveautes`
+
+| Étapes de test
+|
+. Sélectionner « Nouveautés »
+. Vérifier les cartes visibles
+
+| Résultat attendu
+|
+* Seuls les produits marqués comme nouveautés sont affichés
+* L'onglet « Nouveautés » apparaît actif
+|===
+
+== T5 - Filtre « Soldes »
+
+[cols="1h,3a", frame=all, grid=all]
+|===
+| ID du test
+| T5
+
+| Objectif
+| Vérifier le filtre des produits en solde.
+
+| Conditions préalables
+|
+* La base contient des produits avec le tag `soldes` ou une réduction active
+
+| Étapes de test
+|
+. Sélectionner « Soldes »
+. Vérifier les cartes visibles, leurs badges et leurs prix
+
+| Résultat attendu
+|
+* Les produits en solde sont affichés
+* Le badge et le prix barré correspondent à la réduction active en base
+* Un produit sans réduction active n'affiche pas de remise fictive
+|===
+
+== T6 - Filtre « Lots »
+
+[cols="1h,3a", frame=all, grid=all]
+|===
+| ID du test
+| T6
+
+| Objectif
+| Vérifier l'affichage des lots et de leur composition.
+
+| Conditions préalables
+|
+* La base contient des lots et des lignes correspondantes dans `ComposerLot`
+
+| Étapes de test
+|
+. Sélectionner « Lots »
+. Vérifier les cartes et la composition de chaque lot
+
+| Résultat attendu
+|
+* Seuls les lots sont affichés
+* Chaque carte présente les produits qui composent le lot et leurs quantités
+|===
+
+== T7 - Notes et avis
+
+[cols="1h,3a", frame=all, grid=all]
+|===
+| ID du test
+| T7
+
+| Objectif
+| Vérifier l'affichage des notes, y compris pour un produit sans avis.
+
+| Conditions préalables
+|
+* La base contient un produit avec des avis et un produit sans avis
+
+| Étapes de test
+|
+. Repérer un produit avec avis
+. Repérer un produit sans avis
+
+| Résultat attendu
+|
+* Le produit avec avis affiche sa note moyenne sur 5 et son nombre d'avis
+* Le produit sans avis affiche « Pas encore noté » et « 0 avis », sans étoiles attribuées
+|===
+
+== T8 - Consultation de la FAQ
+
+[cols="1h,3a", frame=all, grid=all]
+|===
+| ID du test
+| T8
+
+| Objectif
+| Vérifier que les réponses de la FAQ peuvent être consultées.
+
+| Conditions préalables
+|
+* La page d'accueil est ouverte
+
+| Étapes de test
+|
+. Ouvrir une question de la FAQ
+. Ouvrir une autre question
+
+| Résultat attendu
+|
+* La réponse sélectionnée s'affiche
+* Une seule réponse reste ouverte à la fois
+|===
