@@ -4,23 +4,23 @@ require __DIR__ . '/../config/Connect.inc.php';
 
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $erreur="";
-    /*Donnée du POST*/
-    $email      = htmlspecialchars(trim($_POST['email'] ?? ''));
-    $password   = htmlspecialchars(trim($_POST['password'] ?? ''));
-    $repassword = htmlspecialchars(trim($_POST['repassword'] ?? ''));
-    $tel        = htmlspecialchars(str_replace(' ','',$_POST['tel'] ?? ''));
-    $civilite   = htmlspecialchars(trim($_POST['civilite'] ?? ''));
-    $nom        = htmlspecialchars(strtolower(trim($_POST['nom'] ?? '')));
-    $prenom     = htmlspecialchars(strtolower(trim($_POST['prenom'] ?? '')));
+    $erreur = "";
+    /* Données du POST */
+    $email      = trim($_POST['email'] ?? '');
+    $password   = $_POST['password'] ?? '';
+    $repassword = $_POST['repassword'] ?? '';
+    $tel        = str_replace(' ', '', $_POST['tel'] ?? '');
+    $civilite   = trim($_POST['civilite'] ?? '');
+    $nom        = mb_strtolower(trim($_POST['nom'] ?? ''),'UTF-8');
+    $prenom     = mb_strtolower(trim($_POST['prenom'] ?? ''),'UTF-8');
 
-    /*Adresse*/
-    $pays       = htmlspecialchars(trim($_POST['pays'] ?? ''));
-    $ville      = htmlspecialchars(trim($_POST['ville'] ?? ''));
-    $cp         = htmlspecialchars(trim($_POST['cp'] ?? ''));
-    $rue        = htmlspecialchars(trim($_POST['rue'] ?? ''));
-    $numero     = htmlspecialchars(trim($_POST['numero'] ?? ''));
-    $complement = htmlspecialchars(trim($_POST['complement'] ?? ''));
+    /* Adresse */
+    $pays       = trim($_POST['pays'] ?? '');
+    $ville      = trim($_POST['ville'] ?? '');
+    $cp         = trim($_POST['cp'] ?? '');
+    $rue        = trim($_POST['rue'] ?? '');
+    $numero     = trim($_POST['numero'] ?? '');
+    $complement = trim($_POST['complement'] ?? '');
 
     /*Sauvegarde les champs en cas d'erreur*/
     $_SESSION['ancien'] = [
@@ -48,7 +48,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     /*Vérifie qu'il ne manque rien pour l'adresse*/
     $champsAdresse = [$pays, $ville, $cp, $rue, $numero];
     $nbRemplis = count(array_filter($champsAdresse, fn($v) => $v !== ''));
-
     if(!$R_email){
         $erreur = "Email invalide";
     }elseif(!preg_match($R_password,$password)){

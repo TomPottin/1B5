@@ -79,7 +79,7 @@ function ancien(array $ancien, string $champ): string {
 
                                 <div class="form-group">
                                     <label for="civilite">Civilité *</label>
-                                    <select id="civilite" name="civilite">
+                                    <select id="civilite" name="civilite" required>
                                         <option value="" disabled <?= ($ancien['civilite'] ?? '') === '' ? 'selected' : '' ?>>Choisir</option>
                                         <option value="H" <?= ($ancien['civilite'] ?? '') === 'H' ? 'selected' : '' ?>>Monsieur</option>
                                         <option value="F" <?= ($ancien['civilite'] ?? '') === 'F' ? 'selected' : '' ?>>Madame</option>
@@ -96,7 +96,7 @@ function ancien(array $ancien, string $champ): string {
                             <h2 class="sous-bloc-titre">Adresse (optionnel)</h2>
                             <div class="form-group">
                                 <label for="pays">Pays</label>
-                                <select name="pays">
+                                <select name="pays" id="pays">
                                     <?php require_once '../include/pays.php'; ?>
                                 </select>
                             </div>
@@ -117,7 +117,7 @@ function ancien(array $ancien, string $champ): string {
                         </div>
                         <div class="sous-bloc">
                             <div class="form-group">
-                                <label for="rue">Ville</label>
+                                <label for="rue">Rue</label>
                                 <input type="text" class="form-control" id="rue" name="rue"
                                         value="<?= ancien($ancien, 'rue') ?>"
                                         placeholder="Votre rue"
