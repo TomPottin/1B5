@@ -205,8 +205,6 @@ image::./images/Schema_relationnel.png[Schéma relationnel, width=800, align="ce
 |===
 
 === Fonctions
-TODO : une sous-section par fonction (signature, paramètres, retour, exemple).
-
 ==== Fil d'Ariane
 
 ===== Description
@@ -252,6 +250,104 @@ afficherFilAriane([
 * Deux niveaux ne peuvent pas avoir le même libellé (clés de tableau uniques).
 * Le chemin du `require_once` dépend de la position de la page : utiliser `__DIR__`.
 * La fonction ne vérifie pas l'existence des pages ou catégories : cette vérification se fait dans la page, avant l'appel.
+
+=== Création de compte client
+
+==== Description
+
+La création de compte permet à un visiteur de s'inscrire comme client. Elle repose sur deux fichiers :
+
+[cols="1,3", options="header"]
+|===
+| Fichier | Rôle
+| `pages/FormCreateCompte.php` | Affiche le formulaire (front) et réaffiche les valeurs saisies en cas d'erreur
+| `actions/TraitCreateCompte.php` | Reçoit le formulaire (POST), valide les données et enregistre le compte en base (back)
+|===
+
+Le traitement utilise aussi `config/Connect.inc.php` (connexion PDO `$pdo`) et `include/pays.php` (liste des options du champ pays).
+
+==== Déroulement
+
+. Le visiteur remplit le formulaire de `FormCreateCompte.php` et clique sur « S'inscrire ».
+. Le formulaire est envoyé en `POST` à `actions/TraitCreateCompte.php`.
+. Le traitement récupère et nettoie les valeurs (`trim`, minuscules pour le nom et le prénom, suppression des espaces du téléphone).
+. Les valeurs saisies (sauf les mots de passe) sont conservées dans `$_SESSION['ancien']`.
+. Chaque champ est validé côté serveur. Le premier champ invalide arrête la validation.
+. Le traitement vérifie que l'email n'existe pas déjà dans `Utilisateur`.
+. En cas d'erreur, redirection vers `FormCreateCompte.php?msgErreur=...`. Le formulaire affiche le message et les valeurs conservées.
+. Sinon, les données sont enregistrées en base dans une transaction (voir <<creation-bd>>).
+. Le visiteur est connecté (`$_SESSION['authentifie']`, `$_SESSION['idUser']`) et redirigé vers `Compte.php`.
+
+==== Champs du formulaire et validation
+
+[cols="2,1,3,3", options="header"]
+|===
+| Champ | Obligatoire | Règle de validation | Message d'erreur
+
+| `email` | Oui | `filter_var(..., FILTER_VALIDATE_EMAIL)` | Email invalide
+| `password` | Oui | 8 caractères minimum, sans espace (`^\S{8,}$`) | Mot de passe invalide (8 caractères minimum)
+| `repassword` | Oui | Identique à `password` | Les mots de passe ne correspondent pas
+| `tel` | Oui | 10 chiffres, espaces retirés avant le test | Le numéro de téléphone doit être au format XX XX XX XX XX
+| `civilite` | Oui | Liste : `H`, `F` ou `X` | Aucun (champ `required` côté formulaire)
+| `nom` | Oui | Lettres, avec espace, apostrophe ou tiret entre deux mots, 200 caractères maximum | Nom invalide vérifier l'orthographe
+| `prenom` | Oui | Même règle que `nom` | Prénom invalide vérifier l'orthographe
+| `pays` | Non | Liste de pays (valeur vide : « Choisir ») | Aucun
+| `ville` | Non | Même règle que `nom` | Nom de ville invalide vérifier l'orthographe
+| `cp` | Non | 5 chiffres | Code postal invalide doit uniquement contenir 5 chiffres
+| `rue` | Non | Même règle que `nom` | Nom de rue invalide vérifier l'orthographe
+| `numero` | Non | 4 chiffres | Numéro invalide doit uniquement contenir 4 chiffres
+| `complement` | Non | Aucune validation | Aucun
+|===
+
+*Règle de l'adresse.* L'adresse est facultative, mais elle est enregistrée entièrement ou pas du tout : soit `pays`, `ville`, `cp`, `rue` et `numero` sont tous vides (aucune adresse), soit ils sont tous remplis (le complément reste facultatif). Si certains seulement sont remplis, le message « Pour enregistrer une adresse, vous devez remplir tous les champs (le complément est facultatif). » est affiché.
+
+*Unicité de l'email.* Une requête préparée `SELECT email FROM Utilisateur WHERE email = ?` vérifie que l'adresse n'est pas déjà utilisée. Sinon, le message « Cette adresse mail est déjà utilisée. » est affiché.
+
+[#creation-bd]
+==== Enregistrement en base de données
+
+Les trois insertions sont réalisées dans une *transaction* (`beginTransaction`, `commit`). Si une insertion échoue, un `rollBack` annule tout : aucun compte partiel n'est créé.
+
+[cols="1,2,3", options="header"]
+|===
+| Ordre | Table | Valeurs insérées
+
+| 1 (si adresse saisie)
+| `Adresse`
+| `pays`, `ville`, `codePostal`, `rue`, `numero`, `cplt`. L'identifiant est récupéré avec `lastInsertId()`.
+
+| 2
+| `Utilisateur`
+| `email`, `mdpHashed` (mot de passe haché), `typeUser` = `normal`. L'identifiant `idUser` est récupéré avec `lastInsertId()`.
+
+| 3
+| `Client`
+| `civilite`, `nom`, `prenom`, `telephone`, `pointsFidelite` = 0, `idAdresseLivraison` (identifiant de l'adresse, ou `NULL` sans adresse), `idUser`
+|===
+
+==== Gestion de la session
+
+* `$_SESSION['ancien']` conserve les valeurs saisies (sans les mots de passe) pour pré-remplir le formulaire après une erreur. Elle est supprimée quand le compte est créé.
+* Après la création du compte, `session_regenerate_id(true)` génère un nouvel identifiant de session, pour éviter la fixation de session.
+* `$_SESSION['authentifie']` et `$_SESSION['idUser']` identifient l'utilisateur connecté.
+
+==== Sécurité
+
+* *Injection SQL* : toutes les requêtes utilisent `prepare` et `execute` avec des paramètres liés. Aucune valeur saisie n'est concaténée dans une requête.
+* *XSS* : les valeurs sont stockées brutes en base et en session. Elles sont échappées avec `htmlspecialchars` uniquement à l'affichage (fonction `ancien()` du formulaire et affichage du message d'erreur).
+* *Mots de passe* : hachés avec `password_hash` avant l'insertion. Ils ne sont jamais stockés en clair ni conservés dans la session.
+* *Validation côté serveur* : tous les champs sont revérifiés dans `TraitCreateCompte.php`, même si le formulaire contient déjà des contrôles HTML (`required`, `type="email"`).
+* *Erreurs SQL* : en cas d'échec de la transaction, un message générique est affiché et le détail est écrit dans le journal d'erreurs PHP.
+
+==== Contraintes et limites
+
+* L'unicité de l'email est vérifiée par une requête avant l'insertion. Une contrainte `UNIQUE` sur `Utilisateur.email` en base garantit qu'aucun doublon n'est possible, même avec deux inscriptions simultanées.
+* Les champs `ville` et `rue` sont validés avec la règle des noms (lettres uniquement) : une rue contenant un chiffre (ex : `Avenue du 8 Mai`) est refusée.
+* Le champ `complement` n'est pas validé : il est protégé uniquement par les requêtes préparées et l'échappement à l'affichage.
+
+==== Tests associés
+
+Voir les tests T1 à T6 du cahier de test : email déjà utilisé, vérification des REGEX, failles XSS, injection SQL, ajout de l'utilisateur et ajout de l'adresse. link:../docs/Cahier_Test/creation_compte.adoc[liens vers creation_compte.adoc]
 
 == Gestion des erreurs et sécurité
 
