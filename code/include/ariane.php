@@ -8,7 +8,7 @@ function afficherFilAriane(array $liens): void
 
     $dernier = array_key_last($liens);
     ?>
-    <nav class="breadcrumb" aria-label="Fil d'Ariane">
+    <nav class="breadcrumb" aria-label="Fil d'Ariane" style="font-size: 0.9rem;">
         <?php foreach ($liens as $libelle => $lien): ?>
             <?php if ($libelle === $dernier): ?>
                 <span aria-current="page" style="text-decoration: underline;"><strong><?= htmlspecialchars($libelle) ?></strong></span>
