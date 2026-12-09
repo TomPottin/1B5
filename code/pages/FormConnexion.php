@@ -20,7 +20,7 @@ $titre  = 'Connexion';
             <?php include_once __DIR__ . '/../include/ariane.php';
                 afficherFilAriane([
                     'Accueil'   => '../index.php',
-                    'Connextion' => '',
+                    'Connexion' => '',
                 ]);
             ?>
             <h2 class="auth-title">Connexion</h2>
@@ -31,7 +31,7 @@ $titre  = 'Connexion';
                 </div>
             <?php endif; ?>
 
-            <form action="../actions/TraitConnextion.php" method="POST">
+            <form action="../actions/TraitConnexion.php" method="POST">
                 <div class="form-group">
                     <label for="email">Email</label>
                     <input type="email" class="form-control" id="email" name="email"

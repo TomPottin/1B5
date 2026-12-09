@@ -24,7 +24,7 @@ function ancien(array $ancien, string $champ): string {
             <?php include_once __DIR__ . '/../include/ariane.php';
                 afficherFilAriane([
                     'Accueil'   => '../index.php',
-                    'Connextion' => 'FormConnexion.php',
+                    'Connexion' => 'FormConnexion.php',
                     'Création du compte' => ''
                 ]);
             ?>

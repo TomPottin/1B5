@@ -78,7 +78,7 @@ La création d'un compte client est gratuite. Elle vous permet de passer command
 ==== Accéder au formulaire
 
 . Depuis n'importe quelle page (si vous n'êtes pas déjà connecté), cliquez sur "Mon compte" ou "Panier" dans l'en-tête.
-. Le formulaire de connextion s'affiche.
+. Le formulaire de connexion s'affiche.
 . Depuis le formularie cliquez sur le bouton "Aucun compte ?"
 . Le formulaire de création de compte s'affiche
 
