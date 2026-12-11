@@ -9,9 +9,10 @@ function consentementSuivi()
 function afficherBandeauCookies()
 {
     if (!isset($_COOKIE['consentement_cookies'])) {
-        ?>
+?>
         <div class="bandeau-cookies">
-            <p>Ce site utilise des cookies. Les cookies essentiels sont toujours actifs, les cookies de suivi nécessitent votre accord.</p>
+            <p>Ce site utilise des cookies. Les cookies essentiels sont toujours actifs, 
+                les cookies de suivi nécessitent votre accord.</p>
             <form action="/actions/cookies.php" method="POST">
                 <input type="hidden" name="retour" value="<?= htmlspecialchars($_SERVER['REQUEST_URI']) ?>">
                 <button type="submit" name="choix" value="accepter">Accepter</button>
@@ -19,6 +20,6 @@ function afficherBandeauCookies()
                 <a href="/pages/Cookies.php">Paramétrer</a>
             </form>
         </div>
-        <?php
+<?php
     }
 }

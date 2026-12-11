@@ -10,8 +10,17 @@ $produits = [
 ];
 ?>
 
-<?php require_once("../include/head.php"); ?>
-<?php require_once("../include/header.php"); ?>
+<!-- gestion form -->
+<?php 
+    
+?>
+
+
+<!-- head et header -->
+<?php
+    require_once("../include/head.php");
+    require_once("../include/header.php");
+?>
 
 <main class="container">
     <?php include_once __DIR__ . '/../include/ariane.php';
