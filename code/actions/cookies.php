@@ -10,8 +10,10 @@ if (isset($_POST['retour']) && substr($_POST['retour'], 0, 1) == '/' && substr($
 if (isset($_POST['choix'])) {
     if ($_POST['choix'] == 'accepter') {
         $valeur = 'tout';
-    } else {
-        // choix "enregistrer" ou "refuser" : on regarde si la case suivi est cochée
+    } elseif ($_POST['choix'] == 'refuser') {
+        $valeur = 'essentiels';
+    } elseif ($_POST['choix'] == 'enregistrer') {
+        // seul cas où on regarde la case "suivi"
         if (isset($_POST['suivi'])) {
             $valeur = 'tout';
         } else {
