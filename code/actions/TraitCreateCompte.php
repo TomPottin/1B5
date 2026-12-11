@@ -11,8 +11,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $repassword = $_POST['repassword'] ?? '';
     $tel        = str_replace(' ', '', $_POST['tel'] ?? '');
     $civilite   = trim($_POST['civilite'] ?? '');
-    $nom        = mb_strtolower(trim($_POST['nom'] ?? ''),'UTF-8');
-    $prenom     = mb_strtolower(trim($_POST['prenom'] ?? ''),'UTF-8');
+    $nom        = strtolower(trim($_POST['nom'] ?? ''));
+    $prenom     = strtolower(trim($_POST['prenom'] ?? ''));
 
     /* Adresse */
     $pays       = trim($_POST['pays'] ?? '');
