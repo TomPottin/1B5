@@ -1,0 +1,73 @@
+= Tests de la fonctionnalité "Se souvenir de moi"
+:sectnums:
+:toc:
+:toc-title: Sommaire
+
+== Présentation
+
+Ce document regroupe les tests de la fonctionnalité  "Se souvenir de moi" présente sur le formulaires de connexion client `FormConnexion.php`.
+
+== T1 - Connextion après redémarrage du naviguateur
+
+[cols="1h,3a", frame=all, grid=all]
+|===
+| Nom du test
+| Connextion après redémarrage du naviguateur
+
+| ID du test
+| T1
+
+| Objectif
+| Vérifier que le cookies de connexion fonctionne correctement 
+
+| Références
+| `FormConnexion.php`(front)
+
+| Conditions préalables
+|
+- Avoir un compte client
+
+| Étapes de test
+|
+. Se connecter avec l'option "Se souvenir de moi" cocher
+. Quitter le navigateur web 
+. Relancer le naviagteur et essayer d'aller sur la page compte du site
+
+| Résultat attendu
+|
+- Page compte accessible sans connection
+- Aucune erreur 404 ni erreur PHP
+|===
+
+== T2 - Déconnexion propre
+
+[cols="1h,3a", frame=all, grid=all]
+|===
+| Nom du test
+| Vérification que le bouton déconnexion supprime bien le cookie de connexion
+
+| ID du test
+| T2
+
+| Objectif
+| Vérifier que le bouton déconnexion supprime bien le cookie de connexion
+
+| Références
+| `FormConnexion.php` & `Compte.php` 
+
+| Conditions préalables
+|
+- Avoir un compte client
+
+| Étapes de test
+|
+. Se connecter avec l'option "Se souvenir de moi" cocher
+. Aller sur la page Compte et cliquer sur le bouton Déconnexion
+. Quitter le navigateur web 
+. Relancer le naviagteur et essayer d'aller sur la page compte du site
+
+| Résultat attendu
+|
+- Page compte inaccessible sans connection
+- Aucune erreur 404 ni erreur PHP
+|===
