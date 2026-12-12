@@ -43,4 +43,19 @@ DELIMITER ;
 
 -- Stock
 
--- Statut devis
+-- Statut commande
+DELIMITER /
+
+CREATE OR REPLACE TRIGGER t_statut_reglement
+AFTER UPDATE ON Reglement
+FOR EACH ROW
+BEGIN
+    IF NEW.statut = 'Validé' AND OLD.statut <> NEW.statut THEN
+        UPDATE Commande
+        SET statut = 'Confirmée'
+        WHERE idCommande = NEW.idCommande;
+    END IF;
+END /
+
+DELIMITER ;
+
