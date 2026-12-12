@@ -96,14 +96,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $requete->execute([$pays, $ville, $cp, $rue, $numero, $complement]);
                 $idAdresse = (int) $pdo->lastInsertId();
             }
-
-            $requete = $pdo->prepare("INSERT INTO Utilisateur (email,mdpHashed,typeUser) VALUES (?,?,?);");
             $password = md5($password);
-            $requete->execute([$email, $password, 'normal']);
-            $idUser = (int) $pdo->lastInsertId();
-
-            $requete = $pdo->prepare("INSERT INTO Client (civilite,nom,prenom,telephone,pointsFidelite,idAdresseLivraison,idUser) VALUES (?,?,?,?,?,?,?);");
-            $requete->execute([$civilite, $nom, $prenom, $tel, 0, $idAdresse, $idUser]);
+            $requete = $pdo->prepare("CALL CreateUser(?, ?, ?, ?, ?, ?, ?, ?)");
+            $requete->execute([
+                $email,
+                $password,
+                $civilite,
+                $nom,
+                $prenom,
+                $tel,
+                0, // pointsFidelite
+                $idAdresse
+            ]);
 
             $pdo->commit();
         } catch (PDOException $e) {
