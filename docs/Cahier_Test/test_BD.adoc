@@ -12,7 +12,7 @@ Date: 03/12/2026 Equipe : Etienne , Anthony , Tom , Taïna
 
 == Introduction
 
-Ces tests servent a voir si la BD respectent toute les contraintes et si il n'y a pas de probléme majeur
+Ces tests servent a voir si la BD respectent toutes les contraintes et si il n'y a pas de problème majeur
 
 Il vérifie que notre implémentation respecte le schéma relationnel et le dictionnaire de données définis lors de la conception :
 
@@ -50,7 +50,7 @@ La requête doit échouer violation de contrainte Le test est PASS si une erreur
 
 Les tests de comportement (valeurs par défaut, cascades, jointures) sont écrits sous forme de requêtes INSERT ... SELECT qui comparent la valeur obtenue à la valeur attendue
 
-Les tests sont répartis en six groupe de test:
+Les tests sont répartis en six groupes de test:
 
 [cols="1,3,1", options="header"]
 |===
