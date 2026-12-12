@@ -43,7 +43,30 @@ DELIMITER ;
 
 -- Stock
 
--- Statut commande
+DELIMITER /
+
+CREATE OR REPLACE TRIGGER t_maj_stock
+BEFORE INSERT ON ComposeCommande
+FOR EACH ROW
+BEGIN
+    DECLARE v_stock DECIMAL(4,0);
+
+
+    SELECT stock INTO v_stock
+    FROM Produit
+    WHERE idProd = NEW.idProduit;
+
+
+    IF v_stock < NEW.qteCo THEN
+        SIGNAL SQLSTATE '45000'
+            SET MESSAGE_TEXT = 'pas assez de stock;
+    END IF;
+
+    UPDATE Produit
+    SET stock = stock - NEW.qteCo
+    WHERE idProd = NEW.idProduit;
+END /
+
 DELIMITER /
 
 CREATE OR REPLACE TRIGGER t_statut_reglement
