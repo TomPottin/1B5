@@ -1,0 +1,56 @@
+= Tests de parcours et filtrage du catalogue
+:sectnums:
+:toc:
+:toc-title: Sommaire
+
+== Présentation
+
+Ce document regroupe les tests du catalogue : 
+- Affichage des catégories de produits en fonction du choix de l'onglet
+- Recherche par filtrage adapté.
+
+== T1 - Choix d'une catégorie & affichage des produits
+
+[cols="1h,3a", frame=all, grid=all]
+|===
+| ID du test
+| T1
+
+| Objectif
+| Vérifier que les produits sont correctement extraits de la BD et affichés sur la page.
+
+| Conditions préalables
+|
+* Se positionner sur la page d'accueil.
+
+| Étapes de test
+|
+. Depuis la page d'accueil, sélectionner une catégorie de produits dans le header.
+
+| Résultat attendu
+|
+* La page de catalogue s'affiche, contenant seulement les produits correspondant à la catégorie choisie.
+|===
+
+== T2 - Fonctionnement du passage d'informations GET
+
+[cols="1h,3a", frame=all, grid=all]
+|===
+| ID du test
+| T2
+
+| Objectif
+| Vérifier que les pages du catalogue sont bien cohérentes avec leur URL.
+
+| Conditions préalables
+|
+* Se positionner sur une page du catalogue.
+
+| Étapes de test
+|
+. Modifier l'argument "nomCat" de l'URL par (tour à tour) : Baguettes, Balais, Potions, Livres.
+
+| Résultat attendu
+|
+* Transition entre les pages du catalogue
+|===
