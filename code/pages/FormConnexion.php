@@ -45,6 +45,14 @@ $titre  = 'Connexion';
                            placeholder="Votre mot de passe""
                            required autocomplete="current-password">
                 </div>
+                
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" name="remember" value="1">
+                        Se souvenir de moi
+                    </label>
+                </div>
+
 
                 <div class="create-compte">
                     <a href="FormCreateCompte.php">Aucun compte ?</a>
