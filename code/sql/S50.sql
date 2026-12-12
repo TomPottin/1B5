@@ -35,7 +35,82 @@ DELIMITER ;
 
 
 
--- Modif adresse 
+-- Modif adresse
+DELIMITER //
+
+CREATE OR REPLACE PROCEDURE modif_adresse (
+    IN  pIdCli      INT,
+    IN  pType       VARCHAR(12),          -- 'facturation' ou 'livraison'
+    IN  pPays       VARCHAR(45),
+    IN  pVille      VARCHAR(200),
+    IN  pCodePostal CHAR(5),
+    IN  pRue        VARCHAR(200),
+    IN  pNumero     VARCHAR(4),
+    IN  pCplt       VARCHAR(500),
+    OUT retour      INT
+)
+BEGIN
+    -- Déclaration des exception
+    DECLARE vIdAdr INT;
+    DECLARE typeInvalide  CONDITION FOR SQLSTATE '45001';
+    DECLARE clientInconnu CONDITION FOR SQLSTATE '45002';
+
+   
+    DECLARE EXIT HANDLER FOR typeInvalide
+    BEGIN
+        SELECT 'Type invalide : facturation ou livraison attendu' AS message;
+        SET retour = 1;
+    END;
+
+    DECLARE EXIT HANDLER FOR clientInconnu
+    BEGIN
+        ROLLBACK;
+        SELECT 'Client inexistant' AS message;
+        SET retour = 2;
+    END;
+
+    DECLARE EXIT HANDLER FOR 4025, 3819      –code des checks 
+    BEGIN
+        ROLLBACK;
+        SELECT 'Code postal invalide' AS message;
+        SET retour = 3;
+    END;
+
+    DECLARE EXIT HANDLER FOR SQLEXCEPTION
+    BEGIN
+        ROLLBACK;
+        SELECT 'Erreur lors de la modification de l''adresse' AS message;
+        SET retour = -1;
+    END;
+
+    IF pType NOT IN ('facturation', 'livraison') THEN
+        SIGNAL typeInvalide;
+    END IF;
+
+    START TRANSACTION;
+
+    -- Nouvelle adresseles anciennes commandes gardent leur adresse d'origine
+    INSERT INTO Adresse (pays, ville, codePostal, rue, numero, cplt)
+    VALUES (pPays, pVille, pCodePostal, pRue, pNumero, pCplt);
+    SET vIdAdr = LAST_INSERT_ID();
+
+    -- Rattachement au client
+    IF pType = 'facturation' THEN
+        UPDATE Client SET idAdresseFacturation = vIdAdr WHERE idCli = pIdCli;
+    ELSE
+        UPDATE Client SET idAdresseLivraison = vIdAdr WHERE idCli = pIdCli;
+    END IF;
+
+    IF ROW_COUNT() = 0 THEN
+        SIGNAL clientInconnu;
+    END IF;
+
+    COMMIT;
+    SELECT CONCAT('Adresse ', pType, ' modifiée pour le client ', pIdCli) AS message;
+    SET retour = 0;
+END//
+
+DELIMITER ;
 
 ----------------------------------------------------------------
 -- Triggers
