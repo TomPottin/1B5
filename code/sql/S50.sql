@@ -1,45 +1,33 @@
 ----------------------------------------------------------------
---Procédures
+-- Procédures
 ----------------------------------------------------------------
 
---Create user
-
+-- Create user
 DELIMITER //
 
 CREATE OR REPLACE PROCEDURE CreateUser
 (
     -- Utilisateur
-    IN p_email                VARCHAR(255),
-    IN p_mdpHashed            VARCHAR(255),
+    IN  p_email                VARCHAR(255),
+    IN  p_mdpHashed            VARCHAR(255),
 
     -- Client
-    IN p_civilite             VARCHAR(10),
-    IN p_nom                  VARCHAR(100),
-    IN p_prenom               VARCHAR(100),
-    IN p_telephone            VARCHAR(20),
-    IN p_pointsFidelite       INT,
-    IN p_idAdresseLivraison   INT
+    IN  p_civilite             VARCHAR(10),
+    IN  p_nom                  VARCHAR(100),
+    IN  p_prenom               VARCHAR(100),
+    IN  p_telephone            VARCHAR(20),
+    IN  p_pointsFidelite       INT,
+    IN  p_idAdresseLivraison   INT,
+    OUT p_idUser               INT
 )
 BEGIN
-    DECLARE v_idUser INT;
-
-    DECLARE EXIT HANDLER FOR SQLEXCEPTION
-    BEGIN
-        ROLLBACK;
-        RESIGNAL;
-    END;
-
-    START TRANSACTION;
-
     INSERT INTO Utilisateur (email, mdpHashed, typeUser)
     VALUES (p_email, p_mdpHashed, 'normal');
 
-    SET v_idUser = LAST_INSERT_ID();
+    SET p_idUser = LAST_INSERT_ID();
 
     INSERT INTO Client (civilite, nom, prenom, telephone, pointsFidelite, idAdresseLivraison, idUser)
-    VALUES (p_civilite, p_nom, p_prenom, p_telephone, p_pointsFidelite, p_idAdresseLivraison, v_idUser);
-
-    COMMIT;
+    VALUES (p_civilite, p_nom, p_prenom, p_telephone, p_pointsFidelite, p_idAdresseLivraison, p_idUser);
 END //
 
 DELIMITER ;
@@ -47,12 +35,12 @@ DELIMITER ;
 
 
 
---Modif adresse 
+-- Modif adresse 
 
 ----------------------------------------------------------------
---Triggers
+-- Triggers
 ----------------------------------------------------------------
 
---Stock
+-- Stock
 
---Statut devis
+-- Statut devis

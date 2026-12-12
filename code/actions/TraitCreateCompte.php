@@ -96,21 +96,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $requete->execute([$pays, $ville, $cp, $rue, $numero, $complement]);
                 $idAdresse = (int) $pdo->lastInsertId();
             }
+
             $password = md5($password);
-            $requete = $pdo->prepare("CALL CreateUser(?, ?, ?, ?, ?, ?, ?, ?)");
-            $requete->execute([
-                $email,
-                $password,
-                $civilite,
-                $nom,
-                $prenom,
-                $tel,
-                0, // pointsFidelite
-                $idAdresse
-            ]);
+
+            $requete = $pdo->prepare("CALL CreateUser(?, ?, ?, ?, ?, ?, ?, ?, @idUser)");
+            $requete->execute([$email, $password, $civilite, $nom, $prenom, $tel, 0, $idAdresse]);
+            $requete->closeCursor();
+
+            $idUser = (int) $pdo->query("SELECT @idUser")->fetchColumn();
 
             $pdo->commit();
-        } catch (PDOException $e) {
+            } 
+        catch (PDOException $e) {
             if ($pdo->inTransaction()) {
                 $pdo->rollBack();
             }
