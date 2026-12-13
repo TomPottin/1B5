@@ -121,3 +121,11 @@ ul { list-style: none; }
 }
 .bandeau-cookies button:hover { background: var(--gold-dark); }
 .bandeau-cookies a { text-decoration: underline; }
+
+.stock.out { color: #b3261e; }
+.stock.out .dot { background: #b3261e; }
+
+.btn-primary:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
