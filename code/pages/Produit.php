@@ -38,7 +38,7 @@ $stmt->execute([$id]);
 $photos = $stmt->fetchAll(PDO::FETCH_COLUMN);
 
 
-// Droit de déposer un avis : produit acheté ET livré, pas déjà noté
+// Droit de déposer un avis  produit acheté et livré pas déjà noté
 $peutDeposer = false;
 $raison = 'Connectez-vous pour déposer un avis.';
 if (!empty($_SESSION['idUser'])) {
