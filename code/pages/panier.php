@@ -1,3 +1,4 @@
+<?php require_once("../include/auth.php"); ?>
 <?php
 session_start();
 require_once("../config/Connect.inc.php");
