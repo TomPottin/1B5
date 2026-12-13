@@ -72,7 +72,13 @@
                     <?php endforeach;?>
                 </div>
             </form>
-                <input class="btn-primary" type="button" name="panier" value="Ajouter au panier">
+                <form action="panier.php" method="POST">
+                    <input type="hidden" name="action" value="ajout">
+                    <!-- à remplacer par l'id du produit quand la page lira la BD -->
+                    <input type="hidden" name="idProduit" value="1">
+                    <label>Quantité <input type="number" name="qte" value="1" min="1"></label>
+                    <input class="btn-primary" type="submit" value="Ajouter au panier">
+                </form>
         </div>
     </section>
     <section class="cards">
