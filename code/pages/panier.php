@@ -1,13 +1,89 @@
-<?php require_once("../include/auth.php"); ?>
+<?php
+session_start();
+require_once("../config/Connect.inc.php");
+require_once("../include/fonctions-panier.php");
+
+creationPanier();
+
+// Traitement de l'action demandée
+if (isset($_POST['action'])) {
+    $action    = $_POST['action'];
+    $idProduit = (int) ($_POST['idProduit'] ?? 0);
+    $qte       = (int) ($_POST['qte'] ?? 0);
+    $erreur    = '';
+
+    if ($action == 'ajout') {
+        $erreur = ajouterArticle($pdo, $idProduit, $qte);
+    } elseif ($action == 'modifier') {
+        $erreur = modifierQteArticle($pdo, $idProduit, $qte);
+    } elseif ($action == 'suppression') {
+        supprimerArticle($idProduit);
+    }
+
+    //
+    if ($erreur == '') {
+        header('Location: panier.php');
+    } else {
+        header('Location: panier.php?msgErreur=' . urlencode($erreur));
+    }
+    exit();
+}
+
+//Calcul du tout sans prix livraison
+$sousTotal = montantGlobal();
+
+$livraison = 0;
+if (compterArticles() > 0) {
+    $livraison = 5;   // frais de livraiso (à confirmer avec le MOA)
+}
+
+$totalTTC = $sousTotal + $livraison;
+?>
 <?php require_once("../include/head.php"); ?>
 <?php require_once("../include/header.php"); ?>
 
 <div class="container">
     <main role="main">
-        <h1>Panier</h1>        
-        <div id="filler"><img src="https://i.scdn.co/image/ab67616d00001e02ffe8ad517ca19e5e1edf2ff3" alt="photo"></div>
+        <h1>Mon panier</h1>
+
+        <?php if (isset($_GET['msgErreur'])) { ?>
+            <p><strong><?= htmlspecialchars($_GET['msgErreur']) ?></strong></p>
+        <?php } ?>
+
+        <?php if (compterArticles() == 0) { ?>
+            <p>Votre panier est vide.</p>
+        <?php } else { ?>
+
+            <table>
+                <tr>
+                    <th>Produit</th>
+                    <th>Prix</th>
+                    <th>Quantité</th>
+                    <th>Total</th>
+                </tr>
+                <?php foreach ($_SESSION['panier'] as $idProduit => $ligne) { ?>
+                    <tr>
+                        <td><?= htmlspecialchars($ligne['nom']) ?></td>
+                        <td><?= $ligne['prix'] ?> €</td>
+                        <td>
+                            <form action="panier.php" method="POST">
+                                <input type="hidden" name="idProduit" value="<?= $idProduit ?>">
+                                <input type="number" name="qte" value="<?= $ligne['qte'] ?>" min="1">
+                                <button type="submit" name="action" value="modifier">Modifier</button>
+                                <button type="submit" name="action" value="suppression">Supprimer</button>
+                            </form>
+                        </td>
+                        <td><?= $ligne['prix'] * $ligne['qte'] ?> €</td>
+                    </tr>
+                <?php } ?>
+            </table>
+
+            <p>Sous-total : <?= $sousTotal ?> €</p>
+            <p>Livraison : <?= $livraison ?> €</p>
+            <p><strong>Total TTC : <?= $totalTTC ?> €</strong></p>
+
+        <?php } ?>
     </main>
 </div>
-
 
 <?php require_once("../include/footer.php"); ?>
