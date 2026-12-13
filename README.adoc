@@ -18,7 +18,7 @@ Ce dépôt contient les travaux réalisés par notre groupe (G1B5) dans le cadre
 |===
 | Étudiant | Rôle principal | Responsabilités
 
-| Etienne Massonnet (@eyetn)
+| Etienne Massonnet (eyetn)
 | Scrum Master / Développeur
 | Suivi de la méthodologie Agile, organisation des activités Scrum et participation au développement.
 
@@ -26,7 +26,7 @@ Ce dépôt contient les travaux réalisés par notre groupe (G1B5) dans le cadre
 | Product Owner / Développeur
 | Gestion du Product Backlog, définition des priorités et participation au développement.
 
-| Anthony Andrade-de-Sa (Spirit7787I)
+| Anthony Andrade De Sa (Spirit7787I)
 | Développeur
 | Conception, développement et tests de l'application.
 
@@ -34,6 +34,8 @@ Ce dépôt contient les travaux réalisés par notre groupe (G1B5) dans le cadre
 | Développeuse
 | Conception, développement et tests de l'application.
 |===
+
+=== Organisation des séances de télétravail
 
 == Technologies utilisées
 
@@ -91,7 +93,101 @@ cd 1B5
 
 === Configuration de la base de données
 
-NOTE: à écrire après création de la BD lors du sprint 2
+Lancer le client MariaDB en tant que *root* :
+
+[source,bash]
+----
+sudo mariadb -p
+----
+
+==== Création et paramétrage d'un utilisateur local
+
+Créer un utilisateur local (qui sera utilisé par le site pour manipuler la BD)
+[source,sql]
+----
+MariaDB [(none)]> CREATE USER IF NOT EXISTS 'oli'@'localhost' IDENTIFIED BY 'oli';
+----
+
+IMPORTANT: L'utilisateur doit être nommé 'oli' et avoir pour mot de passe 'oli', sinon le site web ne pourra pas avoir accès à la BD.
+(Cet avertissement est en fait valable pour toutes les étapes de configuration)
+
+Accorder les droits d'accès:
+[source,sql]
+----
+MariaDB [(none)]> GRANT ALL PRIVILEGES ON oli_vendeur.* TO 'oli'@'localhost';
+----
+
+Vérification :
+[source,sql]
+----
+MariaDB [oli_vendeur]> SHOW GRANTS FOR 'oli'@'localhost';
+
++---------------------------------------------------------------------------------------+
+| Grants for oli@localhost                                                              |
++---------------------------------------------------------------------------------------+
+| GRANT USAGE ON *.* TO `oli`@`localhost` IDENTIFIED BY PASSWORD <mot de passe haché>   |
+| GRANT ALL PRIVILEGES ON `oli_vendeur`.* TO `oli`@`localhost`                          |
++---------------------------------------------------------------------------------------+
+2 rows in set (0,008 sec)
+
+----
+
+
+==== Création de la base de données
+
+Créer la base de données 
+[source,sql]
+----
+MariaDB [(none)]> CREATE OR REPLACE DATABASE oli_vendeur;
+----
+
+Sélectionner la BD créée :
+[source,sql]
+----
+MariaDB [(none)]> use oli_vendeur;
+MariaDB [oli_vendeur]>
+----
+
+Copier/coller (ctrl+*maj*+v) et exécuter le contenu des trois fichiers contenus dans /code/sql :
+[source,text]
+----
+.
+└── code/
+    └── sql/
+        ├── (1) init.sql
+        ├── (2) script_insert.sql
+        └── (3) triggers_procedures.sql
+----
+
+Vérification :
+[source,sql]
+----
+MariaDB [oli_vendeur]> show tables;
+
++-----------------------+
+| Tables_in_oli_vendeur |
++-----------------------+
+| Adresse               |
+| Avis                  |
+| Carte_Bancaire        |
+| Categorie             |
+| Client                |
+| Commande              |
+| ComposeCommande       |
+| ComposePanier         |
+| ComposerLot           |
+| Lot                   |
+| Panier                |
+| PhotosProduit         |
+| Produit               |
+| ProduitApparente      |
+| Reduction             |
+| Reglement             |
+| ReponseAvis           |
+| Utilisateur           |
++-----------------------+
+18 rows in set (0,001 sec)
+----
 
 
 === Lancement de l'application
@@ -102,7 +198,7 @@ Une fois l'environnement configuré, démarrer le serveur web et accéder à l'a
 
 === Organisation des fichiers
 
-NOTE: à compléter au fur et à mesure avant rendu
+NOTE: Arborescence sujette à des changements au cours du processus de développement
 
 [source,text]
 ----
@@ -128,6 +224,8 @@ NOTE: à compléter au fur et à mesure avant rendu
 
 == Documentation et livrables
 
+=== Documentation
+
 Les différents éléments produits dans le cadre de la MOE sont accessibles depuis ce dépôt.
 
 Ils peuvent notamment comprendre :
@@ -135,7 +233,7 @@ Ils peuvent notamment comprendre :
 * Le code source de l'application.
 * Les scripts de création et d'initialisation de la base de données.
 * Les diagrammes de conception.
-* Les documents techniques. link:https://github.com/TomPottin/1B5/blob/main/docs/DOC_TECH.adoc[documentation technique] &  link:https://github.com/TomPottin/1B5/blob/main/docs/DOC_UTIL.adoc[documentation utilisateur]
+* Les documents techniques : link:https://github.com/TomPottin/1B5/blob/main/docs/DOC_TECH.adoc[DOCUMENTATION TECHNIQUE] &  link:https://github.com/TomPottin/1B5/blob/main/docs/DOC_UTIL.adoc[DOCUMENTATION UTILISATEUR]
 * Les comptes rendus des revues et rétrospectives de sprint.
 * Les éléments de suivi du développement.
 * Les scripts de création et d'initialisation de la base de données : dossier link:https://github.com/TomPottin/1B5/tree/main/code/sql[code/sql].
@@ -144,39 +242,39 @@ Ils peuvent notamment comprendre :
 
 === Planning
 
-[cols="1,4,2,2", options="header"]
+[cols="1,4,2", options="header"]
 |===
-| Semaine | Livrable | Liens | Retour
+| Semaine | Livrable | Liens 
 
 | Sem 46
 | *Sprint 0 (mise en place)* : Product Backlog (liste des US a minima avec complexité et priorité) + Backlog du sprint
 | link:https://github.com/TomPottin/1B5/blob/main/docs/backlog_produit.ods[Backlog_produit.pdf]
-|
+
 
 | Sem 46
 | *Backlog produit + Backlog Sprint 1* à préparer, documentation de conception (Diagramme UC, Diagramme de classes métiers, quelques DSS)
 |link:https://github.com/TomPottin/1B5/blob/main/docs/backlog_produit.ods[Backlog_produit.pdf]
-|
+
 
 | Sem 47-48
 | *Évaluation Sprint 1* : Issues/US du sprint, Issues/Task List, Tests, doc/User-conception, release
-|
-|
+| [fichier pas encore importé sur github]
+
 
 | Sem 49-50
 | *Évaluation Sprint 2* : Issues/US du sprint, Issues/Task List, Tests, doc, release
-|
-|
+| [fichier pas encore importé sur github]
+
 
 | Sem 51 (fin de sprint 3, semaine 1)
 | *Rapport d'audit* du site e-commerce
 |
-|
+
 
 | Sem 51 à Sem 1
 | *Évaluation finale (Sprint 3)* : Issues/US/README du sprint, Issues/Task List, Tests, doc, release + Audit
 |
-|
+
 |===
 
 == État d'avancement du projet
@@ -188,6 +286,37 @@ Les fonctionnalités développées, en cours de développement ou complétées s
 Pour consulter l'avancement détaillé, se référer au tableau de bord du projet :
 
 https://github.com/users/TomPottin/projects/1[Lien vers GitHub Projects]
+
+=== Organisation des séances d'autonomie en télétravail
+
+[cols="1,5,9", options="header"]
+|===
+| Semaine | Créneau | Objectif
+
+| 47
+| Mar.17/11 (am) & Jeu.19/11 (m)
+| Clarification des attendus, continuation du sprint 0 (préparation github, plateformes de travail collaboratif)
+
+| 48
+| Ven.27/11 (m)
+| Conception de la base de données
+
+| 49
+| Lun.30/11 (am), Mer.02/12 (am), Ven.04/12 (m)
+| Développement charte graphique et issues prioritaires web, création de la base de données sur client MariaDB
+
+| 50
+| Mer.09/12 (m)
+| Suite du développement web, traitement des issues prioritaires selon attribution (cf. projet Github Projects)
+
+| 51
+| [à déterminer]
+| [à déterminer]
+
+| 1
+| [à déterminer]
+| [à déterminer]
+|===
 
 == Evaluation des Sprints SAE - cf. LP
 
