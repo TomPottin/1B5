@@ -134,7 +134,7 @@ Ils peuvent notamment comprendre :
 * Le code source de l'application.
 * Les scripts de création et d'initialisation de la base de données.
 * Les diagrammes de conception.
-* Les documents techniques.
+* Les documents techniques. link:https://github.com/TomPottin/1B5/blob/main/docs/DOC_TECH.adoc[documentation technique] &  link:https://github.com/TomPottin/1B5/blob/main/docs/DOC_UTIL.adoc[documentation utilisateur]
 * Les comptes rendus des revues et rétrospectives de sprint.
 * Les éléments de suivi du développement.
 
