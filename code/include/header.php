@@ -20,6 +20,7 @@
                 <a href="/pages/Catalogue.php?nomCat=Livres">Livres & Parchemins</a>
                 <a href="/pages/Catalogue.php?tag=Nouveautes">Nouveautés</a>
                 <a href="/pages/Catalogue.php?tag=Soldes">Soldes</a>
+                <a href="/pages/Catalogue.php?tag=Lots">Lots</a>
             </nav>
         </div>
 
