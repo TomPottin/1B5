@@ -104,24 +104,28 @@ Une fois l'environnement configuré, démarrer le serveur web et accéder à l'a
 
 NOTE: à compléter au fur et à mesure avant rendu
 
+=== Organisation des fichiers
+
 [source,text]
 ----
 .
 ├── README.adoc
 ├── docs/
-|   ├── DOC_TECH.adoc
-|   ├── DOC_UTIL.adoc
-|   ├── backlog_produit.ods
-|   ├── DOC_TECH.adoc
-|   ├── DOC_TECH.adoc
-|   └── cahier_tests/
+│   ├── DOC_TECH.adoc          documentation technique
+│   ├── DOC_UTIL.adoc          documentation utilisateur
+│   ├── backlog_produit.ods    backlog produit
+│   ├── Cahier_Test/           cahier de tests 
+│   ├── images/                captures et schémas utilisés dans la documentation
+│   └── sep_oli_vendeur.png    schéma d'enchaînement des pages
 └── code/
-    ├── actions/
-    ├── assets/
-    ├── config/
-    ├── include/
-    ├── pages/
-    └── index.php
+    ├── index.php              page d'accueil
+    ├── actions/              
+    ├── assets/                feuilles de style (css) et images
+    ├── config/                connexion à la base (Connect.inc.php)
+    ├── include/               morceaux réutilisés 
+    ├── pages/                 pages du site 
+    └── sql/                   scripts de création et d'initialisation de la base
+----
 ----
 
 
@@ -137,7 +141,9 @@ Ils peuvent notamment comprendre :
 * Les documents techniques. link:https://github.com/TomPottin/1B5/blob/main/docs/DOC_TECH.adoc[documentation technique] &  link:https://github.com/TomPottin/1B5/blob/main/docs/DOC_UTIL.adoc[documentation utilisateur]
 * Les comptes rendus des revues et rétrospectives de sprint.
 * Les éléments de suivi du développement.
-
+* Les scripts de création et d'initialisation de la base de données : dossier link:https://github.com/TomPottin/1B5/tree/main/code/sql[code/sql].
+* Les diagrammes de conception : link:https://github.com/TomPottin/1B5/blob/main/docs/images/Schema_relationnel.png[schéma relationnel] et link:https://github.com/TomPottin/1B5/blob/main/docs/sep_oli_vendeur.png[schéma d'enchaînement des pages].
+* Les tests : link:https://github.com/TomPottin/1B5/blob/main/docs/Cahier_Test/index.adoc[cahier de tests].
 
 === Planning
 
