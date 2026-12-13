@@ -12,7 +12,9 @@ $produits = [
 
 <!-- gestion form -->
 <?php 
-    
+    if ($_POST){
+        
+    }
 ?>
 
 
@@ -26,17 +28,17 @@ $produits = [
     <?php include_once __DIR__ . '/../include/ariane.php';
     afficherFilAriane([
         'Accueil'   => '../index.php',
-        'Baguettes' => '',
+        $_GET['nomCat'].$_GET['tag'] => '',
     ]);
     ?>
 
-    <h1>Baguettes magiques</h1>
+    <h1><?= $_GET['nomCat'].$_GET['tag'] ?></h1>
 
     <div class="catalogue">
 
         <!-- Filtres (maquette) -->
-        <form class="filtres">
-            <h2>Filtres</h2>
+        <form class="filtres" method="POST" action="Catalogue.php">
+            <h2>Filtres (EN COURS DE DÉVELOPPEMENT)</h2>
 
             <div class="colonnes">
                 <div class="colonne">
