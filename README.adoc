@@ -35,8 +35,6 @@ Ce dépôt contient les travaux réalisés par notre groupe (G1B5) dans le cadre
 | Conception, développement et tests de l'application.
 |===
 
-=== Organisation des séances de télétravail
-
 == Technologies utilisées
 
 Le développement s'appuie sur les technologies et outils suivants :
