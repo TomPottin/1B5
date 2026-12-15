@@ -69,7 +69,7 @@ BEGIN
         SET retour = 2;
     END;
 
-    DECLARE EXIT HANDLER FOR 4025, 3819      –code des checks 
+    DECLARE EXIT HANDLER FOR 4025, 3819      -- code des checks 
     BEGIN
         ROLLBACK;
         SELECT 'Code postal invalide' AS message;
@@ -134,7 +134,7 @@ BEGIN
 
     IF v_stock < NEW.qteCo THEN
         SIGNAL SQLSTATE '45000'
-            SET MESSAGE_TEXT = 'pas assez de stock;
+            SET MESSAGE_TEXT = 'pas assez de stock';
     END IF;
 
     UPDATE Produit
