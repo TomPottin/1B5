@@ -20,6 +20,7 @@ if (!isset($_SESSION['authentifie']) || $_SESSION['authentifie'] !== true) {
         $cle = $user['mdpHashed'] . md5("OliVendeur");
         if($cle == $auth[1]){
             session_regenerate_id(true);
+            $_SESSION['idUser'] = $user['idUser'];
             $_SESSION['authentifie'] = true;
             $redirect = $_SESSION['redirection'];
             unset($_SESSION['redirection']);
