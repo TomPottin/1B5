@@ -21,6 +21,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } else {
         $hash = $ligne['mdpHashed'];
         if ($password === $hash) {
+
+            $redirect = $_SESSION['redirection'] ?? '../pages/Compte.php';
+            unset($_SESSION['redirection']);
+
             session_regenerate_id(true);
             $_SESSION['authentifie'] = true;
 
@@ -37,7 +41,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 ]);                
             }
 
-            header('Location: ../pages/Compte.php');
+            header('Location: ' . $redirect);
             exit();
         }else{
             $erreur = 'Identifiants incorrects. Vérifiez votre login et votre mot de passe.';
