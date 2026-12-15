@@ -1,0 +1,175 @@
+/* ===== Valider la commande — Oli-Vendeur =====
+   Utilise les variables de la charte définies dans style.css (:root).
+   Structure :
+     main.commande
+       h1.commande-titre
+       .bloc
+         .bloc-titre
+         .sous-blocs > .sous-bloc > table
+*/
+
+.commande {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 24px 16px 32px;
+}
+
+.commande-titre {
+    font-family: var(--font-title);
+    font-size: clamp(26px, 5vw, 34px);
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+/* ---------- Message d'erreur ---------- */
+.commande .auth-error {
+    background: #fbeaea;
+    border: 1px solid #e3b1b1;
+    color: #8a1f1f;
+    border-radius: var(--radius);
+    padding: 12px 16px;
+    font-size: 15px;
+    margin-bottom: 20px;
+    overflow-wrap: anywhere;
+}
+
+/* ---------- Un seul sous-bloc : pleine largeur ---------- */
+.commande .sous-blocs {
+    grid-template-columns: 1fr;
+    gap: 0;
+}
+
+.commande .sous-bloc {
+    padding: 0;
+    overflow-x: auto;               /* le tableau défile sur mobile */
+}
+
+/* ---------- Tableau ---------- */
+.commande table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 16px;
+    color: var(--text);
+}
+
+.commande th {
+    background: var(--navy);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+    text-align: left;
+    padding: 14px 16px;
+    white-space: nowrap;
+}
+
+.commande th:first-child { border-top-left-radius: var(--radius); }
+.commande th:last-child  { border-top-right-radius: var(--radius); }
+
+.commande td {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+}
+
+.commande tr:last-child td { border-bottom: none; }
+.commande tbody tr:hover td { background: rgba(209, 167, 74, 0.08); }
+
+.commande td:first-child { font-weight: 700; }
+.commande td:last-child  { font-weight: 700; color: var(--navy); white-space: nowrap; }
+
+/* ---------- Formulaire quantité ---------- */
+.commande td form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+}
+
+.commande input[type="number"] {
+    width: 80px;
+    min-height: 44px;
+    font: inherit;
+    font-size: 16px;                /* évite le zoom auto sur iOS */
+    color: var(--text);
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 8px 12px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.commande input[type="number"]:focus {
+    outline: none;
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(209, 167, 74, 0.25);
+}
+
+/* ---------- Boutons du tableau ---------- */
+.commande .btn-modifier,
+.commande .btn-supprimer {
+    min-height: 44px;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    padding: 8px 14px;
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.commande .btn-modifier {
+    background: var(--navy);
+    color: #fff;
+    border: 1px solid var(--navy);
+}
+.commande .btn-modifier:hover {
+    background: var(--gold-dark);
+    border-color: var(--gold-dark);
+}
+
+.commande .btn-supprimer {
+    background: transparent;
+    color: #8a1f1f;
+    border: 1px solid #e3b1b1;
+}
+.commande .btn-supprimer:hover {
+    background: #fbeaea;
+    border-color: #8a1f1f;
+}
+
+.commande .commande-totaux {
+    margin: 24px 0 0;
+    text-align: right;
+}
+
+.commande .commande-totaux p {
+    margin: 0 0 6px;
+}
+
+.commande .commande-actions {
+    position: relative;
+    clear: both;
+    margin-top: 24px;
+    text-align: center;
+}
+
+.commande .commande-actions .btn {
+    position: static;
+    margin: 0;
+    transform: none;
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 560px) {
+    .commande { padding: 16px 12px 24px; }
+    .commande th,
+    .commande td { padding: 12px 10px; }
+    .commande table { font-size: 15px; }
+}
+
+/* ---------- Moins d'animations ---------- */
+@media (prefers-reduced-motion: reduce) {
+    .commande * { transition: none !important; }
+}

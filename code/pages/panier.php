@@ -43,48 +43,58 @@ $totalTTC = $sousTotal + $livraison;
 <?php require_once("../include/header.php"); ?>
 
 <div class="container">
-    <main role="main">
-        <h1>Mon panier</h1>
+    <main role="main" class="commande">
+        <h1 class="commande-titre">Mon panier</h1>
 
         <?php if (isset($_GET['msgErreur'])) { ?>
-            <p><strong><?= htmlspecialchars($_GET['msgErreur']) ?></strong></p>
+            <p class="auth-error"><strong><?= htmlspecialchars($_GET['msgErreur']) ?></strong></p>
         <?php } ?>
 
         <?php if (compterArticles() == 0) { ?>
             <p>Votre panier est vide.</p>
         <?php } else { ?>
 
-            <table>
-                <tr>
-                    <th>Produit</th>
-                    <th>Prix</th>
-                    <th>Quantité</th>
-                    <th>Total</th>
-                </tr>
-                <?php foreach ($_SESSION['panier'] as $idProduit => $ligne) { ?>
-                    <tr>
-                        <td><?= htmlspecialchars($ligne['nom']) ?></td>
-                        <td><?= $ligne['prix'] ?> €</td>
-                        <td>
-                            <form action="panier.php" method="POST">
-                                <input type="hidden" name="idProduit" value="<?= $idProduit ?>">
-                                <input type="number" name="qte" value="<?= $ligne['qte'] ?>" min="1">
-                                <button type="submit" name="action" value="modifier">Modifier</button>
-                                <button type="submit" name="action" value="suppression">Supprimer</button>
-                            </form>
-                        </td>
-                        <td><?= $ligne['prix'] * $ligne['qte'] ?> €</td>
-                    </tr>
-                <?php } ?>
-            </table>
+            <div class="bloc">
+                <h2 class="bloc-titre">Récapitulatif</h2>
+                <div class="sous-blocs">
+                    <div class="sous-bloc">
+                        <table>
+                            <tr>
+                                <th>Produit</th>
+                                <th>Prix</th>
+                                <th>Quantité</th>
+                                <th>Total</th>
+                            </tr>
+                            <?php foreach ($_SESSION['panier'] as $idProduit => $ligne) { ?>
+                                <tr>
+                                    <td><?= htmlspecialchars($ligne['nom']) ?></td>
+                                    <td><?= $ligne['prix'] ?> €</td>
+                                    <td>
+                                        <form action="panier.php" method="POST">
+                                            <input type="hidden" name="idProduit" value="<?= $idProduit ?>">
+                                            <input type="number" name="qte" value="<?= $ligne['qte'] ?>" min="1">
+                                            <button type="submit" name="action" value="modifier" class="btn-modifier">Modifier</button>
+                                            <button type="submit" name="action" value="suppression" class="btn-supprimer">Supprimer</button>
+                                        </form>
+                                    </td>
+                                    <td><?= $ligne['prix'] * $ligne['qte'] ?> €</td>
+                                </tr>
+                            <?php } ?>
+                        </table>
+                    </div>
+                </div>
+            </div>
 
-            <p>Sous-total : <?= $sousTotal ?> €</p>
-            <p>Livraison : <?= $livraison ?> €</p>
-            <p><strong>Total TTC : <?= $totalTTC ?> €</strong></p>
+            <div class="commande-totaux">
+                <p>Sous-total : <?= $sousTotal ?> €</p>
+                <p>Livraison : <?= $livraison ?> €</p>
+                <p><strong>Total TTC : <?= $totalTTC ?> €</strong></p>
+            </div>
 
         <?php } ?>
-        <a href="Commande.php" class="btn btn-primary" name="validercommande">Valider la commande</a>
-
+        <div class="commande-actions">
+            <a href="Commande.php" class="btn btn-primary" name="validercommande">Valider la commande</a>
+        </div>
     </main>
 
 </div>
