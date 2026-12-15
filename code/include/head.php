@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="../assets/css/styleForm.css">
     <link rel="stylesheet" href="../assets/css/styleCreateCompte.css">
     <link rel="stylesheet" href="../assets/css/validerCommande.css">
+    <link rel="stylesheet" href="../assets/css/accueil.css">
 
 
 </head>

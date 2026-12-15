@@ -54,3 +54,27 @@ Ce document regroupe les tests du catalogue :
 |
 * Transition entre les pages du catalogue
 |===
+
+== T3 - Ajout d'un produit au panier
+
+[cols="1h,3a", frame=all, grid=all]
+|===
+| ID du test
+| T3
+
+| Objectif
+| Vérifier que le bouton "Ajouter au panier" fonctionne correctement depuis le catalogue
+
+| Conditions préalables
+|
+* Se positionner sur n'importe quelle page du catalogue.
+
+| Étapes de test
+|
+. Cliquer sur le bouton "Ajouter au panier" de n'importe quel produit
+. Se laisser rediriger vers la page du panier
+
+| Résultat attendu
+|
+* Le panier s'affiche, avec le nouveau produit ajouté au panier, sans erreur.
+|===
