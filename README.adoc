@@ -118,7 +118,7 @@ MariaDB [(none)]> GRANT ALL PRIVILEGES ON oli_vendeur.* TO 'oli'@'localhost';
 Vérification :
 [source,sql]
 ----
-MariaDB [oli_vendeur]> SHOW GRANTS FOR 'oli'@'localhost';
+MariaDB [(none)]> SHOW GRANTS FOR 'oli'@'localhost';
 
 +---------------------------------------------------------------------------------------+
 | Grants for oli@localhost                                                              |
