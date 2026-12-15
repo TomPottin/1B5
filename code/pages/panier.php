@@ -92,7 +92,7 @@ $totalTTC = $sousTotal + $livraison;
             </div>
 
         <?php } ?>
-        <div class="commande-actions">
+        <div class="commande-actions" style="justify-content: center;">
             <a href="Commande.php" class="btn btn-primary" name="validercommande">Valider la commande</a>
         </div>
     </main>

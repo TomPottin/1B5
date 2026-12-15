@@ -6,6 +6,8 @@
        .bloc
          .bloc-titre
          .sous-blocs > .sous-bloc > table
+       .commande-totaux
+       .commande-actions (bouton retour + bouton valider)
 */
 
 .commande {
@@ -139,6 +141,7 @@
     border-color: #8a1f1f;
 }
 
+/* ---------- Totaux ---------- */
 .commande .commande-totaux {
     margin: 24px 0 0;
     text-align: right;
@@ -148,17 +151,42 @@
     margin: 0 0 6px;
 }
 
+/* ---------- Actions (retour + validation) ---------- */
 .commande .commande-actions {
     position: relative;
     clear: both;
     margin-top: 24px;
-    text-align: center;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;      
+    align-items: center;
+    gap: 16px;
 }
 
-.commande .commande-actions .btn {
+.commande .commande-actions .btn,
+.commande .btn-retour {
     position: static;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 52px;
     margin: 0;
+    padding: 12px 24px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--navy);
+    background: var(--gold);
+    border: none;
+    border-radius: var(--radius);
+    text-decoration: none;
     transform: none;
+    transition: background 0.2s;
+}
+
+.commande .commande-actions .btn:hover,
+.commande .btn-retour:hover {
+    background: var(--gold-dark);
+    color: var(--navy);
 }
 
 /* ---------- Mobile ---------- */
@@ -167,6 +195,12 @@
     .commande th,
     .commande td { padding: 12px 10px; }
     .commande table { font-size: 15px; }
+
+    .commande .btn-retour,
+    .commande .commande-actions .btn {
+        width: 100%;
+        justify-content: center;
+    }
 }
 
 /* ---------- Moins d'animations ---------- */

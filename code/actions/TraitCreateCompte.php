@@ -43,7 +43,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $R_nom      = "#(?=.{1,200}$)\p{L}+(?:[ '’-]\p{L}+)*$#uD"; // BD peut-être a modifier le u correspond UTF-8 pour é à ç par exemple
 
     $R_cp       = "#^[0-9]{5}$#";
-    $R_numero   = "#^[0-9]{4}$#";
+    $R_numero   = "#^[0-9]{1,}$#";
 
     /*Vérifie qu'il ne manque rien pour l'adresse*/
     $champsAdresse = [$pays, $ville, $cp, $rue, $numero];
@@ -68,7 +68,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $erreur = "Code postal invalide doit uniquement contenir 5 chiffres";
     }
     elseif(!preg_match($R_numero,$numero) && $numero!==''){
-        $erreur = "Numéro invalide doit doit uniquement contenir 4 chiffres";
+        $erreur = "Numéro de rue invalide doit uniquement contenir 4 chiffres";
     }elseif ($nbRemplis > 0 && $nbRemplis < count($champsAdresse)) {
         $erreur = "Pour enregistrer une adresse, vous devez remplir tous les champs (le complément est facultatif).";
     }
