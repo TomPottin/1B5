@@ -83,7 +83,10 @@ $totalTTC = $sousTotal + $livraison;
             <p><strong>Total TTC : <?= $totalTTC ?> €</strong></p>
 
         <?php } ?>
+        <a href="Commande.php" class="btn btn-primary" name="validercommande">Valider la commande</a>
+
     </main>
+
 </div>
 
 <?php require_once("../include/footer.php"); ?>
