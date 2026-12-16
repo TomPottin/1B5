@@ -97,7 +97,7 @@ require_once("../include/header.php");
         <div class="commande">
             <div class="commande-actions" style="justify-content: space-between;">
                 <a href="../index.php" class="btn-retour">Payer ultérieurement</a>
-                <a href="Paiment.php?idCommande=<?= (int) $commande['idCommande'] ?>" class="btn-retour">Payer maintenant</a>
+                <a href="Paiement.php?idCommande=<?= (int) $commande['idCommande'] ?>" class="btn-retour">Payer maintenant</a>
             </div>
         </div>
     </main>
