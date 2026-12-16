@@ -1,10 +1,10 @@
 <?php
-require_once("../config/Connect.inc.php");
-require_once("../include/fonctions-panier.php");
 require_once("../include/auth.php");
+require_once("../include/fonctions-panier.php");
 
 // Récupération unique de l'adresse du client connecté
-$adresse = [];
+$adresse     = [];
+$adresse_fac = [];
 $idCli = null;
 if (!empty($_SESSION['idUser'])) {
     $stmt = $pdo->prepare('
@@ -19,12 +19,30 @@ if (!empty($_SESSION['idUser'])) {
         $idCli = $row['idCli'];
         $adresse = $row;
     }
+
+    $stmt = $pdo->prepare('
+        SELECT a.* 
+        FROM Client c
+        LEFT JOIN Adresse a ON c.idAdresseFacturation = a.idAdresse
+        WHERE c.idUser = ?
+    ');
+    $stmt->execute([$_SESSION['idUser']]);
+    $row = $stmt->fetch(PDO::FETCH_ASSOC);
+    if ($row) {
+        $adresse_fac = $row;
+    }
 }
 
 // Fonction helper propre (sans requête SQL répétée)
-function ancien(string $champ): string {
-    global $adresse;
-    return htmlspecialchars((string)($adresse[$champ] ?? ''), ENT_QUOTES, 'UTF-8');
+function ancien(string $champ, string $type ): string {
+    if($type === 'livraison'){
+        global $adresse;
+        return htmlspecialchars((string)($adresse[$champ] ?? ''), ENT_QUOTES, 'UTF-8');
+    }elseif($type === 'facturation'){
+        global $adresse_fac;
+        return htmlspecialchars((string)($adresse_fac[$champ] ?? ''), ENT_QUOTES, 'UTF-8');
+    }
+    
 }
 
 // Panier vide : retour au panier (avant tout affichage HTML)
@@ -91,7 +109,7 @@ require_once("../include/header.php");
 
         <!-- Adresse Livraison : même structure que la page d'inscription -->
         <div class="inscription">
-            <form action="TraitCommande.php" method="POST" id="form-adresse-livraison">
+            <form action="../actions/TraitCommande.php" method="POST" id="form-adresse-livraison">
                 <div class="bloc">
                     <h2 class="bloc-titre">Adresse de livraison</h2>
                     <?php if ($erreur !== ''): ?>
@@ -110,7 +128,7 @@ require_once("../include/header.php");
                                         require '../include/pays.php';
                                         $optionsPays = ob_get_clean();
 
-                                        $paysClient = ancien('pays'); // Fonctionne avec "FR" OU "France"
+                                        $paysClient = ancien('pays','livraison'); // Fonctionne avec "FR" OU "France"
                                         if ($paysClient !== '') {
                                             $optionsPays = preg_replace(
                                                 '/<option value="(' . preg_quote($paysClient, '/') . ')"([^>]*)>|<option value="([^"]+)"([^>]*)>(' . preg_quote($paysClient, '/') . ')<\/option>/i',
@@ -125,14 +143,14 @@ require_once("../include/header.php");
                             <div class="form-group">
                                 <label for="ville">Ville</label>
                                 <input type="text" id="ville" name="ville"
-                                       value="<?= ancien('ville') ?>"
+                                       value="<?= ancien('ville','livraison') ?>"
                                        placeholder="Votre ville"
                                        autocomplete="address-level2">
                             </div>
                             <div class="form-group">
                                 <label for="cp">Code Postal</label>
                                 <input type="text" id="cp" name="cp"
-                                       value="<?= ancien( 'codePostal') ?>"
+                                       value="<?= ancien( 'codePostal', 'livraison') ?>"
                                        placeholder="Votre code postal"
                                        autocomplete="postal-code">
                             </div>
@@ -141,20 +159,20 @@ require_once("../include/header.php");
                             <div class="form-group">
                                 <label for="rue">Rue</label>
                                 <input type="text" id="rue" name="rue"
-                                       value="<?= ancien( 'rue') ?>"
+                                       value="<?= ancien( 'rue', 'livraison') ?>"
                                        placeholder="Votre rue"
                                        autocomplete="address-line1">
                             </div>
                             <div class="form-group">
                                 <label for="numero">Numéro</label>
                                 <input type="text" id="numero" name="numero"
-                                       value="<?= ancien( 'numero') ?>"
+                                       value="<?= ancien( 'numero', 'livraison') ?>"
                                        placeholder="Numéro de l'habitation">
                             </div>
                             <div class="form-group">
                                 <label for="complement">Complément d'adresse</label>
                                 <input type="text" id="complement" name="complement"
-                                       value="<?= ancien( 'cplt') ?>"
+                                       value="<?= ancien( 'cplt', 'livraison') ?>"
                                        placeholder="Ex : Bâtiment B, 2ème étage"
                                        autocomplete="address-line2">
                             </div>
@@ -169,7 +187,7 @@ require_once("../include/header.php");
 
         <!-- Adresse facturation : même structure que la page d'inscription -->
         <div class="inscription">
-            <form action="TraitCommande.php" method="POST" id="form-adresse-facturation">
+            <form action="../actions/TraitCommande.php" method="POST" id="form-adresse-facturation">
                 <div class="bloc">
                     <h2 class="bloc-titre">Adresse de facturation</h2>
                     <?php if ($erreur_fac !== ''): ?>
@@ -188,7 +206,7 @@ require_once("../include/header.php");
                                         require '../include/pays.php';
                                         $optionsPays = ob_get_clean();
 
-                                        $paysClient = ancien('pays'); // Fonctionne avec "FR" OU "France"
+                                        $paysClient = ancien('pays', 'facturation'); // Fonctionne avec "FR" OU "France"
                                         if ($paysClient !== '') {
                                             $optionsPays = preg_replace(
                                                 '/<option value="(' . preg_quote($paysClient, '/') . ')"([^>]*)>|<option value="([^"]+)"([^>]*)>(' . preg_quote($paysClient, '/') . ')<\/option>/i',
@@ -203,14 +221,14 @@ require_once("../include/header.php");
                             <div class="form-group">
                                 <label for="ville_fac">Ville</label>
                                 <input type="text" id="ville_fac" name="ville_fac"
-                                       value="<?= ancien('ville') ?>"
+                                       value="<?= ancien('ville', 'facturation') ?>"
                                        placeholder="Votre ville"
                                        autocomplete="address-level2">
                             </div>
                             <div class="form-group">
                                 <label for="cp_fac">Code Postal</label>
                                 <input type="text" id="cp_fac" name="cp_fac"
-                                       value="<?= ancien( 'codePostal') ?>"
+                                       value="<?= ancien( 'codePostal', 'facturation') ?>"
                                        placeholder="Votre code postal"
                                        autocomplete="postal-code">
                             </div>
@@ -219,20 +237,20 @@ require_once("../include/header.php");
                             <div class="form-group">
                                 <label for="rue_fac">Rue</label>
                                 <input type="text" id="rue_fac" name="rue_fac"
-                                       value="<?= ancien( 'rue') ?>"
+                                       value="<?= ancien( 'rue', 'facturation') ?>"
                                        placeholder="Votre rue"
                                        autocomplete="address-line1">
                             </div>
                             <div class="form-group">
                                 <label for="numero_fac">Numéro</label>
                                 <input type="text" id="numero_fac" name="numero_fac"
-                                       value="<?= ancien( 'numero') ?>"
+                                       value="<?= ancien( 'numero', 'facturation') ?>"
                                        placeholder="Numéro de l'habitation">
                             </div>
                             <div class="form-group">
                                 <label for="complement_fac">Complément d'adresse</label>
                                 <input type="text" id="complement_fac" name="complement_fac"
-                                       value="<?= ancien( 'cplt') ?>"
+                                       value="<?= ancien( 'cplt', 'facturation') ?>"
                                        placeholder="Ex : Bâtiment B, 2ème étage"
                                        autocomplete="address-line2">
                             </div>
@@ -256,7 +274,7 @@ require_once("../include/header.php");
         <div class="commande">
             <div class="commande-actions" style="justify-content: space-between;">
                 <a href="panier.php" class="btn-retour">Retour au panier</a>
-                <button type="submit" form="form-adresse-livraison" class="btn-retour">Paiement</button>
+                <a href="" class="btn-retour">Valider</a>
             </div>
         </div>
 

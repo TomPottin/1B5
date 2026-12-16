@@ -18,6 +18,7 @@ CREATE OR REPLACE PROCEDURE CreateUser
     IN  p_telephone            VARCHAR(20),
     IN  p_pointsFidelite       INT,
     IN  p_idAdresseLivraison   INT,
+    IN  p_idAdresseFacturation INT,
     OUT p_idUser               INT
 )
 BEGIN
@@ -26,8 +27,8 @@ BEGIN
 
     SET p_idUser = LAST_INSERT_ID();
 
-    INSERT INTO Client (civilite, nom, prenom, telephone, pointsFidelite, idAdresseLivraison, idUser)
-    VALUES (p_civilite, p_nom, p_prenom, p_telephone, p_pointsFidelite, p_idAdresseLivraison, p_idUser);
+    INSERT INTO Client (civilite, nom, prenom, telephone, pointsFidelite, idAdresseLivraison, idAdresseFacturation, idUser)
+    VALUES (p_civilite, p_nom, p_prenom, p_telephone, p_pointsFidelite, p_idAdresseLivraison, p_idAdresseFacturation, p_idUser);
 END //
 
 DELIMITER ;

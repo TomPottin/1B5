@@ -1,10 +1,9 @@
 <?php
-require_once("../config/Connect.inc.php");
 require_once("../include/auth.php");
 
 // On n'accepte que l'envoi d'un formulaire par un utilisateur connecté
 if ($_SERVER['REQUEST_METHOD'] !== 'POST' || empty($_SESSION['idUser'])) {
-    header('Location: Commande.php');
+    header('Location: ../pages/Commande.php');
     exit();
 }
 
@@ -14,7 +13,7 @@ $suffixe = $type === 'facturation' ? '_fac' : '';
 $cleErreur = 'msgErreur' . $suffixe;
 
 function retourErreur(string $cle, string $message): void {
-    header('Location: Commande.php?' . $cle . '=' . urlencode($message));
+    header('Location: ../pages/Commande.php?' . $cle . '=' . urlencode($message));
     exit();
 }
 
@@ -48,7 +47,7 @@ if ($ville !== '' && !preg_match($R_nom, $ville)) {
 
 // Formulaire vide : rien à enregistrer
 if ($nbRemplis === 0) {
-    header('Location: Commande.php');
+    header('Location: ../pages/Commande.php');
     exit();
 }
 
@@ -81,5 +80,53 @@ try {
     retourErreur($cleErreur, "Erreur SQL : " . $e->getMessage());
 }
 
-header('Location: Commande.php');
+// Partie de validation : 
+if (($_POST['action'] ?? '') === 'valider_commande') {
+    try {
+        //Récupération sécurisée des IDs directement depuis la BDD
+        $stmt = $pdo->prepare('
+            SELECT idCli, idAdresseFacturation, idAdresseLivraison 
+            FROM Client 
+            WHERE idUser = ?
+        ');
+        $stmt->execute([$_SESSION['idUser']]);
+        $client = $stmt->fetch(PDO::FETCH_ASSOC);
+
+        if (!$client) {
+            retourErreur('msgErreur_cmd', "Client introuvable.");
+        }
+
+        if (empty($client['idAdresseFacturation']) || empty($client['idAdresseLivraison'])) {
+            retourErreur('msgErreur_cmd', "Veuillez renseigner vos adresses de livraison et de facturation.");
+        }
+
+        //Appel de la procédure stockée creerCommandeDepuisPanier
+        $stmtCmd = $pdo->prepare("CALL creerCommandeDepuisPanier(?, ?, ?, @idCommande)");
+        $stmtCmd->execute([
+            $client['idCli'],
+            $client['idAdresseFacturation'],
+            $client['idAdresseLivraison']
+        ]);
+        $stmtCmd->closeCursor();
+
+        //Récupération du paramètre OUT p_idCommande
+        $idCommande = (int) $pdo->query("SELECT @idCommande")->fetchColumn();
+
+        if ($idCommande <= 0) {
+            retourErreur('msgErreur_cmd', "Erreur lors de la création de la commande.");
+        }
+
+        //Vidage du panier en session 
+        unset($_SESSION['panier']);
+
+        //Redirection vers la page de confirmation / paiement
+        header('Location: ../pages/Paiment.php?idCommande=' . $idCommande);
+        exit();
+
+    } catch (PDOException $e) {
+        retourErreur('msgErreur_cmd', "Erreur SQL : " . $e->getMessage());
+    }
+}
+
+header('Location: ../pages/Commande.php');
 exit();

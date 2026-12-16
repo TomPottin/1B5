@@ -94,13 +94,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if ($nbRemplis !== 0) {
                 $requete = $pdo->prepare("INSERT INTO Adresse (pays,ville,codePostal,rue,numero,cplt) VALUES (?,?,?,?,?,?);");
                 $requete->execute([$pays, $ville, $cp, $rue, $numero, $complement]);
-                $idAdresse = (int) $pdo->lastInsertId();
+                $idAdresseLivraison = (int) $pdo->lastInsertId();
+                $requete = $pdo->prepare("INSERT INTO Adresse (pays,ville,codePostal,rue,numero,cplt) VALUES (?,?,?,?,?,?);");
+                $requete->execute([$pays, $ville, $cp, $rue, $numero, $complement]);
+                $idAdresseFacturation = (int) $pdo->lastInsertId();
             }
 
             $password = md5($password);
 
-            $requete = $pdo->prepare("CALL CreateUser(?, ?, ?, ?, ?, ?, ?, ?, @idUser)");
-            $requete->execute([$email, $password, $civilite, $nom, $prenom, $tel, 0, $idAdresse]);
+            $requete = $pdo->prepare("CALL CreateUser(?, ?, ?, ?, ?, ?, ?, ?, ?, @idUser)");
+            $requete->execute([$email, $password, $civilite, $nom, $prenom, $tel, 0, $idAdresseLivraison,$idAdresseFacturation]);
             $requete->closeCursor();
 
             $idUser = (int) $pdo->query("SELECT @idUser")->fetchColumn();
