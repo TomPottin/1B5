@@ -48,7 +48,8 @@ $sqlProduits = "
     LEFT JOIN Avis a
            ON a.idProduit = p.idProd";
 
-
+$sqlWhereCondition = "";
+$sqlOrder = "";
 
 if ($_GET['nomCat']) {
     $sqlWhereCondition = ", Categorie c WHERE c.idCat = p.idCat AND idParent IN";
@@ -82,11 +83,25 @@ if ($_GET['nomCat']) {
             break;
     }
 }
+
+if ($_GET['ordrePrix']) {
+
+    if ($_GET['ordrePrix'] == 'ASC') {
+        $sqlOrder = " ORDER BY p.prix ASC";
+    } else if ($_GET['ordrePrix'] == 'DESC') {
+        $sqlOrder = " ORDER BY p.prix DESC";
+    }
+
+    /**NB : Utiliser la technique 
+     * $sqlOrder = " ORDER BY p.prix " . $_GET['ordrePrix']; 
+     * aurait exposé la BD à un risque d'injection XSS
+     */
+}
+
 // Requête des produits (partie 2)
 $sqlProduits .= $sqlWhereCondition;
 $sqlProduits .= " GROUP BY p.idProd, p.nomP, p.prix, p.stock, p.tag, r.taux";
-
-$sqlOrder = " ORDER BY ";
+$sqlProduits .= $sqlOrder;
 
 $requeteProduits = $pdo->query($sqlProduits);
 $lignesProduits = $requeteProduits->fetchAll(PDO::FETCH_ASSOC);
@@ -139,7 +154,6 @@ foreach ($lignesProduits as $produitBrut) {
 // une fonction en php ? anthony est un scientifique fou
 $formaterPrix = fn($montant) => number_format((float)$montant, 2, ',', ' ') . ' €';
 
-
 ?>
 
 <main class="container">
@@ -154,8 +168,25 @@ $formaterPrix = fn($montant) => number_format((float)$montant, 2, ',', ' ') . ' 
 
     <div class="catalogue">
 
+
+
         <!-- Filtres (maquette) -->
         <form class="filtres" method="POST" action="Catalogue.php">
+
+            <h2>Trier par prix</h2>
+
+            <?php $urlPrix = "Catalogue.php?nomCat=" . $_GET['nomCat'] . "&tag=" . $_GET['tag'] . "&ordrePrix=" ?>
+
+            <div class="colonnes">
+                <a href="<?= $urlPrix . "DESC" ?>" class="btn-filtrer">Décroissant</a>
+                <a href="<?= $urlPrix . "ASC" ?>" class="btn-filtrer">Croissant</a>
+            </div>
+
+            <!-- TODO : faire ça en css please -->
+            <div class="colonnes"><h2></h2></div>
+            <div class="colonnes"><h2></h2></div>
+
+
             <h2>Filtres (EN COURS DE DÉVELOPPEMENT)</h2>
 
             <div class="colonnes">
