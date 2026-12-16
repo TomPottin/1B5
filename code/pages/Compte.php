@@ -49,8 +49,11 @@ foreach ($requeteDetails->fetchAll(PDO::FETCH_ASSOC) as $article) {
     $detailsCommandes[$article['idCommande']][] = $article;
 }
 $classesStatut = [
-    'En attente' => 'attente', 'Confirmée' => 'confirmee',
-    'Expédiée' => 'expediee', 'Livrée' => 'livree', 'Annulée' => 'annulee'
+    'En attente' => 'attente',
+    'Confirmée' => 'confirmee',
+    'Expédiée' => 'expediee',
+    'Livrée' => 'livree',
+    'Annulée' => 'annulee'
 ];
 $formaterPrix = fn($prix) => number_format((float)$prix, 2, ',', ' ') . ' €';
 
