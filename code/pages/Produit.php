@@ -18,9 +18,11 @@ if (isset($_GET['stock'])) {
 
 function etoiles(float $n): string { return str_repeat('★', (int)round($n)); }
 function imgSrc(string $blob): string {
-    $mime = (new finfo(FILEINFO_MIME_TYPE))->buffer($blob) ?: 'image/png';
+    $info = @getimagesizefromstring($blob);
+    $mime = $info['mime'] ?? 'image/jpeg';
     return 'data:' . $mime . ';base64,' . base64_encode($blob);
 }
+
 
 
 // Produit
@@ -133,12 +135,19 @@ $stReponses = $pdo->prepare('SELECT texte, dateRep FROM ReponseAvis WHERE idAvis
                 <p class="description"><?= htmlspecialchars($infos['description']) ?></p>
             <?php endif; ?>
 
-            <form action="panier.php" method="POST">
-                <input type="hidden" name="action" value="ajout">
-                <input type="hidden" name="idProduit" value="<?= $id ?>">
-                <label>Quantité <input type="number" name="qte" value="1" min="1" max="<?= max(1, $stock) ?>" <?= $stock > 0 ? '' : 'disabled' ?>></label>
-                <input class="btn-primary" id="btn-panier" type="submit" value="Ajouter au panier" <?= $stock > 0 ? '' : 'disabled' ?>>
-            </form>
+    <form action="panier.php" method="POST">
+        <input type="hidden" name="action" value="ajout">
+        <input type="hidden" name="idProduit" value="<?= $id ?>">
+
+        <div class="qty-pill">
+            <button type="button" onclick="this.nextElementSibling.stepDown()" <?= $stock > 0 ? '' : 'disabled' ?>>−</button>
+            <input type="number" name="qte" value="1" min="1" max="<?= max(1, $stock) ?>" <?= $stock > 0 ? '' : 'disabled' ?>>
+            <button type="button" onclick="this.previousElementSibling.stepUp()" <?= $stock > 0 ? '' : 'disabled' ?>>+</button>
+        </div>
+
+        <input class="btn-primary" id="btn-panier" type="submit" value="Ajouter au panier" <?= $stock > 0 ? '' : 'disabled' ?>>
+    </form>
+
 
         </div>
     </section>
