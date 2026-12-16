@@ -1,0 +1,138 @@
+== Test — Page Détail Produit (`pages/Produit.php`)
+
+*Module testé :* Affichage de la fiche produit, gestion du stock en temps réel, sélecteur de quantité, ajout au panier et gestion des avis clients +
+*Environnement :* PHP 8.x, MariaDB (PDO), JavaScript (Fetch API), HTML5 / CSS3 +
+*Prérequis généraux :* Base de données peuplée avec des produits (`Produit` avec colonne JSON `infos`), catégories (`Categorie`), images binaires (`PhotosProduit`), avis (`Avis`) et comptes utilisateurs (`Utilisateur`).
+
+=== 1. Chargement et affichage de la fiche produit
+
+[cols="1,2,2,2,3,1", options="header"]
+|===
+| ID | Fonctionnalité | Préconditions / Données | Actions réalisées | Résultat attendu | Statut
+
+| *REC-PROD-01*
+| Affichage d'un produit complet
+| Produit existant en base (ex. `id=1`) avec photo, description et JSON `infos` renseigné
+| Accéder à `Produit.php?id=1`
+| Le fil d'Ariane (`Accueil > Catégorie > Nom`), la photo (4:3 sans déformation), le titre, la marque, la note moyenne, le prix formaté (`420,00 €`) et la description s'affichent correctement.
+| OK
+
+| *REC-PROD-02*
+| Affichage des caractéristiques JSON (`infos`)
+| Produit contenant des attributs techniques dans la colonne `infos` (Bois, Cœur, Longueur, Souplesse)
+| Consulter la carte « Caractéristiques » en bas à gauche
+| Les données JSON sont décodées et affichées ligne par ligne sous forme `Clé : Valeur` sans erreur de syntaxe.
+| OK
+
+| *REC-PROD-03*
+| Affichage d'un produit sans photo
+| Produit sans enregistrement associé dans `PhotosProduit`
+| Accéder à la fiche du produit concerné
+| Aucune icône d'image cassée ; le cadre affiche proprement le texte de repli `Photo`.
+| OK
+
+| *REC-PROD-04*
+| Gestion d'un identifiant invalide ou absent
+| Aucun produit ne correspond à l'ID ou paramètre `id` omis
+| Accéder à `Produit.php` puis `Produit.php?id=9999`
+| Aucune erreur fatale PHP ; l'utilisateur est redirigé proprement (vers le catalogue ou l'accueil) ou informé que le produit est introuvable.
+| OK
+|===
+
+=== 2. Gestion du stock et sélecteur de quantité (− / +)
+
+[cols="1,2,2,2,3,1", options="header"]
+|===
+| ID | Fonctionnalité | Préconditions / Données | Actions réalisées | Résultat attendu | Statut
+
+| *REC-PROD-05*
+| Affichage d'un produit en stock
+| Produit avec `stock = 18` en base
+| Charger la fiche produit
+| Pastille verte affichée avec le texte « En stock (18 disponibles) » et bouton « Ajouter au panier » actif.
+| OK
+
+| *REC-PROD-06*
+| Affichage d'un produit en rupture de stock
+| Produit avec `stock = 0` en base
+| Charger la fiche produit
+| La mention passe en rouge (`.stock.out`) avec « Rupture de stock », et le bouton « Ajouter au panier » est désactivé (`disabled`).
+| OK
+
+| *REC-PROD-07*
+| Incrémentation et décrémentation via `−` et `+`
+| Produit avec `stock = 3`, quantité initiale à `1`
+| Cliquer sur `+` jusqu'à `3`, puis cliquer sur `−` jusqu'à `1`
+| À `1`, le bouton `−` est désactivé. À `3` (stock max), le bouton `+` est désactivé. Le compteur reste strictement compris entre `1` et `3`.
+| OK
+
+| *REC-PROD-08*
+| Saisie manuelle dans le champ quantité
+| Produit avec `stock = 5`
+| Saisir `0`, `-2` ou `12` directement au clavier dans le champ `qte`
+| La valeur est automatiquement ramenée dans l'intervalle autorisé (`1` minimum, `5` maximum).
+| OK
+
+| *REC-PROD-09*
+| Mise à jour du stock en temps réel (AJAX / Fetch)
+| Fiche produit ouverte avec `stock = 1`, puis stock passé à `0` en base (ex. commande concurrente)
+| Attendre le cycle de vérification automatique (`setInterval`) sans recharger la page
+| Le libellé de stock bascule automatiquement vers « Rupture de stock », le champ quantité et le bouton panier se désactivent.
+| OK
+|===
+
+=== 3. Ajout au panier
+
+[cols="1,2,2,2,3,1", options="header"]
+|===
+| ID | Fonctionnalité | Préconditions / Données | Actions réalisées | Résultat attendu | Statut
+
+| *REC-PROD-10*
+| Ajout d'une quantité choisie au panier
+| Produit en stock (`stock >= 2`)
+| Sélectionner `2` avec le bouton `+` puis cliquer sur « Ajouter au panier »
+| Envoi en `POST` vers `panier.php` avec `action=ajout`, `idProduit` et `qte=2` ; le panier est mis à jour avec les 2 exemplaires.
+| OK
+
+| *REC-PROD-11*
+| Protection contre un dépassement de stock à l'envoi
+| Produit avec `stock = 2`
+| Tenter de forcer `qte=10` via l'inspecteur HTML et soumettre
+| Le contrôle côté serveur bloque l'ajout au-delà du stock réellement disponible en base.
+| OK
+|===
+
+=== 4. Consultation et dépôt d'avis clients
+
+[cols="1,2,2,2,3,1", options="header"]
+|===
+| ID | Fonctionnalité | Préconditions / Données | Actions réalisées | Résultat attendu | Statut
+
+| *REC-PROD-12*
+| Affichage des avis existants et réponse boutique
+| Produit possédant au moins un avis avec une réponse administrateur
+| Consulter la carte « Avis clients »
+| Affichage des étoiles (`★`), du prénom/initiale, du badge `achat vérifié`, de la date, du commentaire et de l'encadré « Réponse de la boutique ».
+| OK
+
+| *REC-PROD-13*
+| Restriction de dépôt d'avis (visiteur non connecté)
+| Session utilisateur inactive (non connecté)
+| Scroller jusqu'à la section « Donner mon avis »
+| Le formulaire d'envoi est masqué et le message « Connectez-vous pour déposer un avis » s'affiche.
+| OK
+
+| *REC-PROD-14*
+| Publication d'un avis valide (client connecté)
+| Utilisateur connecté (éligible selon les règles métier)
+| Choisir une note (ex. `5/5`), rédiger un commentaire et cliquer sur publier
+| L'avis est enregistré en base, affiché dans la liste avec échappement HTML (`htmlspecialchars`) et la note moyenne en haut de page est recalculée.
+| OK
+
+| *REC-PROD-15*
+| Contrôle des champs et prévention XSS
+| Utilisateur connecté
+| Soumettre un formulaire vide ou contenant une balise `<script>alert(1)</script>`
+| Un champ vide affiche un message d'erreur (`.error`) sans insertion ; toute balise HTML saisie est neutralisée à l'affichage.
+| OK
+|===
