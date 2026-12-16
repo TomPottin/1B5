@@ -11,5 +11,9 @@
     <link rel="stylesheet" href="../assets/css/syleCatalogue.css">
     <link rel="stylesheet" href="../assets/css/styleForm.css">
     <link rel="stylesheet" href="../assets/css/styleCreateCompte.css">
+    <link rel="stylesheet" href="../assets/css/validerCommande.css">
+    <link rel="stylesheet" href="../assets/css/accueil.css">
+    <link rel="stylesheet" href="../assets/css/styleCompte.css">
+
 
 </head>

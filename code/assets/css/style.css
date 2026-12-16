@@ -81,6 +81,74 @@ ul { list-style: none; }
 }
 .btn-primary:hover { background: var(--gold-dark); }
 
+/* ===== Pilule Quantité ===== */
+.product-info form {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.qty-pill {
+    display: inline-flex;
+    align-items: center;
+    height: 40px;
+    background: var(--cream-card);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.qty-pill button {
+    width: 38px;
+    height: 100%;
+    border: none;
+    background: transparent;
+    color: var(--navy);
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.qty-pill button:hover:not(:disabled) {
+    background: var(--gold);
+}
+
+.qty-pill button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.qty-pill input[name="qte"] {
+    width: 40px;
+    height: 100%;
+    border: none;
+    background: transparent;
+    text-align: center;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--navy);
+    outline: none;
+    -moz-appearance: textfield;
+    appearance: textfield;
+}
+
+.qty-pill input[name="qte"]::-webkit-outer-spin-button,
+.qty-pill input[name="qte"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.product-info form .btn-primary {
+    margin-top: 0;
+    height: 40px;
+    padding: 0 24px;
+    border-radius: 999px;
+}
+
+
 /* ===== Cartes ===== */
 .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; }
 .card { background: var(--cream-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; }
@@ -121,3 +189,11 @@ ul { list-style: none; }
 }
 .bandeau-cookies button:hover { background: var(--gold-dark); }
 .bandeau-cookies a { text-decoration: underline; }
+
+.stock.out { color: #b3261e; }
+.stock.out .dot { background: #b3261e; }
+
+.btn-primary:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}

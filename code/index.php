@@ -272,7 +272,7 @@ $formaterPrix = fn($montant) => number_format((float)$montant, 2, ',', ' ') . ' 
                             </p>
                             <?= !empty($produit['contenuLot']) ? '<p class="composition-lot"><b>Lot de ' . count($produit['contenuLot']) . ' produits</b> · ' . htmlspecialchars(implode(' · ', $produit['contenuLot'])) . '</p>' : '' ?>
                             <p class="prix-produit"><?= $formaterPrix($produit['prix']) ?><?= $estEnPromo ? ' <s>' . $formaterPrix($ancienPrix) . '</s>' : '' ?></p>
-                            <form class="formulaire-ajout-panier" action="pages/Panier.php" method="post">
+                            <form class="formulaire-ajout-panier" action="/pages/panier.php" method="post">
                                 <input type="hidden" name="produit" value="<?= $produit['id'] ?>">
                                 <button type="submit" class="bouton-ajouter-panier">Ajouter au panier</button>
                             </form>

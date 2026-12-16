@@ -18,6 +18,7 @@ CREATE OR REPLACE PROCEDURE CreateUser
     IN  p_telephone            VARCHAR(20),
     IN  p_pointsFidelite       INT,
     IN  p_idAdresseLivraison   INT,
+    IN  p_idAdresseFacturation INT,
     OUT p_idUser               INT
 )
 BEGIN
@@ -26,12 +27,108 @@ BEGIN
 
     SET p_idUser = LAST_INSERT_ID();
 
-    INSERT INTO Client (civilite, nom, prenom, telephone, pointsFidelite, idAdresseLivraison, idUser)
-    VALUES (p_civilite, p_nom, p_prenom, p_telephone, p_pointsFidelite, p_idAdresseLivraison, p_idUser);
+    INSERT INTO Client (civilite, nom, prenom, telephone, pointsFidelite, idAdresseLivraison, idAdresseFacturation, idUser)
+    VALUES (p_civilite, p_nom, p_prenom, p_telephone, p_pointsFidelite, p_idAdresseLivraison, p_idAdresseFacturation, p_idUser);
 END //
 
 DELIMITER ;
 
+-- Création commande 
+
+DELIMITER $$
+
+CREATE OR REPLACE PROCEDURE creerCommandeDepuisPanier(
+    IN  p_idCli      INT,
+    IN  p_idAdrFac   INT,
+    IN  p_idAdrLiv   INT,
+    OUT p_idCommande INT
+)
+BEGIN
+    DECLARE v_idPanier INT DEFAULT NULL;
+    DECLARE v_nbLignes INT DEFAULT 0;
+    
+    -- Variables pour le curseur
+    DECLARE v_done     INT DEFAULT 0;
+    DECLARE v_idProd   INT;
+    DECLARE v_qte      DECIMAL(2,0);
+    DECLARE v_prix     DECIMAL(8,2);
+
+    -- Curseur qui lit les lignes du panier et le prix actuel
+    DECLARE cur_panier CURSOR FOR
+        SELECT cp.idProduit, cp.qtePa, p.prix
+        FROM ComposePanier cp
+        JOIN Produit p ON p.idProd = cp.idProduit
+        WHERE cp.idPanier = v_idPanier;
+
+    DECLARE CONTINUE HANDLER FOR NOT FOUND SET v_done = 1;
+
+    -- En cas d'erreur (ex: 'pas assez de stock' levé par le trigger) : on annule tout
+    DECLARE EXIT HANDLER FOR SQLEXCEPTION
+    BEGIN
+        ROLLBACK;
+        RESIGNAL;
+    END;
+
+    START TRANSACTION;
+
+    -- Récupérer le panier du client (et le verrouiller)
+    SELECT idPanier INTO v_idPanier
+    FROM Panier
+    WHERE idCli = p_idCli
+    FOR UPDATE;
+
+    IF v_idPanier IS NULL THEN
+        SIGNAL SQLSTATE '45000'
+            SET MESSAGE_TEXT = 'Aucun panier pour ce client';
+    END IF;
+
+    -- Vérifier que le panier n'est pas vide
+    SELECT COUNT(*) INTO v_nbLignes
+    FROM ComposePanier
+    WHERE idPanier = v_idPanier
+    FOR UPDATE;
+
+    IF v_nbLignes = 0 THEN
+        SIGNAL SQLSTATE '45000'
+            SET MESSAGE_TEXT = 'Le panier est vide';
+    END IF;
+
+    -- Créer la commande (statut, date et total par défaut)
+    INSERT INTO Commande (idClient, idAdresseFacturation, idAdresseLivraison)
+    VALUES (p_idCli, p_idAdrFac, p_idAdrLiv);
+
+    SET p_idCommande = LAST_INSERT_ID();
+
+    -- Parcours des lignes via le curseur (dissocie la lecture de Produit et l'INSERT)
+    OPEN cur_panier;
+
+    boucle_lignes: LOOP
+        FETCH cur_panier INTO v_idProd, v_qte, v_prix;
+        IF v_done = 1 THEN
+            LEAVE boucle_lignes;
+        END IF;
+
+        INSERT INTO ComposeCommande (idCommande, idProduit, qteCo, prixUnitaire)
+        VALUES (p_idCommande, v_idProd, v_qte, v_prix);
+    END LOOP;
+
+    CLOSE cur_panier;
+
+    -- Calculer le total
+    UPDATE Commande
+    SET total = (SELECT SUM(qteCo * prixUnitaire)
+                 FROM ComposeCommande
+                 WHERE idCommande = p_idCommande)
+    WHERE idCommande = p_idCommande;
+
+    -- Vider le panier (le panier lui-même est conservé)
+    DELETE FROM ComposePanier
+    WHERE idPanier = v_idPanier;
+
+    COMMIT;
+END$$
+
+DELIMITER ;
 
 
 
@@ -69,7 +166,7 @@ BEGIN
         SET retour = 2;
     END;
 
-    DECLARE EXIT HANDLER FOR 4025, 3819      –code des checks 
+    DECLARE EXIT HANDLER FOR 4025, 3819      -- code des checks 
     BEGIN
         ROLLBACK;
         SELECT 'Code postal invalide' AS message;
@@ -134,7 +231,7 @@ BEGIN
 
     IF v_stock < NEW.qteCo THEN
         SIGNAL SQLSTATE '45000'
-            SET MESSAGE_TEXT = 'pas assez de stock;
+            SET MESSAGE_TEXT = 'pas assez de stock';
     END IF;
 
     UPDATE Produit

@@ -24,13 +24,65 @@ TODO : visiteurs, clients, vendeurs, administrateurs.
 === Accéder au site
 TODO : URL ou procédure d'accès.
 
-=== Créer un compte
-. Cliquer sur « TODO »
-. Remplir le formulaire
-. Valider
-
 === Se connecter / se déconnecter
-TODO
+
+Pour passer commande et accéder à votre espace personnel, vous devez être connecté à votre compte. Si vous n'en avez pas encore, voir « Créer un compte ».
+
+==== Se connecter
+
+. Depuis n'importe quelle page, cliquez sur « Mon compte » ou « Panier » dans l'en-tête (si vous n'êtes pas déjà connecté).
+. Le formulaire de connexion s'affiche.
+. Saisissez votre adresse mail et votre mot de passe.
+. Cochez « Se souvenir de moi » si vous le souhaitez (voir ci-dessous).
+. Cliquez sur le bouton de connexion.
+. Si les informations sont correctes, la page « Mon compte » s'affiche.
+
+image::./images/connexion_formulaire.png[Formulaire de connexion, width=800, align="center"]
+
+[cols="2,4", options="header"]
+|===
+| Champ | Ce qu'il faut saisir
+| Email | L'adresse mail utilisée lors de la création du compte.
+| Mot de passe | Le mot de passe choisi lors de la création du compte.
+| Se souvenir de moi | Facultatif. Reste connecté même après la fermeture du navigateur.
+|===
+
+==== Se souvenir de moi
+
+Si vous cochez cette case, vous restez connecté pendant 30 jours, même après avoir fermé votre navigateur : vous n'avez pas besoin de ressaisir vos identifiants à chaque visite.
+
+[WARNING]
+====
+Ne cochez pas cette case sur un ordinateur partagé ou public (bibliothèque, salle de cours, cybercafé). Quelqu'un d'autre pourrait accéder à votre compte. Dans ce cas, pensez à vous déconnecter à la fin de votre visite.
+====
+
+Si vous ne cochez pas la case, vous êtes déconnecté dès la fermeture du navigateur.
+
+==== En cas d'erreur
+
+Si l'adresse mail ou le mot de passe est incorrect, le formulaire se réaffiche avec le message « Identifiants incorrects. Vérifiez votre login et votre mot de passe. ». Vérifiez votre saisie (majuscules, espaces) et réessayez.
+
+Par sécurité, le message est le même que l'adresse mail soit inconnue ou que le mot de passe soit faux.
+
+image::./images/connexion_erreur.png[Message d'erreur sur le formulaire de connexion, width=800, align="center"]
+
+[NOTE]
+====
+Vous n'avez pas encore de compte ? Cliquez sur « Aucun compte ? » pour accéder au formulaire de création de compte.
+====
+
+==== Accès aux pages réservées
+
+Certaines pages (mon compte, panier, commandes) nécessitent d'être connecté. Si vous essayez d'y accéder sans l'être, vous êtes redirigé vers le formulaire de connexion avec le message « Veuillez d'abord vous connecter. ».
+
+==== Se déconnecter
+
+. Cliquez sur « Déconnexion » dans l'en-tête (TODO : vérifier le libellé et l'emplacement du bouton).
+. Vous êtes redirigé vers le formulaire de connexion.
+
+Vous êtes alors totalement déconnecté, y compris si vous aviez coché « Se souvenir de moi » : vous devrez ressaisir vos identifiants à votre prochaine visite.
+
+image::./images/deconnexion.png[Bouton de déconnexion, width=800, align="center"]
 
 == Parcourir le catalogue
 
@@ -145,6 +197,7 @@ image::./images/creation_compte_erreur.png[Message d'erreur sur le formulaire de
 ====
 Vous avez déjà un compte avec cette adresse mail ? Utilisez plutôt la page de connexion (voir « Se connecter / se déconnecter »).
 ====
+
 
 == Espace vendeur / administrateur
 TODO : à supprimer si non concerné.

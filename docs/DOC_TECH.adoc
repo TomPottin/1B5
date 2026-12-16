@@ -362,6 +362,108 @@ Les trois insertions sont réalisées dans une *transaction* (`beginTransaction`
 
 Voir les tests T1 à T6 du cahier de test : email déjà utilisé, vérification des REGEX, failles XSS, injection SQL, ajout de l'utilisateur et ajout de l'adresse. link:../docs/Cahier_Test/creation_compte.adoc[liens vers creation_compte.adoc]
 
+==== Connexion client
+
+===== Description
+
+La connexion permet à un client déjà inscrit de s'authentifier. Elle repose sur les fichiers suivants :
+
+[cols="1,3", options="header"]
+|===
+| Fichier | Rôle
+| `pages/FormConnexion.php` | Affiche le formulaire (front) et le message d'erreur
+| `actions/TraitConnexion.php` | Reçoit le formulaire (POST), vérifie les identifiants et ouvre la session (back) (TODO : vérifier le nom du fichier)
+| `include/auth.php` | Fichier de garde inclus par les pages protégées : redirige vers la connexion si l'utilisateur n'est pas authentifié et gère la reconnexion via le cookie « se souvenir de moi »
+| `actions/Deconnexion.php` | Ferme la session et supprime les cookies (TODO : vérifier le nom du fichier)
+|===
+
+Le traitement utilise aussi `config/Connect.inc.php` (connexion PDO `$pdo`).
+
+===== Déroulement
+
+. Le visiteur saisit son email et son mot de passe dans `FormConnexion.php`, et coche éventuellement « Se souvenir de moi ».
+. Le formulaire est envoyé en `POST` à `actions/TraitConnexion.php`.
+. Le traitement récupère l'email (`trim`) et hache le mot de passe saisi avec `md5`.
+. Une requête préparée `SELECT mdpHashed FROM Utilisateur WHERE email = ?` récupère le hash enregistré.
+. Si l'email n'existe pas ou si les hash sont différents, redirection vers `FormConnexion.php?msgErreur=...`.
+. Sinon, la session est ouverte (voir <<session-connexion>>).
+. Si la case « Se souvenir de moi » est cochée, le cookie `auth` est créé (voir <<cookie-auth>>).
+. Le visiteur est redirigé vers `Compte.php`.
+
+NOTE: Le même message est affiché que l'email soit inconnu ou que le mot de passe soit faux (« Identifiants incorrects. Vérifiez votre login et votre mot de passe. »), pour ne pas révéler quels emails sont inscrits.
+
+===== Champs du formulaire
+
+[cols="2,1,3", options="header"]
+|===
+| Champ | Obligatoire | Description
+| `email` | Oui | Adresse email du compte
+| `password` | Oui | Mot de passe
+| `remember` | Non | Case à cocher « Se souvenir de moi »
+|===
+
+[#session-connexion]
+===== Gestion de la session
+
+* `session_regenerate_id(true)` génère un nouvel identifiant de session après la connexion, pour éviter la fixation de session.
+* `$_SESSION['authentifie'] = true` indique que l'utilisateur est connecté.
+
+===== Protection des pages
+
+Les pages réservées aux utilisateurs connectés incluent `include/auth.php` en début de fichier.
+
+. Si `$_SESSION['authentifie']` est à `true`, la page se charge normalement.
+. Sinon, si le cookie `auth` existe, la reconnexion automatique est tentée (voir <<cookie-auth>>).
+. Sinon, redirection vers `FormConnexion.php` avec le message « Veuillez d'abord vous connecter. ».
+
+[#cookie-auth]
+===== Cookie « Se souvenir de moi »
+
+Le cookie `auth` permet de rester connecté après la fermeture du navigateur. Aucune table supplémentaire n'est utilisée : tout est vérifié à partir du contenu du cookie et de la table `Utilisateur`.
+
+[cols="1h,3", frame=all, grid=all]
+|===
+| Nom | `auth`
+| Contenu | `idUser=` suivi de `mdpHashed` concaténé avec `md5("OliVendeur")`
+| Durée | 30 jours
+| Options | `httponly` = true, `samesite` = `Lax`, `secure` = false en développement (à passer à true en HTTPS), `path` = `/`
+|===
+
+*Vérification (reconnexion automatique).* Le cookie est découpé sur le caractère `=`. L'utilisateur correspondant à `idUser` est lu en base (requête préparée), puis la valeur `mdpHashed` + `md5("OliVendeur")` est recalculée et comparée à la seconde partie du cookie. Si elles sont identiques, la session est ouverte (`session_regenerate_id`, `authentifie`).
+
+===== Déconnexion
+
+`actions/Deconnexion.php` :
+
+. vide `$_SESSION` ;
+. supprime le cookie `auth` (expiration dans le passé, même `path` qu'à la création) ;
+. supprime le cookie de session (`PHPSESSID`) ;
+. détruit la session (`session_destroy()`) ;
+. redirige vers `FormConnexion.php`.
+
+Le cookie `auth` doit être supprimé, sinon l'utilisateur serait reconnecté automatiquement.
+
+===== Sécurité
+
+* *Injection SQL* : les requêtes utilisent `prepare` et `execute` avec des paramètres liés.
+* *Fixation de session* : `session_regenerate_id(true)` à chaque connexion.
+* *Cookie* : `httponly` (illisible en JavaScript) et `samesite=Lax` (limite le CSRF).
+* *Mots de passe* : hachés avec `md5` (TODO : migrer vers `password_hash()` / `password_verify()`). Ils ne sont jamais stockés en clair.
+* *Messages d'erreur* : identiques pour un email inconnu et un mauvais mot de passe.
+
+===== Contraintes et limites
+
+* Le cookie contient le hash du mot de passe. Toute personne qui obtient le hash (cookie volé, fuite de la base) peut reconstruire un cookie valide, car `md5("OliVendeur")` est une constante visible dans le code.
+* Le cookie ne peut pas être révoqué côté serveur, sauf en changeant le mot de passe de l'utilisateur.
+* `secure` doit être passé à `true` dès que le site est servi en HTTPS.
+* La reconnexion automatique ne fonctionne que sur les pages qui incluent `include/auth.php`.
+* Après une reconnexion par cookie, `$_SESSION['idUser']` doit aussi être renseigné (TODO : vérifier dans `auth.php`).
+
+===== Tests associés
+
+Voir les tests du cahier de test : link:../docs/Cahier_Test/Option_Souvenir.adoc[liens vers Option_Souvenir.adoc]
+
+
 == Gestion des erreurs et sécurité
 
 * Validation des paramètres GET (`filter_input`)

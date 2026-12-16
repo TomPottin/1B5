@@ -1,5 +1,5 @@
 <!-- juste pour correspondre à la charte graphique -->
-<?php $nombreArticles =  4 ?>
+<?php $nombreArticles = count($_SESSION['panier'] ?? []); ?>
 
 <body>
     <header class="header">

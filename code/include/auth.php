@@ -7,6 +7,9 @@ session_start();
 
 
 if (!isset($_SESSION['authentifie']) || $_SESSION['authentifie'] !== true) {
+
+    $_SESSION['redirection'] = $_SERVER['REQUEST_URI'];
+
     if(isset($_COOKIE['auth'])){
         $auth = $_COOKIE['auth'];
         $auth = explode("=",$auth);
@@ -17,10 +20,11 @@ if (!isset($_SESSION['authentifie']) || $_SESSION['authentifie'] !== true) {
         $cle = $user['mdpHashed'] . md5("OliVendeur");
         if($cle == $auth[1]){
             session_regenerate_id(true);
+            $_SESSION['idUser'] = $user['idUser'];
             $_SESSION['authentifie'] = true;
-            header('Location: ../pages/Compte.php');
-            exit();
-
+            $redirect = $_SESSION['redirection'];
+            unset($_SESSION['redirection']);
+            header('Location: ' . $redirect);
         }else{
             header('Location: ../pages/FormConnexion.php?msgErreur=' . urlencode("Veuillez d'abord vous connecter."));
             exit();
