@@ -38,6 +38,52 @@ if (compterArticles() > 0) {
 }
 
 $totalTTC = $sousTotal + $livraison;
+
+// Panier partie BD : synchronisation session -> base de données
+if (isset($_SESSION['authentifie']) && $_SESSION['authentifie'] === true && !empty($_SESSION['idUser'])) {
+    try {
+        //Récupérer l'idCli à partir de l'idUser
+        $stmtCli = $pdo->prepare('SELECT idCli FROM Client WHERE idUser = ?');
+        $stmtCli->execute([$_SESSION['idUser']]);
+        $idCli = $stmtCli->fetchColumn();
+
+        if ($idCli !== false) {
+            //Vérifie si le client possède déjà un panier en BDD
+            $stmtPanier = $pdo->prepare('SELECT idPanier FROM Panier WHERE idCli = ?');
+            $stmtPanier->execute([$idCli]);
+            $idPanier = $stmtPanier->fetchColumn();
+
+            //Si le client n'a pas de panier en BDD, on le crée
+            if ($idPanier === false) {
+                $stmtCreate = $pdo->prepare('INSERT INTO Panier (idCli) VALUES (?)');
+                $stmtCreate->execute([$idCli]);
+                $idPanier = $pdo->lastInsertId();
+            }
+
+            // Synchronise les articles de $_SESSION['panier'] vers la BDD
+            // On vide d'abord les anciennes lignes du panier BDD pour refléter exactement la session
+            $stmtClear = $pdo->prepare('DELETE FROM ComposePanier WHERE idPanier = ?');
+            $stmtClear->execute([$idPanier]);
+
+            // On insère chaque produit présent dans la session
+            if (!empty($_SESSION['panier'])) {
+                $stmtInsertLigne = $pdo->prepare('
+                    INSERT INTO ComposePanier (idPanier, idProduit, qtePa) 
+                    VALUES (?, ?, ?)
+                ');
+
+                foreach ($_SESSION['panier'] as $idProduit => $ligne) {
+                    $stmtInsertLigne->execute([
+                        $idPanier,
+                        (int) $idProduit,
+                        (int) $ligne['qte']
+                    ]);
+                }
+            }
+        }
+    } catch (PDOException $e) {}
+}
+
 ?>
 <?php require_once("../include/head.php"); ?>
 <?php require_once("../include/header.php"); ?>

@@ -274,7 +274,11 @@ require_once("../include/header.php");
         <div class="commande">
             <div class="commande-actions" style="justify-content: space-between;">
                 <a href="panier.php" class="btn-retour">Retour au panier</a>
-                <a href="" class="btn-retour">Valider</a>
+                <form action="../actions/TraitCommande.php" method="POST" style="margin: 0;">
+                    <button type="submit" name="action" value="valider_commande" class="btn btn-primary">
+                        Valider la commande
+                    </button>
+                </form>
             </div>
         </div>
 

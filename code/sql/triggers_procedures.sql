@@ -37,7 +37,7 @@ DELIMITER ;
 
 DELIMITER $$
 
-CREATE PROCEDURE creerCommandeDepuisPanier(
+CREATE OR REPLACE PROCEDURE creerCommandeDepuisPanier(
     IN  p_idCli      INT,
     IN  p_idAdrFac   INT,
     IN  p_idAdrLiv   INT,
@@ -46,8 +46,23 @@ CREATE PROCEDURE creerCommandeDepuisPanier(
 BEGIN
     DECLARE v_idPanier INT DEFAULT NULL;
     DECLARE v_nbLignes INT DEFAULT 0;
+    
+    -- Variables pour le curseur
+    DECLARE v_done     INT DEFAULT 0;
+    DECLARE v_idProd   INT;
+    DECLARE v_qte      DECIMAL(2,0);
+    DECLARE v_prix     DECIMAL(8,2);
 
-    -- En cas d'erreur : on annule tout et on renvoie l'erreur
+    -- Curseur qui lit les lignes du panier et le prix actuel
+    DECLARE cur_panier CURSOR FOR
+        SELECT cp.idProduit, cp.qtePa, p.prix
+        FROM ComposePanier cp
+        JOIN Produit p ON p.idProd = cp.idProduit
+        WHERE cp.idPanier = v_idPanier;
+
+    DECLARE CONTINUE HANDLER FOR NOT FOUND SET v_done = 1;
+
+    -- En cas d'erreur (ex: 'pas assez de stock' levé par le trigger) : on annule tout
     DECLARE EXIT HANDLER FOR SQLEXCEPTION
     BEGIN
         ROLLBACK;
@@ -84,12 +99,20 @@ BEGIN
 
     SET p_idCommande = LAST_INSERT_ID();
 
-    -- Copier les lignes du panier, avec le prix actuel des produits
-    INSERT INTO ComposeCommande (idCommande, idProduit, qteCo, prixUnitaire)
-    SELECT p_idCommande, cp.idProduit, cp.qtePa, p.prix
-    FROM ComposePanier cp
-    JOIN Produit p ON p.idProd = cp.idProduit
-    WHERE cp.idPanier = v_idPanier;
+    -- Parcours des lignes via le curseur (dissocie la lecture de Produit et l'INSERT)
+    OPEN cur_panier;
+
+    boucle_lignes: LOOP
+        FETCH cur_panier INTO v_idProd, v_qte, v_prix;
+        IF v_done = 1 THEN
+            LEAVE boucle_lignes;
+        END IF;
+
+        INSERT INTO ComposeCommande (idCommande, idProduit, qteCo, prixUnitaire)
+        VALUES (p_idCommande, v_idProd, v_qte, v_prix);
+    END LOOP;
+
+    CLOSE cur_panier;
 
     -- Calculer le total
     UPDATE Commande
@@ -106,6 +129,7 @@ BEGIN
 END$$
 
 DELIMITER ;
+
 
 
 -- Modif adresse
