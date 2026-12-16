@@ -32,7 +32,79 @@ END //
 
 DELIMITER ;
 
+-- Création commande 
 
+DELIMITER $$
+
+CREATE PROCEDURE creerCommandeDepuisPanier(
+    IN  p_idCli      INT,
+    IN  p_idAdrFac   INT,
+    IN  p_idAdrLiv   INT,
+    OUT p_idCommande INT
+)
+BEGIN
+    DECLARE v_idPanier INT DEFAULT NULL;
+    DECLARE v_nbLignes INT DEFAULT 0;
+
+    -- En cas d'erreur : on annule tout et on renvoie l'erreur
+    DECLARE EXIT HANDLER FOR SQLEXCEPTION
+    BEGIN
+        ROLLBACK;
+        RESIGNAL;
+    END;
+
+    START TRANSACTION;
+
+    -- Récupérer le panier du client (et le verrouiller)
+    SELECT idPanier INTO v_idPanier
+    FROM Panier
+    WHERE idCli = p_idCli
+    FOR UPDATE;
+
+    IF v_idPanier IS NULL THEN
+        SIGNAL SQLSTATE '45000'
+            SET MESSAGE_TEXT = 'Aucun panier pour ce client';
+    END IF;
+
+    -- Vérifier que le panier n'est pas vide
+    SELECT COUNT(*) INTO v_nbLignes
+    FROM ComposePanier
+    WHERE idPanier = v_idPanier
+    FOR UPDATE;
+
+    IF v_nbLignes = 0 THEN
+        SIGNAL SQLSTATE '45000'
+            SET MESSAGE_TEXT = 'Le panier est vide';
+    END IF;
+
+    -- Créer la commande (statut, date et total par défaut)
+    INSERT INTO Commande (idClient, idAdresseFacturation, idAdresseLivraison)
+    VALUES (p_idCli, p_idAdrFac, p_idAdrLiv);
+
+    SET p_idCommande = LAST_INSERT_ID();
+
+    -- Copier les lignes du panier, avec le prix actuel des produits
+    INSERT INTO ComposeCommande (idCommande, idProduit, qteCo, prixUnitaire)
+    SELECT p_idCommande, cp.idProduit, cp.qtePa, p.prix
+    FROM ComposePanier cp
+    JOIN Produit p ON p.idProd = cp.idProduit
+    WHERE cp.idPanier = v_idPanier;
+
+    -- Calculer le total
+    UPDATE Commande
+    SET total = (SELECT SUM(qteCo * prixUnitaire)
+                 FROM ComposeCommande
+                 WHERE idCommande = p_idCommande)
+    WHERE idCommande = p_idCommande;
+
+    -- Vider le panier (le panier lui-même est conservé)
+    DELETE FROM ComposePanier
+    WHERE idPanier = v_idPanier;
+
+    COMMIT;
+END$$
+
+DELIMITER ;
 
 
 -- Modif adresse
