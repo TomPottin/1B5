@@ -17,11 +17,27 @@ if (!empty($infoCli['idAdresseLivraison'])) {
 }
 
 $infoComm = [];
+$detailsCommandes = [];
 if (!empty($infoCli['idCli'])) {
     $stmtCom = $pdo->prepare('SELECT * FROM Commande WHERE idClient = ? ORDER BY date DESC');
     $stmtCom->execute([$infoCli['idCli']]);
     $infoComm = $stmtCom->fetchAll(PDO::FETCH_ASSOC);
+
+    $stmtDetails = $pdo->prepare('
+        SELECT cc.idCommande, p.idProd, p.nomP, cc.qteCo, cc.prixUnitaire
+        FROM ComposeCommande cc
+        JOIN Produit p ON p.idProd = cc.idProduit
+        JOIN Commande co ON co.idCommande = cc.idCommande
+        WHERE co.idClient = ?
+        ORDER BY cc.idCommande, p.nomP
+    ');
+    $stmtDetails->execute([$infoCli['idCli']]);
+    foreach ($stmtDetails->fetchAll(PDO::FETCH_ASSOC) as $article) {
+        $detailsCommandes[$article['idCommande']][] = $article;
+    }
 }
+
+$formaterPrix = fn($prix) => number_format((float)$prix, 2, ',', ' ') . ' €';
 
 $erreur      = $_GET['msgErreur'] ?? '';
 $erreur_info = $_GET['msgErreur_info'] ?? '';
@@ -37,6 +53,8 @@ function ancien(string $champ, array $source): string {
 <div class="container">
     <main role="main">
         <h1>Gestion de compte</h1>        
+
+
         <div class="inscription">
             <form action="../actions/TraitCompte.php" method="POST" id="form-infos-client">
                 <div class="bloc">
@@ -214,7 +232,7 @@ function ancien(string $champ, array $source): string {
                                         <td><?= number_format((float)$cmd['total'], 2, ',', ' ') ?> €</td>
                                         <td><?= htmlspecialchars($cmd['statut'], ENT_QUOTES, 'UTF-8') ?></td>
                                         <td>
-                                            <a href="DetailCommande.php?idCommande=<?= (int)$cmd['idCommande'] ?>" class="btn-modifier">Consulter</a>
+                                            <button type="button" class="btn-modifier" onclick="const d = document.getElementById('detail-cmd-<?= (int)$cmd['idCommande'] ?>'); d.style.display = d.style.display === 'none' ? 'table-row' : 'none';">Consulter</button>
                                             <?php if ($cmd['statut'] === 'En attente'): ?>
                                                 <a href="RecapCommande.php?idCommande=<?= (int)$cmd['idCommande'] ?>" class="btn-modifier">Régler</a>
                                                 <form action="../actions/TraitCompte.php" method="POST" style="display: inline;">
@@ -222,6 +240,17 @@ function ancien(string $champ, array $source): string {
                                                     <button type="submit" name="action" value="supprimer_commande" class="btn-supprimer">Supprimer</button>
                                                 </form>
                                             <?php endif; ?>
+                                        </td>
+                                    </tr>
+                                    <tr id="detail-cmd-<?= (int)$cmd['idCommande'] ?>" style="display: none;">
+                                        <td colspan="5">
+                                            <?php foreach ($detailsCommandes[$cmd['idCommande']] ?? [] as $article): ?>
+                                                <div class="historique-article">
+                                                    <a href="Produit.php?id=<?= (int)$article['idProd'] ?>"><?= htmlspecialchars($article['nomP'], ENT_QUOTES, 'UTF-8') ?></a>
+                                                    <span><?= (int)$article['qteCo'] ?> × <?= $formaterPrix($article['prixUnitaire']) ?></span>
+                                                    <strong><?= $formaterPrix($article['qteCo'] * $article['prixUnitaire']) ?></strong>
+                                                </div>
+                                            <?php endforeach; ?>
                                         </td>
                                     </tr>
                                 <?php endforeach; ?>
