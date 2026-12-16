@@ -1,0 +1,20 @@
+/* Historique des commandes — à ajouter à etienne.css */
+.commandes { max-width: 900px; margin: 24px auto; }
+.historique-carte { background: #fdfbf4; border: 1px solid #e4dcc4; border-radius: 8px; padding: 18px; margin: 14px 0; color: #19172f; box-shadow: 0 8px 20px rgba(27,26,61,.06); }
+.historique-entete, .historique-total { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.historique-entete h3 { margin: 0 0 5px; }
+.historique-entete time { color: #746d60; font-size: .9rem; }
+.historique-statut { border-radius: 20px; padding: 5px 12px; font-size: .85rem; font-weight: bold; background: #eee; }
+.historique-statut.attente { background: #f7ebc7; color: #805d12; }
+.historique-statut.confirmee { background: #e0eaf8; color: #24548a; }
+.historique-statut.expediee { background: #eee3f7; color: #69418a; }
+.historique-statut.livree { background: #e5efdf; color: #327447; }
+.historique-statut.annulee { background: #f7e3df; color: #a34141; }
+.historique-total { border-top: 1px solid #e4dcc4; margin-top: 14px; padding-top: 14px; }
+.historique-total strong { font-size: 1.25rem; }
+.historique-details { margin-top: 14px; }
+.historique-details summary { cursor: pointer; background: #e4ca89; border: 1px solid #b99b55; border-radius: 5px; padding: 9px 14px; width: fit-content; }
+.historique-article { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 16px; padding: 12px 0; border-bottom: 1px solid #e4dcc4; align-items: center; }
+.historique-article a { color: #19172f; overflow-wrap: anywhere; }
+@media (max-width: 600px) { .historique-article { grid-template-columns: 1fr; gap: 5px; } }
+
